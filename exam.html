@@ -17,6 +17,7 @@
       --surface-soft: #fdf9f7;
       --primary: #c25934;
       --primary-dark: #9a3e1f;
+      --primary-deeper: #7c2d12;
       --primary-light: #fdf2ed;
       --primary-border: #edc3b0;
       --text: #1c1917;
@@ -31,9 +32,12 @@
       --amber: #ca8a04;
       --amber-bg: #fef9c3;
       --amber-border: #fde047;
+      --blue-info: #0284c7;
       --radius: 14px;
-      --shadow: 0 1px 3px rgba(67, 20, 7, 0.06), 0 4px 12px rgba(67, 20, 7, 0.04);
-      --header-h: 68px;
+      --shadow: 0 1px 3px rgba(67, 20, 7, 0.06), 0 4px 14px rgba(67, 20, 7, 0.04);
+      --header-h: 64px;
+      --subnav-h: 48px;
+      --total-nav-h: 112px;
     }
 
     * { box-sizing: border-box; }
@@ -45,10 +49,11 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding-top: var(--header-h);
-      padding-bottom: 84px;
+      padding-top: var(--total-nav-h);
+      padding-bottom: 88px;
     }
 
+    /* Primary Top Navigation Bar */
     .topbar {
       position: fixed;
       top: 0;
@@ -56,9 +61,9 @@
       right: 0;
       height: var(--header-h);
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      z-index: 1000;
+      z-index: 1002;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -69,26 +74,108 @@
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
-    .btn-back {
+    .btn-home {
       text-decoration: none;
-      background: var(--surface-soft);
-      color: var(--text);
-      border: 1px solid #cbd5e1;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
       border-radius: 10px;
       padding: 7px 12px;
       font-size: 13px;
       font-weight: 700;
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       transition: all 0.15s ease;
     }
-    .btn-back:hover {
+    .btn-home:hover {
+      background: var(--primary);
+      color: #fff;
       border-color: var(--primary);
-      color: var(--primary);
+    }
+
+    /* Quick Exam Switcher Dropdown */
+    .switcher-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .btn-switcher {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid #d6ccc6;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .btn-switcher:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
       background: var(--primary-light);
+    }
+
+    .switcher-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 340px;
+      max-width: 88vw;
+      max-height: 70vh;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(67, 20, 7, 0.18);
+      padding: 8px;
+      z-index: 1100;
+    }
+    .switcher-menu.open { display: block; }
+
+    .switcher-cat {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 10px 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .switcher-item {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.35;
+      transition: background 0.12s ease;
+    }
+    .switcher-item:hover { background: var(--primary-light); color: var(--primary-dark); }
+    .switcher-item.current {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      border: 1px solid var(--primary-border);
+    }
+    .switcher-item small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      margin-top: 2px;
     }
 
     .brand {
@@ -98,9 +185,9 @@
     }
 
     .brand-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: var(--primary-deeper);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -118,7 +205,7 @@
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       flex-shrink: 0;
     }
 
@@ -131,14 +218,14 @@
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
     }
 
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 9px 16px;
+      padding: 8px 15px;
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 700;
@@ -147,43 +234,116 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
 
     .btn-primary {
       background: var(--primary);
       color: #fff;
-      box-shadow: 0 2px 6px rgba(194, 89, 52, 0.28);
+      box-shadow: 0 2px 8px rgba(194, 89, 52, 0.28);
     }
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
-    }
-    .btn-primary:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
-    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.52; cursor: not-allowed; transform: none; }
 
     .btn-outline {
       background: #fff;
       color: var(--text);
-      border: 1px solid #cbd5e1;
+      border: 1px solid #d6ccc6;
     }
-    .btn-outline:hover {
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary-dark); background: var(--primary-light); }
+
+    /* Secondary Section Navigation Bar */
+    .section-navbar {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      height: var(--subnav-h);
+      background: #fdf9f7;
+      border-bottom: 1px solid var(--border);
+      z-index: 1001;
+      display: flex;
+      align-items: center;
+    }
+
+    .section-navbar-inner {
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sec-nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px 0;
+    }
+    .sec-nav-pills::-webkit-scrollbar { display: none; }
+
+    .sec-nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .sec-nav-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .sec-nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(194, 89, 52, 0.24);
+    }
+
+    .sec-nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sec-tool-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .sec-tool-btn:hover {
       border-color: var(--primary);
-      color: var(--primary);
+      color: var(--primary-dark);
       background: var(--primary-light);
     }
 
     .progress-track {
       position: fixed;
-      top: var(--header-h);
+      top: var(--total-nav-h);
       left: 0;
       right: 0;
       height: 3px;
       background: #eadfd9;
-      z-index: 999;
+      z-index: 1000;
     }
 
     .progress-fill {
@@ -193,12 +353,13 @@
       transition: width 0.25s ease;
     }
 
+    /* Main Layout */
     .layout {
       max-width: 1220px;
-      margin: 24px auto 0;
+      margin: 22px auto 0;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 300px;
+      grid-template-columns: minmax(0, 1fr) 296px;
       gap: 24px;
       align-items: start;
     }
@@ -223,42 +384,25 @@
       margin-bottom: 16px;
     }
 
-    .score-big {
-      font-size: 32px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .score-sub {
-      font-size: 13.5px;
-      opacity: 0.92;
-      margin-top: 5px;
-    }
+    .score-big { font-size: 32px; font-weight: 800; line-height: 1.1; }
+    .score-sub { font-size: 13.5px; opacity: 0.93; margin-top: 5px; }
 
     .result-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 12px;
     }
 
     .result-card {
       background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 10px;
       padding: 10px 14px;
       font-size: 13px;
     }
-    .result-card strong {
-      display: block;
-      font-size: 15px;
-      margin-top: 2px;
-    }
+    .result-card strong { display: block; font-size: 15px; margin-top: 2px; }
 
-    .result-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .result-controls { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .btn-glass {
       background: rgba(255, 255, 255, 0.18);
@@ -272,8 +416,9 @@
       padding: 14px 18px;
       background: #fff;
       border-left: 5px solid var(--primary);
-      border-radius: 10px;
+      border-radius: 12px;
       box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--total-nav-h) + 18px);
     }
     .section-header:first-child { margin-top: 0; }
     .section-header h2 {
@@ -283,11 +428,7 @@
       color: var(--primary-dark);
       text-transform: uppercase;
     }
-    .section-header p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
+    .section-header p { margin: 4px 0 0; font-size: 13px; color: var(--text-muted); }
 
     .question-card {
       background: var(--surface);
@@ -296,7 +437,7 @@
       padding: 20px 22px;
       margin-bottom: 16px;
       box-shadow: var(--shadow);
-      scroll-margin-top: 86px;
+      scroll-margin-top: calc(var(--total-nav-h) + 18px);
     }
     .question-card.status-correct { border-color: var(--green-border); }
     .question-card.status-wrong { border-color: var(--red-border); }
@@ -332,13 +473,17 @@
     }
     .q-status.correct { background: var(--green-bg); color: #15803d; }
     .q-status.wrong { background: var(--red-bg); color: #b91c1c; }
-    .q-status.partial { background: var(--amber-bg); color: #b45309; }
+    .q-status.partial { background: var(--amber-bg); color: #a16207; }
     .q-status.info { background: #e0f2fe; color: #0369a1; }
 
+    /* Prevent stray vertical scrollbars on tall inline KaTeX formulas */
     .q-body {
       font-size: 15.5px;
+      line-height: 1.8;
       margin-bottom: 16px;
+      padding: 2px 0;
       overflow-x: auto;
+      overflow-y: hidden;
     }
 
     .tikz-figure {
@@ -349,6 +494,7 @@
       border-radius: 12px;
       text-align: center;
       overflow-x: auto;
+      overflow-y: hidden;
       max-width: 100%;
     }
     .tikz-figure img {
@@ -372,7 +518,7 @@
       gap: 8px;
     }
 
-    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    .table-wrap { overflow-x: auto; overflow-y: hidden; margin: 14px 0; }
     .math-table {
       width: 100%;
       border-collapse: collapse;
@@ -380,11 +526,11 @@
       background: #fff;
     }
     .math-table th, .math-table td {
-      border: 1px solid #cbd5e1;
+      border: 1px solid #d6ccc6;
       padding: 8px 12px;
       text-align: center;
     }
-    .math-table th { background: #f8fafc; font-weight: 700; }
+    .math-table th { background: var(--surface-soft); font-weight: 700; }
 
     .mc-grid {
       display: grid;
@@ -403,6 +549,7 @@
       cursor: pointer;
       transition: all 0.15s ease;
       overflow-x: auto;
+      overflow-y: hidden;
     }
     .choice-item:hover:not(.locked) { border-color: var(--primary); background: var(--primary-light); }
     .choice-item.locked { cursor: default; }
@@ -415,7 +562,7 @@
       height: 28px;
       border-radius: 8px;
       background: #fff;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #d6ccc6;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -427,7 +574,7 @@
     .choice-item.correct .choice-letter { background: var(--green); color: #fff; border-color: var(--green); }
     .choice-item.wrong .choice-letter { background: var(--red); color: #fff; border-color: var(--red); }
 
-    .choice-content { padding-top: 2px; min-width: 0; flex: 1; }
+    .choice-content { padding: 2px 0; min-width: 0; flex: 1; line-height: 1.7; }
 
     .tf-list { display: flex; flex-direction: column; gap: 10px; }
     .tf-row {
@@ -442,7 +589,7 @@
     }
     .tf-row.correct { background: var(--green-bg); border-color: var(--green); }
     .tf-row.wrong { background: var(--red-bg); border-color: var(--red); }
-    .tf-text { flex: 1; min-width: 0; overflow-x: auto; }
+    .tf-text { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; line-height: 1.75; }
     .tf-key-tag {
       display: inline-block;
       margin-left: 8px;
@@ -450,13 +597,13 @@
       border-radius: 6px;
       font-size: 12px;
       font-weight: 700;
-      background: rgba(15, 23, 42, 0.08);
+      background: rgba(28, 25, 23, 0.08);
     }
     .tf-btns { display: flex; gap: 6px; flex-shrink: 0; }
     .tf-btn {
       padding: 7px 14px;
       border-radius: 8px;
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid #d6ccc6;
       background: #fff;
       font-family: inherit;
       font-size: 13px;
@@ -473,7 +620,7 @@
       width: 240px;
       max-width: 100%;
       padding: 10px 14px;
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid #d6ccc6;
       border-radius: 10px;
       font-family: inherit;
       font-size: 15.5px;
@@ -489,7 +636,7 @@
       width: 100%;
       min-height: 92px;
       padding: 11px 14px;
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid #d6ccc6;
       border-radius: 10px;
       font-family: inherit;
       font-size: 14px;
@@ -516,52 +663,25 @@
     }
     .btn-sol:hover { background: #fae1d5; }
 
-    .teacher-card {
-      margin-top: 14px;
-      padding: 12px 14px;
-      background: var(--primary-light);
-      border: 1px solid var(--primary-border);
-      border-radius: 10px;
-      font-size: 12.5px;
-      color: var(--primary-dark);
-      text-align: center;
-      line-height: 1.5;
-    }
-    .teacher-card a {
-      color: var(--primary-dark);
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .exam-footer {
-      text-align: center;
-      margin: 26px 0 8px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .exam-footer a {
-      color: var(--primary-dark);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
     .solution-box {
       display: none;
       margin-top: 12px;
       padding: 16px 18px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background: #fdf9f7;
+      border: 1px solid var(--border);
       border-left: 4px solid var(--green);
       border-radius: 10px;
       font-size: 14.5px;
-      line-height: 1.75;
+      line-height: 1.8;
       overflow-x: auto;
+      overflow-y: hidden;
     }
     .solution-box.open { display: block; }
     .solution-title {
       font-weight: 800;
       color: #15803d;
       margin-bottom: 8px;
-      font-size: 14px;
+      font-size: 13.5px;
       text-transform: uppercase;
     }
     .sol-list { margin: 8px 0; padding-left: 20px; }
@@ -577,21 +697,22 @@
       padding: 10px 12px;
     }
     .sol-ic-label { font-weight: 800; color: var(--primary-dark); min-width: 24px; }
-    .sol-ic-content { flex: 1; min-width: 0; overflow-x: auto; }
+    .sol-ic-content { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 
+    /* Sidebar */
     .sidebar {
       position: sticky;
-      top: 88px;
+      top: calc(var(--total-nav-h) + 18px);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
       box-shadow: var(--shadow);
-      max-height: calc(100vh - 108px);
+      max-height: calc(100vh - var(--total-nav-h) - 34px);
       overflow-y: auto;
     }
     .sidebar-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       margin: 0 0 12px;
       display: flex;
@@ -600,7 +721,7 @@
     }
     .nav-group { margin-bottom: 14px; }
     .nav-group-label {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 8px;
@@ -622,12 +743,12 @@
     .nav-pill.correct { background: var(--green); border-color: var(--green); color: #fff; }
     .nav-pill.wrong { background: var(--red); border-color: var(--red); color: #fff; }
     .nav-pill.partial { background: var(--amber); border-color: var(--amber); color: #fff; }
-    .nav-pill.info { background: #0284c7; border-color: #0284c7; color: #fff; }
+    .nav-pill.info { background: var(--blue-info); border-color: var(--blue-info); color: #fff; }
 
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       font-size: 11.5px;
       color: var(--text-muted);
       padding-top: 10px;
@@ -636,8 +757,52 @@
     }
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
     .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-    .sidebar-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 
+    .teacher-card {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--primary-dark);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .teacher-card a { color: var(--primary-dark); font-weight: 800; text-decoration: none; }
+
+    .exam-footer {
+      text-align: center;
+      margin: 26px 0 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .exam-footer a { color: var(--primary-dark); font-weight: 700; text-decoration: none; }
+
+    /* Floating Back-to-Top */
+    .btn-top-float {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(154, 62, 31, 0.32);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 950;
+    }
+    .btn-top-float.show { display: flex; }
+    .btn-top-float:hover { background: var(--primary-dark); }
+
+    /* Mobile Bottom Bar & Drawer */
     .mobile-bar {
       display: none;
       position: fixed;
@@ -651,14 +816,14 @@
       gap: 8px;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 -4px 14px rgba(67, 20, 7, 0.08);
     }
 
     .drawer-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.5);
+      background: rgba(28, 25, 23, 0.5);
       z-index: 1100;
       align-items: flex-end;
       justify-content: center;
@@ -693,6 +858,7 @@
       .mobile-bar { display: flex; }
       .topbar { padding: 0 12px; }
       .topbar .desktop-only { display: none; }
+      .btn-top-float { bottom: 72px; right: 14px; }
     }
     @media (max-width: 640px) {
       .mc-grid { grid-template-columns: 1fr; }
@@ -700,6 +866,7 @@
       .tf-btns { justify-content: flex-end; }
       .question-card { padding: 16px; }
       .sa-input { width: 100%; }
+      .sec-nav-tools .desktop-only { display: none; }
     }
   </style>
 </head>
@@ -707,7 +874,11 @@
 
   <header class="topbar">
     <div class="topbar-left">
-      <a class="btn-back" href="index.html">← Danh sách đề</a>
+      <a class="btn-home" href="index.html">🏠 Trang chủ</a>
+      <div class="switcher-wrap">
+        <button class="btn-switcher" id="switcher-btn" onclick="toggleSwitcher(event)">📂 Đổi đề ▾</button>
+        <div class="switcher-menu" id="switcher-menu"></div>
+      </div>
       <div class="brand">
         <div class="brand-title" id="exam-title">Đang tải đề...</div>
         <div class="brand-sub" id="exam-subtitle"></div>
@@ -720,6 +891,17 @@
       <button class="btn btn-primary desktop-only" id="top-submit-btn" onclick="submitExam()">✓ Nộp bài &amp; Chấm điểm</button>
     </div>
   </header>
+
+  <nav class="section-navbar" aria-label="Điều hướng các phần">
+    <div class="section-navbar-inner">
+      <div class="sec-nav-pills" id="sec-nav-pills"></div>
+      <div class="sec-nav-tools">
+        <button class="sec-tool-btn" id="nav-toggle-sol-btn" style="display:none;" onclick="toggleAllSolutions()">📖 Mở tất cả lời giải</button>
+        <button class="sec-tool-btn desktop-only" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Đầu trang</button>
+      </div>
+    </div>
+  </nav>
+
   <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
 
   <main class="layout" id="main-layout">
@@ -750,16 +932,13 @@
         <span id="side-progress" style="font-size:12.5px; color:var(--primary);">0/0</span>
       </div>
       <div id="sidebar-nav"></div>
-      <div class="legend">
+      <div class="legend" id="sidebar-legend">
         <span class="legend-item"><span class="dot" style="background:#fdf9f7;border:1px solid #d6ccc6;"></span>Chưa làm</span>
         <span class="legend-item"><span class="dot" style="background:var(--primary);"></span>Đã chọn</span>
         <span class="legend-item"><span class="dot" style="background:var(--green);"></span>Đúng</span>
         <span class="legend-item"><span class="dot" style="background:var(--amber);"></span>Đúng 1 phần</span>
         <span class="legend-item"><span class="dot" style="background:var(--red);"></span>Sai</span>
-      </div>
-      <div class="sidebar-actions">
-        <button class="btn btn-primary" id="side-submit-btn" onclick="submitExam()">✓ Nộp bài &amp; Chấm điểm</button>
-        <button class="btn btn-outline" onclick="resetExam()">↻ Làm lại</button>
+        <span class="legend-item" id="legend-tl" style="display:none;"><span class="dot" style="background:var(--blue-info);"></span>Tự luận</span>
       </div>
       <div class="teacher-card">
         <strong>Cô Nguyễn Võ Diễm Thy</strong><br />
@@ -767,6 +946,8 @@
       </div>
     </aside>
   </main>
+
+  <button class="btn-top-float" id="btn-top-float" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Lên đầu trang">↑</button>
 
   <div class="mobile-bar">
     <button class="btn btn-outline" onclick="openDrawer()" style="flex:1;">☰ Câu hỏi (<span id="mob-progress">0/0</span>)</button>
@@ -784,6 +965,7 @@
     </div>
   </div>
 
+  <script src="data/catalog.js"></script>
   <script>
     let currentExam = null;
     let questionsData = [];
@@ -792,25 +974,38 @@
     let allSolutionsOpen = false;
     let elapsedSeconds = 0;
     let timerInterval = null;
+    let activeSection = 1;
 
     const SECTION_META = {
       1: {
+        short: "Phần I · Trắc nghiệm",
         title: "Phần I. Trắc nghiệm nhiều phương án lựa chọn",
         desc: "Chọn 1 phương án đúng (A, B, C hoặc D). Mỗi câu đúng được 0,25 điểm."
       },
       2: {
+        short: "Phần II · Đúng / Sai",
         title: "Phần II. Trắc nghiệm Đúng / Sai",
         desc: "Chọn Đúng hoặc Sai cho từng ý a, b, c, d. Đúng 1 ý: 0,1đ • 2 ý: 0,25đ • 3 ý: 0,5đ • 4 ý: 1,0đ."
       },
       3: {
+        short: "Phần III · Trả lời ngắn",
         title: "Phần III. Trắc nghiệm trả lời ngắn",
         desc: "Nhập kết quả số (chấp nhận cả dấu phẩy và dấu chấm). Mỗi câu đúng được 0,5 điểm."
       },
       4: {
+        short: "Phần IV · Tự luận",
         title: "Phần IV. Tự luận",
         desc: "Bạn có thể ghi nháp hướng giải; sau khi nộp bài hãy mở lời giải chi tiết để tự đối chiếu."
       }
     };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     function formatTime(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, '0');
@@ -826,6 +1021,67 @@
         elapsedSeconds++;
         document.getElementById('timer-pill').textContent = '⏱ ' + formatTime(elapsedSeconds);
       }, 1000);
+    }
+
+    function renderSwitcher(currentId) {
+      const catalog = window.EXAM_CATALOG || [];
+      const menu = document.getElementById('switcher-menu');
+      if (!menu || catalog.length === 0) return;
+
+      const groups = new Map();
+      catalog.forEach(item => {
+        if (!groups.has(item.category)) groups.set(item.category, []);
+        groups.get(item.category).push(item);
+      });
+
+      let html = '';
+      groups.forEach((items, cat) => {
+        html += `<div class="switcher-cat">${escapeHtml(cat)}</div>`;
+        items.forEach(item => {
+          const isCur = item.id === currentId ? 'current' : '';
+          html += `
+            <a class="switcher-item ${isCur}" href="exam.html?id=${encodeURIComponent(item.id)}">
+              ${isCur ? '✓ ' : ''}${escapeHtml(item.title)}
+              <small>${escapeHtml(item.subtitle)} • ${item.totalQuestions} câu</small>
+            </a>
+          `;
+        });
+      });
+      menu.innerHTML = html;
+    }
+
+    function toggleSwitcher(e) {
+      if (e) e.stopPropagation();
+      document.getElementById('switcher-menu').classList.toggle('open');
+    }
+
+    document.addEventListener('click', () => {
+      const m = document.getElementById('switcher-menu');
+      if (m) m.classList.remove('open');
+    });
+
+    function renderSectionBar() {
+      const bar = document.getElementById('sec-nav-pills');
+      if (!bar) return;
+      const presentSections = [1, 2, 3, 4].filter(sec => questionsData.some(q => q.section === sec));
+      bar.innerHTML = presentSections.map(sec => {
+        const cnt = questionsData.filter(q => q.section === sec).length;
+        const activeCls = sec === activeSection ? 'active' : '';
+        return `<button class="sec-nav-btn ${activeCls}" id="sec-pill-${sec}" onclick="jumpToSection(${sec})">${SECTION_META[sec].short} (${cnt})</button>`;
+      }).join('');
+
+      const hasTL = presentSections.includes(4);
+      const tlLegend = document.getElementById('legend-tl');
+      if (tlLegend) tlLegend.style.display = hasTL ? 'inline-flex' : 'none';
+    }
+
+    function jumpToSection(sec) {
+      activeSection = sec;
+      document.querySelectorAll('.sec-nav-btn').forEach(b => b.classList.remove('active'));
+      const pill = document.getElementById(`sec-pill-${sec}`);
+      if (pill) pill.classList.add('active');
+      const el = document.getElementById(`section-${sec}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function normalizeNumberStr(val) {
@@ -934,7 +1190,7 @@
           currentSec = q.section;
           const meta = SECTION_META[currentSec];
           htmlParts.push(`
-            <div class="section-header" id="section-${currentSec}">
+            <div class="section-header" id="section-${currentSec}" data-sec="${currentSec}">
               <h2>${meta.title}</h2>
               <p>${meta.desc}</p>
             </div>
@@ -993,13 +1249,13 @@
           interactiveHtml = `<div class="tf-list">${rows}</div>`;
         } else if (q.type === 'sa') {
           const val = userAnswers[idx] || '';
-          const escapedVal = String(val).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+          const escapedVal = escapeHtml(val);
           let inpCls = 'sa-input';
           let feedback = '';
           if (isSubmitted) {
             const ev = evaluateQuestion(idx);
             inpCls += ev.status === 'correct' ? ' correct' : ' wrong';
-            feedback = `<span class="sa-feedback">Đáp án đúng: ${q.correct}</span>`;
+            feedback = `<span class="sa-feedback">Đáp án đúng: ${escapeHtml(q.correct)}</span>`;
           }
           interactiveHtml = `
             <div class="sa-wrap">
@@ -1012,10 +1268,9 @@
           `;
         } else if (q.type === 'tl') {
           const val = userAnswers[idx] || '';
-          const escapedVal = String(val).replace(/&/g, '&amp;').replace(/</g, '&lt;');
           interactiveHtml = `
             <textarea class="tl-textarea" placeholder="Ghi nháp hoặc tóm tắt lời giải của bạn (không bắt buộc)..."
-              ${isSubmitted ? 'disabled' : ''} oninput="inputText(${idx}, this.value)">${escapedVal}</textarea>
+              ${isSubmitted ? 'disabled' : ''} oninput="inputText(${idx}, this.value)">${escapeHtml(val)}</textarea>
           `;
         }
 
@@ -1050,6 +1305,7 @@
 
       container.innerHTML = htmlParts.join('');
       renderKaTeX(container);
+      renderSectionBar();
       renderNavigation();
       updateProgress();
     }
@@ -1156,8 +1412,10 @@
           btn.textContent = allSolutionsOpen ? '🔼 Ẩn lời giải' : '📖 Xem lời giải chi tiết';
         }
       });
-      document.getElementById('toggle-all-sol-btn').textContent =
-        allSolutionsOpen ? '🔼 Thu gọn tất cả lời giải' : '📖 Mở tất cả lời giải';
+      const label = allSolutionsOpen ? '🔼 Thu gọn tất cả lời giải' : '📖 Mở tất cả lời giải';
+      document.getElementById('toggle-all-sol-btn').textContent = label;
+      const navSolBtn = document.getElementById('nav-toggle-sol-btn');
+      if (navSolBtn) navSolBtn.textContent = label;
     }
 
     function saveHistory(score, maxScore) {
@@ -1220,7 +1478,7 @@
       const tlNote = tlTotal > 0 ? ` (chưa tính ${tlTotal} câu tự luận)` : '';
       document.getElementById('score-total').textContent = `${fmt(totalScore)} / ${fmt(maxTotalScore)} điểm`;
       document.getElementById('score-summary').textContent =
-        `Thời gian làm bài: ${formatTime(elapsedSeconds)}${tlNote} • Bạn có thể bấm "Xem lời giải chi tiết" ở từng câu bên dưới.`;
+        `Thời gian làm bài: ${formatTime(elapsedSeconds)}${tlNote} • Bấm "Xem lời giải chi tiết" ở từng câu bên dưới.`;
 
       let breakdown = '';
       if (mcTotal) breakdown += `<div class="result-card">Phần I (Trắc nghiệm)<strong>${mcRight}/${mcTotal} câu đúng (${fmt(mcScore)}đ)</strong></div>`;
@@ -1231,8 +1489,12 @@
 
       document.getElementById('result-banner').classList.add('show');
       document.getElementById('top-submit-btn').disabled = true;
-      document.getElementById('side-submit-btn').disabled = true;
       document.getElementById('mob-submit-btn').disabled = true;
+      const navSolBtn = document.getElementById('nav-toggle-sol-btn');
+      if (navSolBtn) {
+        navSolBtn.style.display = 'inline-flex';
+        navSolBtn.textContent = '📖 Mở tất cả lời giải';
+      }
 
       renderQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1248,8 +1510,9 @@
       allSolutionsOpen = false;
       document.getElementById('result-banner').classList.remove('show');
       document.getElementById('toggle-all-sol-btn').textContent = '📖 Mở tất cả lời giải';
+      const navSolBtn = document.getElementById('nav-toggle-sol-btn');
+      if (navSolBtn) navSolBtn.style.display = 'none';
       document.getElementById('top-submit-btn').disabled = false;
-      document.getElementById('side-submit-btn').disabled = false;
       document.getElementById('mob-submit-btn').disabled = false;
       startTimer();
       renderQuiz();
@@ -1270,8 +1533,8 @@
         <div class="error-box" style="grid-column: 1 / -1;">
           <div style="font-size:38px; margin-bottom:10px;">⚠️</div>
           <h2 style="margin:0 0 8px;">Không thể mở đề thi</h2>
-          <p style="color:#475569; margin:0 0 18px;">${msg}</p>
-          <a href="index.html" class="btn btn-primary" style="text-decoration:none;">← Quay lại danh sách đề</a>
+          <p style="color:#57534e; margin:0 0 18px;">${msg}</p>
+          <a href="index.html" class="btn btn-primary" style="text-decoration:none;">← Quay lại trang chủ</a>
         </div>
       `;
     }
@@ -1281,8 +1544,10 @@
       const rawId = params.get('id') || '';
       const safeId = rawId.replace(/[^a-zA-Z0-9_-]/g, '');
 
+      renderSwitcher(safeId);
+
       if (!safeId) {
-        showLoadError('Đường dẫn chưa có mã đề thi. Vui lòng chọn đề từ trang danh sách.');
+        showLoadError('Đường dẫn chưa có mã đề thi. Vui lòng chọn đề từ trang chủ.');
         return;
       }
 
@@ -1295,7 +1560,7 @@
         }
         currentExam = window.EXAM_DATA;
         questionsData = currentExam.questions || [];
-        document.title = `${currentExam.title} - ${currentExam.subtitle}`;
+        document.title = `${currentExam.title} - Cô Nguyễn Võ Diễm Thy`;
         document.getElementById('exam-title').textContent = currentExam.title;
         document.getElementById('exam-subtitle').textContent =
           `${currentExam.category}${currentExam.subtag ? ' • ' + currentExam.subtag : ''} • ${currentExam.subtitle}`;
@@ -1303,10 +1568,29 @@
         startTimer();
       };
       script.onerror = () => {
-        showLoadError(`Không tìm thấy đề thi có mã <code>${safeId}</code>. Hãy chạy lại <code>python build.py</code>.`);
+        showLoadError('Không tìm thấy đề thi được yêu cầu. Vui lòng quay lại trang chủ để chọn đề.');
       };
       document.body.appendChild(script);
     }
+
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('btn-top-float');
+      if (btn) btn.classList.toggle('show', window.scrollY > 420);
+
+      // Update active section highlight on scroll
+      const headers = document.querySelectorAll('.section-header');
+      let current = activeSection;
+      headers.forEach(h => {
+        const rect = h.getBoundingClientRect();
+        if (rect.top <= 160) current = Number(h.dataset.sec);
+      });
+      if (current !== activeSection) {
+        activeSection = current;
+        document.querySelectorAll('.sec-nav-btn').forEach(b => b.classList.remove('active'));
+        const pill = document.getElementById(`sec-pill-${current}`);
+        if (pill) pill.classList.add('active');
+      }
+    });
 
     window.addEventListener('DOMContentLoaded', bootExam);
     window.addEventListener('load', () => {

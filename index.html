@@ -14,6 +14,7 @@
       --surface-soft: #fdf9f7;
       --primary: #c25934;
       --primary-dark: #9a3e1f;
+      --primary-deeper: #7c2d12;
       --primary-light: #fdf2ed;
       --primary-border: #edc3b0;
       --text: #1c1917;
@@ -24,10 +25,14 @@
       --amber: #ca8a04;
       --amber-bg: #fef9c3;
       --radius: 16px;
-      --shadow: 0 1px 3px rgba(67, 20, 7, 0.06), 0 6px 18px rgba(67, 20, 7, 0.04);
+      --shadow-sm: 0 1px 2px rgba(67, 20, 7, 0.05);
+      --shadow: 0 2px 6px rgba(67, 20, 7, 0.05), 0 8px 24px rgba(67, 20, 7, 0.04);
+      --shadow-lg: 0 12px 32px rgba(154, 62, 31, 0.14);
+      --nav-h: 66px;
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -36,65 +41,333 @@
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
+      padding-top: var(--nav-h);
     }
 
-    .hero {
-      background: linear-gradient(135deg, #7c2d12 0%, #b44b27 55%, #d66f42 100%);
-      color: #fff;
-      padding: 40px 20px 58px;
+    /* Sticky Top Navigation Bar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
     }
 
-    .hero-inner {
-      max-width: 1120px;
+    .navbar-inner {
+      max-width: 1160px;
+      height: 100%;
       margin: 0 auto;
-    }
-
-    .hero-top-badges {
+      padding: 0 20px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .hero-badge {
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .nav-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #9a3e1f 0%, #c25934 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(194, 89, 52, 0.28);
+      flex-shrink: 0;
+    }
+
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .nav-brand-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary-deeper);
+      white-space: nowrap;
+    }
+
+    .nav-brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .nav-btn.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      box-shadow: inset 0 0 0 1px var(--primary-border);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-phone {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(194, 89, 52, 0.25);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .nav-phone:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .nav-mobile-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-nav-panel {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px 16px;
+      z-index: 998;
+      box-shadow: 0 10px 28px rgba(67, 20, 7, 0.12);
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mobile-nav-panel.open { display: flex; }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255, 224, 200, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(124, 45, 18, 0.35) 0%, transparent 50%),
+        linear-gradient(135deg, #7c2d12 0%, #b44b27 52%, #d66f42 100%);
+      color: #fff;
+      padding: 46px 20px 68px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 999px;
       padding: 5px 14px;
       font-size: 12.5px;
       font-weight: 700;
-      color: #fff;
-      text-decoration: none;
-    }
-
-    a.hero-badge:hover {
-      background: rgba(255, 255, 255, 0.28);
+      margin-bottom: 14px;
     }
 
     .hero h1 {
       margin: 0;
-      font-size: clamp(24px, 4vw, 34px);
+      font-size: clamp(26px, 4vw, 38px);
       font-weight: 800;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
+      line-height: 1.2;
     }
 
     .hero p {
-      margin: 8px 0 0;
-      font-size: 15px;
-      opacity: 0.92;
-      max-width: 680px;
+      margin: 10px 0 0;
+      font-size: 15.5px;
+      opacity: 0.93;
+      max-width: 620px;
     }
 
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn-hero-primary {
+      background: #fff;
+      color: var(--primary-deeper);
+      border: none;
+      border-radius: 11px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-hero-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 11px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.16s ease;
+    }
+    .btn-hero-ghost:hover { background: rgba(255, 255, 255, 0.26); }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 16px;
+      padding: 18px 22px;
+      min-width: 260px;
+    }
+
+    .hero-card-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      opacity: 0.85;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-card-name {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .hero-card-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .hero-card-phone:hover { background: rgba(255, 255, 255, 0.28); }
+
+    /* KPI Stats Row */
     .stats-row {
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      max-width: 1120px;
-      margin: -28px auto 24px;
+      gap: 16px;
+      max-width: 1160px;
+      margin: -34px auto 26px;
       padding: 0 20px;
     }
 
@@ -102,7 +375,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 20px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
@@ -110,8 +383,8 @@
     }
 
     .stat-icon {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       background: var(--primary-light);
       color: var(--primary-dark);
@@ -135,18 +408,20 @@
       font-weight: 600;
     }
 
+    /* Main Content */
     .main {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 0 20px 60px;
+      padding: 0 20px 64px;
+      scroll-margin-top: 84px;
     }
 
     .toolbar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 22px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
       box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
@@ -165,24 +440,26 @@
       border: 1.5px solid var(--border);
       background: var(--surface-soft);
       color: var(--text-muted);
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
 
     .pill:hover {
       border-color: var(--primary);
       color: var(--primary);
+      background: var(--primary-light);
     }
 
     .pill.active {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
+      box-shadow: 0 2px 8px rgba(194, 89, 52, 0.25);
     }
 
     .search-box {
@@ -195,10 +472,11 @@
     .search-box input {
       width: 100%;
       padding: 9px 14px 9px 38px;
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid #d6ccc6;
       border-radius: 10px;
       font-family: inherit;
       font-size: 14px;
+      background: #fff;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
@@ -213,64 +491,72 @@
       left: 12px;
       top: 50%;
       transform: translateY(-50%);
-      color: #94a3b8;
+      color: #a8a29e;
       font-size: 15px;
       pointer-events: none;
     }
 
     .category-section {
-      margin-bottom: 28px;
+      margin-bottom: 32px;
+      scroll-margin-top: 84px;
     }
 
     .category-heading {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 0 0 14px;
-      padding-bottom: 8px;
+      margin: 0 0 16px;
+      padding-bottom: 10px;
       border-bottom: 2px solid #f3d2c3;
     }
 
     .category-heading h2 {
       margin: 0;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .category-count {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: var(--text-muted);
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 3px 10px;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      padding: 3px 12px;
       border-radius: 999px;
     }
 
     .exam-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .exam-grid.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .exam-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .exam-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       border-color: var(--primary-border);
-      box-shadow: 0 8px 24px rgba(194, 89, 52, 0.14);
+      box-shadow: var(--shadow-lg);
     }
 
     .card-tags {
@@ -295,7 +581,7 @@
     }
 
     .tag-sub {
-      background: #f1f5f9;
+      background: #f5f0ec;
       color: var(--text-muted);
     }
 
@@ -307,14 +593,14 @@
 
     .exam-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
       color: var(--text);
       line-height: 1.4;
     }
 
     .exam-sub {
-      margin: 5px 0 0;
+      margin: 6px 0 0;
       font-size: 13.5px;
       color: var(--text-muted);
       font-weight: 500;
@@ -324,7 +610,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .chip {
@@ -333,8 +619,8 @@
       color: var(--text-muted);
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      padding: 3px 9px;
-      border-radius: 7px;
+      padding: 4px 10px;
+      border-radius: 8px;
     }
 
     .card-footer {
@@ -342,16 +628,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px dashed var(--border);
     }
 
-    .card-file {
-      font-size: 12px;
-      color: #64748b;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .card-total {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
     }
 
     .btn-go {
@@ -363,57 +647,178 @@
       color: #fff;
       font-weight: 700;
       font-size: 13.5px;
-      padding: 9px 16px;
+      padding: 9px 18px;
       border-radius: 10px;
       flex-shrink: 0;
-      transition: background 0.15s ease;
+      box-shadow: 0 2px 8px rgba(194, 89, 52, 0.24);
+      transition: all 0.16s ease;
     }
 
     .btn-go:hover {
       background: var(--primary-dark);
+      transform: translateX(2px);
     }
 
     .empty-state {
       text-align: center;
       background: #fff;
-      border: 1.5px dashed #cbd5e1;
+      border: 1.5px dashed #d6ccc6;
       border-radius: var(--radius);
-      padding: 44px 20px;
+      padding: 48px 20px;
       color: var(--text-muted);
     }
 
-    footer {
-      text-align: center;
-      color: #64748b;
-      font-size: 12.5px;
-      padding: 20px;
+    /* History Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 1200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      max-height: 80vh;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
     }
 
-    @media (max-width: 700px) {
-      .stats-row {
-        grid-template-columns: 1fr;
-        margin-top: -20px;
-      }
-      .exam-grid {
-        grid-template-columns: 1fr;
-      }
-      .search-box {
-        max-width: none;
-        width: 100%;
-      }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-soft);
+    }
+    .modal-header h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--primary-dark); }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+    }
+
+    .history-score {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 24px 20px;
+    }
+
+    /* Scroll to top button */
+    .btn-top-float {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(154, 62, 31, 0.32);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 900;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-top-float.show { display: flex; }
+    .btn-top-float:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+    @media (max-width: 900px) {
+      .nav-links, .nav-phone { display: none; }
+      .nav-mobile-toggle { display: inline-flex; }
+      .hero-card { width: 100%; }
+    }
+
+    @media (max-width: 720px) {
+      .stats-row { grid-template-columns: 1fr; margin-top: -22px; }
+      .exam-grid, .exam-grid.two-col { grid-template-columns: 1fr; }
+      .search-box { max-width: none; width: 100%; }
+      .hero { padding: 34px 16px 54px; }
     }
   </style>
 </head>
 <body>
 
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-top-badges">
-        <span class="hero-badge">📐 Giáo viên: Nguyễn Võ Diễm Thy</span>
-        <a class="hero-badge" href="tel:0937251099">📞 Liên hệ / Zalo: 0937 251 099</a>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a class="nav-brand" href="#top" onclick="resetToAll(event)">
+        <div class="nav-logo">📐</div>
+        <div class="nav-brand-text">
+          <span class="nav-brand-name">Lớp Toán Cô Thy</span>
+          <span class="nav-brand-sub">Nguyễn Võ Diễm Thy</span>
+        </div>
+      </a>
+
+      <div class="nav-links" id="desktop-nav-links"></div>
+
+      <div class="nav-right">
+        <a class="nav-phone" href="tel:0937251099">📞 0937 251 099</a>
+        <button class="nav-mobile-toggle" onclick="toggleMobileNav()" aria-label="Mở menu">☰</button>
       </div>
-      <h1>Lớp Toán Cô Nguyễn Võ Diễm Thy</h1>
-      <p>Kho đề luyện thi Toán THPT trực tuyến • Tự động chấm điểm &amp; Xem lời giải chi tiết</p>
+    </div>
+  </nav>
+
+  <div class="mobile-nav-panel" id="mobile-nav-panel"></div>
+
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">✨ Hệ thống luyện thi trắc nghiệm Toán THPT</div>
+        <h1>Lớp Toán Cô Nguyễn Võ Diễm Thy</h1>
+        <p>Kho đề luyện thi Toán THPT trực tuyến • Tự động chấm điểm &amp; Xem lời giải chi tiết</p>
+        <div class="hero-cta">
+          <a class="btn-hero-primary" href="#kho-de">📚 Bắt đầu luyện đề ngay →</a>
+          <button class="btn-hero-ghost" onclick="openHistoryModal()">🏆 Xem lịch sử làm bài</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-title">Giáo viên phụ trách</div>
+        <div class="hero-card-name">Cô Nguyễn Võ Diễm Thy</div>
+        <div style="font-size:13px; opacity:0.9;">Hỗ trợ giải đáp &amp; tư vấn học tập</div>
+        <a class="hero-card-phone" href="tel:0937251099">📞 ĐT / Zalo: 0937 251 099</a>
+      </div>
     </div>
   </header>
 
@@ -422,18 +827,18 @@
       <div class="stat-icon">📚</div>
       <div>
         <div class="stat-val" id="stat-total">0</div>
-        <div class="stat-lbl">Tổng số đề hiện có</div>
+        <div class="stat-lbl">Tổng số đề luyện tập</div>
       </div>
     </div>
     <div class="stat-card">
       <div class="stat-icon" style="background:#dcfce7;color:#15803d;">✅</div>
       <div>
         <div class="stat-val" id="stat-done">0</div>
-        <div class="stat-lbl">Số đề bạn đã luyện</div>
+        <div class="stat-lbl">Số đề bạn đã hoàn thành</div>
       </div>
     </div>
     <div class="stat-card">
-      <div class="stat-icon" style="background:#fef3c7;color:#b45309;">🏆</div>
+      <div class="stat-icon" style="background:#fef9c3;color:#a16207;">🏆</div>
       <div>
         <div class="stat-val" id="stat-avg">—</div>
         <div class="stat-lbl">Điểm trung bình cao nhất</div>
@@ -441,7 +846,7 @@
     </div>
   </section>
 
-  <main class="main">
+  <main class="main" id="kho-de">
     <div class="toolbar">
       <div class="filter-pills" id="filter-pills"></div>
       <div class="search-box">
@@ -453,12 +858,27 @@
     <div id="catalog-root"></div>
   </main>
 
-  <footer id="footer-info"></footer>
+  <footer id="footer-info">
+    <strong>Lớp Toán Cô Nguyễn Võ Diễm Thy</strong> • Điện thoại / Zalo: <a href="tel:0937251099" style="color:var(--primary-dark);font-weight:700;text-decoration:none;">0937 251 099</a>
+  </footer>
+
+  <button class="btn-top-float" id="btn-top-float" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Lên đầu trang">↑</button>
+
+  <div class="modal-backdrop" id="history-modal" onclick="closeHistoryModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>🏆 Lịch sử làm bài trên máy này</h3>
+        <button class="nav-btn" onclick="closeHistoryModal()">✕</button>
+      </div>
+      <div class="modal-body" id="history-modal-body"></div>
+    </div>
+  </div>
 
   <script src="data/catalog.js"></script>
   <script>
     const catalog = window.EXAM_CATALOG || [];
     const buildMeta = window.SITE_META || {};
+    let categoriesList = [];
     let selectedCategory = 'ALL';
 
     function removeAccents(str) {
@@ -468,12 +888,84 @@
         .toLowerCase();
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function loadHistory() {
       try {
         return JSON.parse(localStorage.getItem('web_luyen_history_v1') || '{}');
       } catch (e) {
         return {};
       }
+    }
+
+    function initCategories() {
+      categoriesList = [];
+      catalog.forEach(item => {
+        if (!categoriesList.includes(item.category)) {
+          categoriesList.push(item.category);
+        }
+      });
+    }
+
+    function renderTopNav() {
+      const desktopEl = document.getElementById('desktop-nav-links');
+      const mobileEl = document.getElementById('mobile-nav-panel');
+
+      let desktopHtml = `
+        <button class="nav-btn ${selectedCategory === 'ALL' ? 'active' : ''}" onclick="navSelectCategory('ALL', true)">🏠 Tất cả đề</button>
+      `;
+      categoriesList.forEach((cat, idx) => {
+        const isActive = selectedCategory === cat ? 'active' : '';
+        desktopHtml += `<button class="nav-btn ${isActive}" onclick="navSelectCategoryIdx(${idx}, true)">📘 ${escapeHtml(cat)}</button>`;
+      });
+      desktopHtml += `<button class="nav-btn" onclick="openHistoryModal()">🏆 Lịch sử</button>`;
+      desktopEl.innerHTML = desktopHtml;
+
+      let mobileHtml = desktopHtml + `
+        <a class="nav-phone" style="justify-content:center; margin-top:6px;" href="tel:0937251099">📞 Gọi / Zalo: 0937 251 099</a>
+      `;
+      mobileEl.innerHTML = mobileHtml;
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('mobile-nav-panel').classList.toggle('open');
+    }
+
+    function closeMobileNav() {
+      document.getElementById('mobile-nav-panel').classList.remove('open');
+    }
+
+    function resetToAll(e) {
+      if (e) e.preventDefault();
+      selectedCategory = 'ALL';
+      document.getElementById('search-input').value = '';
+      renderTopNav();
+      renderFilters();
+      renderCatalog();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navSelectCategory(cat, shouldScroll) {
+      selectedCategory = cat;
+      closeMobileNav();
+      renderTopNav();
+      renderFilters();
+      renderCatalog();
+      if (shouldScroll) {
+        const target = document.getElementById('kho-de');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function navSelectCategoryIdx(idx, shouldScroll) {
+      const cat = categoriesList[idx];
+      if (cat !== undefined) navSelectCategory(cat, shouldScroll);
     }
 
     function updateStats() {
@@ -501,29 +993,19 @@
 
       if (buildMeta.updatedAt) {
         document.getElementById('footer-info').innerHTML =
-          `<strong>Lớp Toán Cô Nguyễn Võ Diễm Thy</strong> • Điện thoại / Zalo: <a href="tel:0937251099" style="color:var(--primary-dark);font-weight:700;text-decoration:none;">0937 251 099</a><br>Cập nhật lần cuối: ${buildMeta.updatedAt} • Tổng cộng ${catalog.length} đề luyện tập`;
+          `<strong>Lớp Toán Cô Nguyễn Võ Diễm Thy</strong> • Điện thoại / Zalo: <a href="tel:0937251099" style="color:var(--primary-dark);font-weight:700;text-decoration:none;">0937 251 099</a><br><span style="font-size:12px;">Cập nhật lần cuối: ${escapeHtml(buildMeta.updatedAt)} • Tổng cộng ${catalog.length} đề luyện tập</span>`;
       }
     }
 
     function renderFilters() {
-      const categories = [];
-      catalog.forEach(item => {
-        if (!categories.includes(item.category)) categories.push(item.category);
-      });
-
       const pillsEl = document.getElementById('filter-pills');
-      let html = `<button class="pill ${selectedCategory === 'ALL' ? 'active' : ''}" onclick="setCategory('ALL')">Tất cả (${catalog.length})</button>`;
-      categories.forEach(cat => {
+      let html = `<button class="pill ${selectedCategory === 'ALL' ? 'active' : ''}" onclick="navSelectCategory('ALL', false)">Tất cả (${catalog.length})</button>`;
+      categoriesList.forEach((cat, idx) => {
         const cnt = catalog.filter(x => x.category === cat).length;
-        html += `<button class="pill ${selectedCategory === cat ? 'active' : ''}" onclick="setCategory(${JSON.stringify(cat)})">${cat} (${cnt})</button>`;
+        const activeCls = selectedCategory === cat ? 'active' : '';
+        html += `<button class="pill ${activeCls}" onclick="navSelectCategoryIdx(${idx}, false)">${escapeHtml(cat)} (${cnt})</button>`;
       });
       pillsEl.innerHTML = html;
-    }
-
-    function setCategory(cat) {
-      selectedCategory = cat;
-      renderFilters();
-      renderCatalog();
     }
 
     function renderCatalog() {
@@ -534,22 +1016,21 @@
       const filtered = catalog.filter(item => {
         if (selectedCategory !== 'ALL' && item.category !== selectedCategory) return false;
         if (!query) return true;
-        const hay = removeAccents(`${item.title} ${item.subtitle} ${item.category} ${item.subtag || ''} ${item.filename}`);
+        const hay = removeAccents(`${item.title} ${item.subtitle} ${item.category} ${item.subtag || ''}`);
         return hay.includes(query);
       });
 
       if (filtered.length === 0) {
         root.innerHTML = `
           <div class="empty-state">
-            <div style="font-size:34px; margin-bottom:8px;">📭</div>
+            <div style="font-size:36px; margin-bottom:8px;">🔎</div>
             <strong>Không tìm thấy đề thi nào phù hợp.</strong>
-            <div style="margin-top:6px; font-size:13.5px;">Hãy thử từ khóa khác hoặc thả thêm file <code>.tex</code> vào thư mục <code>tex\</code> rồi chạy <code>python build.py</code>.</div>
+            <div style="margin-top:6px; font-size:13.5px;">Hãy thử tìm với từ khóa khác hoặc bấm <strong>Tất cả</strong> để xem đầy đủ danh sách đề.</div>
           </div>
         `;
         return;
       }
 
-      // Group by category
       const groups = new Map();
       filtered.forEach(item => {
         if (!groups.has(item.category)) groups.set(item.category, []);
@@ -558,6 +1039,7 @@
 
       let html = '';
       groups.forEach((items, cat) => {
+        const gridCls = items.length <= 2 ? 'exam-grid two-col' : 'exam-grid';
         const cards = items.map(item => {
           const h = history[item.id];
           let doneBadge = '';
@@ -569,7 +1051,7 @@
 
           const chips = [];
           if (item.counts.mc) chips.push(`<span class="chip">${item.counts.mc} Trắc nghiệm</span>`);
-          if (item.counts.tf) chips.push(`<span class="chip">${item.counts.tf} Đúng/Sai</span>`);
+          if (item.counts.tf) chips.push(`<span class="chip">${item.counts.tf} Đúng / Sai</span>`);
           if (item.counts.sa) chips.push(`<span class="chip">${item.counts.sa} Trả lời ngắn</span>`);
           if (item.counts.tl) chips.push(`<span class="chip">${item.counts.tl} Tự luận</span>`);
 
@@ -577,16 +1059,16 @@
             <article class="exam-card">
               <div>
                 <div class="card-tags">
-                  <span class="tag tag-cat">${item.category}</span>
-                  ${item.subtag ? `<span class="tag tag-sub">${item.subtag}</span>` : ''}
+                  <span class="tag tag-cat">${escapeHtml(item.category)}</span>
+                  ${item.subtag ? `<span class="tag tag-sub">${escapeHtml(item.subtag)}</span>` : ''}
                   ${doneBadge}
                 </div>
-                <h3 class="exam-title">${item.title}</h3>
-                <div class="exam-sub">${item.subtitle}</div>
+                <h3 class="exam-title">${escapeHtml(item.title)}</h3>
+                <div class="exam-sub">${escapeHtml(item.subtitle)}</div>
                 <div class="meta-chips">${chips.join('')}</div>
               </div>
               <div class="card-footer">
-                <span class="card-file" title="${item.filename}">Tổng ${item.totalQuestions} câu</span>
+                <span class="card-total">Tổng ${item.totalQuestions} câu</span>
                 <a class="btn-go" href="exam.html?id=${encodeURIComponent(item.id)}">Vào làm bài →</a>
               </div>
             </article>
@@ -596,10 +1078,10 @@
         html += `
           <section class="category-section">
             <div class="category-heading">
-              <h2>${cat}</h2>
+              <h2>📘 ${escapeHtml(cat)}</h2>
               <span class="category-count">${items.length} đề</span>
             </div>
-            <div class="exam-grid">${cards}</div>
+            <div class="${gridCls}">${cards}</div>
           </section>
         `;
       });
@@ -607,8 +1089,54 @@
       root.innerHTML = html;
     }
 
+    function openHistoryModal() {
+      closeMobileNav();
+      const history = loadHistory();
+      const body = document.getElementById('history-modal-body');
+      const doneItems = catalog.filter(item => history[item.id]);
+
+      if (doneItems.length === 0) {
+        body.innerHTML = `
+          <div style="text-align:center; padding:26px 12px; color:var(--text-muted);">
+            <div style="font-size:32px; margin-bottom:8px;">📝</div>
+            Bạn chưa hoàn thành đề nào trên trình duyệt này.<br>Hãy chọn một đề ở trang chủ và bấm <strong>Nộp bài</strong> để lưu kết quả!
+          </div>
+        `;
+      } else {
+        body.innerHTML = doneItems.map(item => {
+          const h = history[item.id];
+          const s1 = (h.bestScore || 0).toFixed(2).replace('.', ',');
+          const s2 = (h.maxScore || 10).toFixed(2).replace('.', ',');
+          return `
+            <div class="history-row">
+              <div style="min-width:0;">
+                <div style="font-weight:700; font-size:14px;">${escapeHtml(item.title)}</div>
+                <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(item.category)} • ${escapeHtml(item.subtitle)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
+                <span class="history-score">${s1}/${s2}đ</span>
+                <a class="btn-go" style="padding:6px 12px; font-size:12.5px;" href="exam.html?id=${encodeURIComponent(item.id)}">Làm lại</a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('history-modal').classList.add('open');
+    }
+
+    function closeHistoryModal() {
+      document.getElementById('history-modal').classList.remove('open');
+    }
+
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('btn-top-float');
+      if (btn) btn.classList.toggle('show', window.scrollY > 360);
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
+      initCategories();
       updateStats();
+      renderTopNav();
       renderFilters();
       renderCatalog();
     });
