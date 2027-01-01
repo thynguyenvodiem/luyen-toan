@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lớp Toán Cô Nguyễn Võ Diễm Thy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f5;
+      --surface: #ffffff;
+      --surface-soft: #fdf9f7;
+      --primary: #c25934;
+      --primary-dark: #9a3e1f;
+      --primary-light: #fdf2ed;
+      --primary-border: #edc3b0;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #eadfd9;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --amber: #ca8a04;
+      --amber-bg: #fef9c3;
+      --radius: 16px;
+      --shadow: 0 1px 3px rgba(67, 20, 7, 0.06), 0 6px 18px rgba(67, 20, 7, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #7c2d12 0%, #b44b27 55%, #d66f42 100%);
+      color: #fff;
+      padding: 40px 20px 58px;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero-top-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    a.hero-badge:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      margin: 8px 0 0;
+      font-size: 15px;
+      opacity: 0.92;
+      max-width: 680px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 1120px;
+      margin: -28px auto 24px;
+      padding: 0 20px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 360px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 38px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(194, 89, 52, 0.16);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .category-section {
+      margin-bottom: 28px;
+    }
+
+    .category-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #f3d2c3;
+    }
+
+    .category-heading h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .category-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .exam-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .exam-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-border);
+      box-shadow: 0 8px 24px rgba(194, 89, 52, 0.14);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-cat {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+    }
+
+    .tag-sub {
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    .tag-done {
+      background: var(--green-bg);
+      color: #15803d;
+      margin-left: auto;
+    }
+
+    .exam-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .exam-sub {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .card-file {
+      font-size: 12px;
+      color: #64748b;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-go {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .btn-go:hover {
+      background: var(--primary-dark);
+    }
+
+    .empty-state {
+      text-align: center;
+      background: #fff;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 44px 20px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 12.5px;
+      padding: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .stats-row {
+        grid-template-columns: 1fr;
+        margin-top: -20px;
+      }
+      .exam-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-box {
+        max-width: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top-badges">
+        <span class="hero-badge">📐 Giáo viên: Nguyễn Võ Diễm Thy</span>
+        <a class="hero-badge" href="tel:0937251099">📞 Liên hệ / Zalo: 0937 251 099</a>
+      </div>
+      <h1>Lớp Toán Cô Nguyễn Võ Diễm Thy</h1>
+      <p>Kho đề luyện thi Toán THPT trực tuyến • Tự động chấm điểm &amp; Xem lời giải chi tiết</p>
+    </div>
+  </header>
+
+  <section class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon">📚</div>
+      <div>
+        <div class="stat-val" id="stat-total">0</div>
+        <div class="stat-lbl">Tổng số đề hiện có</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#dcfce7;color:#15803d;">✅</div>
+      <div>
+        <div class="stat-val" id="stat-done">0</div>
+        <div class="stat-lbl">Số đề bạn đã luyện</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#fef3c7;color:#b45309;">🏆</div>
+      <div>
+        <div class="stat-val" id="stat-avg">—</div>
+        <div class="stat-lbl">Điểm trung bình cao nhất</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="toolbar">
+      <div class="filter-pills" id="filter-pills"></div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Tìm theo tên đề, trường, lớp..." oninput="renderCatalog()" />
+      </div>
+    </div>
+
+    <div id="catalog-root"></div>
+  </main>
+
+  <footer id="footer-info"></footer>
+
+  <script src="data/catalog.js"></script>
+  <script>
+    const catalog = window.EXAM_CATALOG || [];
+    const buildMeta = window.SITE_META || {};
+    let selectedCategory = 'ALL';
+
+    function removeAccents(str) {
+      return String(str || '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    }
+
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem('web_luyen_history_v1') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function updateStats() {
+      const history = loadHistory();
+      document.getElementById('stat-total').textContent = catalog.length;
+
+      let doneCount = 0;
+      let scoreSum = 0;
+      let scoreCount = 0;
+      catalog.forEach(item => {
+        const h = history[item.id];
+        if (h) {
+          doneCount++;
+          if (typeof h.bestScore === 'number' && typeof h.maxScore === 'number' && h.maxScore > 0) {
+            scoreSum += (h.bestScore / h.maxScore) * 10;
+            scoreCount++;
+          }
+        }
+      });
+
+      document.getElementById('stat-done').textContent = `${doneCount}/${catalog.length}`;
+      document.getElementById('stat-avg').textContent = scoreCount
+        ? (scoreSum / scoreCount).toFixed(2).replace('.', ',') + '/10'
+        : '—';
+
+      if (buildMeta.updatedAt) {
+        document.getElementById('footer-info').innerHTML =
+          `<strong>Lớp Toán Cô Nguyễn Võ Diễm Thy</strong> • Điện thoại / Zalo: <a href="tel:0937251099" style="color:var(--primary-dark);font-weight:700;text-decoration:none;">0937 251 099</a><br>Cập nhật lần cuối: ${buildMeta.updatedAt} • Tổng cộng ${catalog.length} đề luyện tập`;
+      }
+    }
+
+    function renderFilters() {
+      const categories = [];
+      catalog.forEach(item => {
+        if (!categories.includes(item.category)) categories.push(item.category);
+      });
+
+      const pillsEl = document.getElementById('filter-pills');
+      let html = `<button class="pill ${selectedCategory === 'ALL' ? 'active' : ''}" onclick="setCategory('ALL')">Tất cả (${catalog.length})</button>`;
+      categories.forEach(cat => {
+        const cnt = catalog.filter(x => x.category === cat).length;
+        html += `<button class="pill ${selectedCategory === cat ? 'active' : ''}" onclick="setCategory(${JSON.stringify(cat)})">${cat} (${cnt})</button>`;
+      });
+      pillsEl.innerHTML = html;
+    }
+
+    function setCategory(cat) {
+      selectedCategory = cat;
+      renderFilters();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const root = document.getElementById('catalog-root');
+      const query = removeAccents(document.getElementById('search-input').value.trim());
+      const history = loadHistory();
+
+      const filtered = catalog.filter(item => {
+        if (selectedCategory !== 'ALL' && item.category !== selectedCategory) return false;
+        if (!query) return true;
+        const hay = removeAccents(`${item.title} ${item.subtitle} ${item.category} ${item.subtag || ''} ${item.filename}`);
+        return hay.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        root.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:34px; margin-bottom:8px;">📭</div>
+            <strong>Không tìm thấy đề thi nào phù hợp.</strong>
+            <div style="margin-top:6px; font-size:13.5px;">Hãy thử từ khóa khác hoặc thả thêm file <code>.tex</code> vào thư mục <code>tex\</code> rồi chạy <code>python build.py</code>.</div>
+          </div>
+        `;
+        return;
+      }
+
+      // Group by category
+      const groups = new Map();
+      filtered.forEach(item => {
+        if (!groups.has(item.category)) groups.set(item.category, []);
+        groups.get(item.category).push(item);
+      });
+
+      let html = '';
+      groups.forEach((items, cat) => {
+        const cards = items.map(item => {
+          const h = history[item.id];
+          let doneBadge = '';
+          if (h && typeof h.bestScore === 'number') {
+            const s1 = h.bestScore.toFixed(2).replace('.', ',');
+            const s2 = (h.maxScore || 10).toFixed(2).replace('.', ',');
+            doneBadge = `<span class="tag tag-done">✓ Cao nhất: ${s1}/${s2}đ</span>`;
+          }
+
+          const chips = [];
+          if (item.counts.mc) chips.push(`<span class="chip">${item.counts.mc} Trắc nghiệm</span>`);
+          if (item.counts.tf) chips.push(`<span class="chip">${item.counts.tf} Đúng/Sai</span>`);
+          if (item.counts.sa) chips.push(`<span class="chip">${item.counts.sa} Trả lời ngắn</span>`);
+          if (item.counts.tl) chips.push(`<span class="chip">${item.counts.tl} Tự luận</span>`);
+
+          return `
+            <article class="exam-card">
+              <div>
+                <div class="card-tags">
+                  <span class="tag tag-cat">${item.category}</span>
+                  ${item.subtag ? `<span class="tag tag-sub">${item.subtag}</span>` : ''}
+                  ${doneBadge}
+                </div>
+                <h3 class="exam-title">${item.title}</h3>
+                <div class="exam-sub">${item.subtitle}</div>
+                <div class="meta-chips">${chips.join('')}</div>
+              </div>
+              <div class="card-footer">
+                <span class="card-file" title="${item.filename}">Tổng ${item.totalQuestions} câu</span>
+                <a class="btn-go" href="exam.html?id=${encodeURIComponent(item.id)}">Vào làm bài →</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        html += `
+          <section class="category-section">
+            <div class="category-heading">
+              <h2>${cat}</h2>
+              <span class="category-count">${items.length} đề</span>
+            </div>
+            <div class="exam-grid">${cards}</div>
+          </section>
+        `;
+      });
+
+      root.innerHTML = html;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateStats();
+      renderFilters();
+      renderCatalog();
+    });
+  </script>
+</body>
+</html>
