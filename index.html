@@ -862,8 +862,9 @@
         <h1>Lớp Toán Cô Nguyễn Võ Diễm Thy</h1>
         <p>Kho đề luyện thi Toán THPT trực tuyến • Tự động chấm điểm &amp; Xem lời giải chi tiết</p>
         <div class="hero-cta">
-          <a class="btn-hero-primary" href="#kho-de">📚 Bắt đầu luyện đề ngay →</a>
-          <button class="btn-hero-ghost" onclick="openHistoryModal()">🏆 Xem lịch sử làm bài</button>
+          <a class="btn-hero-primary" href="#kho-de">📝 Vào Phòng thi ngay →</a>
+          <a class="btn-hero-ghost" href="bank.html">📚 Ngân hàng theo Chương / Bài</a>
+          <button class="btn-hero-ghost" onclick="openHistoryModal()">🏆 Lịch sử làm bài</button>
         </div>
       </div>
 
@@ -928,7 +929,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101182537"></script>
+  <script src="data/catalog.js?v=20270101190259"></script>
   <script>
     const catalog = window.EXAM_CATALOG || [];
     const buildMeta = window.SITE_META || {};
@@ -1011,7 +1012,8 @@
       const mobileEl = document.getElementById('mobile-nav-panel');
 
       let desktopHtml = `
-        <button class="nav-btn ${selectedCategory === 'ALL' ? 'active' : ''}" onclick="navSelectCategory('ALL', true)">🏠 Tất cả đề</button>
+        <button class="nav-btn ${selectedCategory === 'ALL' ? 'active' : ''}" onclick="navSelectCategory('ALL', true)">📝 Phòng thi</button>
+        <a class="nav-btn" href="bank.html" style="text-decoration:none;">📚 Ngân hàng</a>
       `;
       categoriesList.forEach((cat, idx) => {
         const isActive = selectedCategory === cat ? 'active' : '';
@@ -1150,7 +1152,11 @@
         groups.get(item.category).push(item);
       });
 
-      let html = '';
+      let html = `
+        <a class="switcher-item" href="bank.html" style="font-weight:700; color:var(--primary-dark); border-bottom:1px solid var(--border); margin-bottom:4px; border-radius:8px;">
+          📚 Mở Ngân hàng câu hỏi theo Chương / Bài
+        </a>
+      `;
       groups.forEach((items, cat) => {
         const gridCls = items.length <= 2 ? 'exam-grid two-col' : 'exam-grid';
         const cards = items.map(item => {

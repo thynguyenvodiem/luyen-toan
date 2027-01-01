@@ -6,7 +6,6 @@ window.EXAM_CATALOG = [
     "title": "ĐỀ THI GIỮA HỌC KỲ II NĂM HỌC 2025-2026",
     "subtitle": "THPT Lương Thế Vinh - Hà Nội",
     "durationMinutes": 90,
-    "filename": "Toan-11/1-TN-DS-TLN-THPT-LuongTheVinh-HaNoi-GHKII-NH25-26.tex",
     "counts": {
       "mc": 12,
       "tf": 4,
@@ -22,7 +21,6 @@ window.EXAM_CATALOG = [
     "title": "ĐỀ THI GIỮA HỌC KỲ I NĂM HỌC 2025-2026",
     "subtitle": "THPT Chuyên Lê Quý Đôn - Khánh Hòa",
     "durationMinutes": 90,
-    "filename": "Toan-11/1-TN-DS-TLN-TL-THPT-Chuyen-LeQuyDon-KhanhHoa-GHKII-N25-26.tex",
     "counts": {
       "mc": 12,
       "tf": 2,
@@ -38,7 +36,6 @@ window.EXAM_CATALOG = [
     "title": "ÔN TẬP GIỮA KỲ II KHỐI 12 NĂM 2026",
     "subtitle": "Biên soạn: Vũ Hồng Toàn • Phản biện: Đỗ Đức Nam",
     "durationMinutes": 90,
-    "filename": "Toan-12/2-TK-GK2-KN-1-2526.tex",
     "counts": {
       "mc": 12,
       "tf": 2,
@@ -54,7 +51,6 @@ window.EXAM_CATALOG = [
     "title": "ĐỀ THI HỌC KỲ I NĂM HỌC 2025-2026",
     "subtitle": "THPT Bùi Thị Xuân-TP.HCM",
     "durationMinutes": 90,
-    "filename": "Toan-12/hki-bui-thi-xuan-2526.tex",
     "counts": {
       "mc": 12,
       "tf": 4,
@@ -64,4 +60,4 @@ window.EXAM_CATALOG = [
     "totalQuestions": 22
   }
 ];
-window.SITE_META = {"updatedAt": "01/01/2027 18:25", "totalExams": 4};
+window.SITE_META = {"updatedAt": "01/01/2027 19:02", "totalExams": 4, "totalQuestions": 86};

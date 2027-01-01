@@ -1527,7 +1527,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101182537"></script>
+  <script src="data/catalog.js?v=20270101190259"></script>
   <script>
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyayBmsOYyLdaCYwOvwyJDlpnAQSRy88Ldq8e18UFK-UXefYi9NTT0YyQtYNNFCKcYD/exec";
     let currentExam = null;
@@ -1535,6 +1535,7 @@
     let userAnswers = {};
     let isSubmitted = false;
     let isExamStarted = false;
+    let isCustomPractice = false;
     let allSolutionsOpen = false;
     let totalDurationSeconds = 90 * 60;
     let remainingSeconds = 90 * 60;
@@ -1828,7 +1829,11 @@
         groups.get(item.category).push(item);
       });
 
-      let html = '';
+      let html = `
+        <a class="switcher-item" href="bank.html" style="font-weight:700; color:var(--primary-dark); border-bottom:1px solid var(--border); margin-bottom:4px; border-radius:8px;">
+          📚 Mở Ngân hàng câu hỏi theo Chương / Bài
+        </a>
+      `;
       groups.forEach((items, cat) => {
         html += `<div class="switcher-cat">${escapeHtml(cat)}</div>`;
         items.forEach(item => {
@@ -2381,6 +2386,12 @@
       const syncEl = document.getElementById('sync-status');
       if (!syncEl) return;
 
+      if (isCustomPractice) {
+        syncEl.style.display = 'inline-flex';
+        syncEl.textContent = '📝 Đề tự luyện từ Ngân hàng — Kết quả chỉ hiển thị để em tự ôn tập.';
+        return;
+      }
+
       if (isTeacherMode() || isTestStudentName(payload.studentName)) {
         syncEl.style.display = 'inline-flex';
         syncEl.textContent = '🔧 Chế độ Test (Giáo viên): Đã chấm thử, KHÔNG gửi về Google Sheets.';
@@ -2417,7 +2428,7 @@
       autoQs.forEach(x => { if (isQuestionAnswered(x.i)) done++; });
 
       const info = getStudentInfo();
-      if (!isTeacherMode() && (!info.name || !info.cls)) {
+      if (!isTeacherMode() && !isCustomPractice && (!info.name || !info.cls)) {
         openSubmitModal(done, autoQs.length);
         return;
       }
@@ -2534,7 +2545,7 @@
       document.getElementById('mob-submit-btn').disabled = false;
       remainingSeconds = totalDurationSeconds;
 
-      if (isTeacherMode()) {
+      if (isTeacherMode() || isCustomPractice) {
         enterExamWorkspace(false);
       } else {
         showStartGate();
@@ -2561,6 +2572,44 @@
       `;
     }
 
+    function initializeLoadedExam(examObj) {
+      currentExam = examObj;
+      questionsData = currentExam.questions || [];
+      const mins = currentExam.durationMinutes || 90;
+      totalDurationSeconds = mins * 60;
+      remainingSeconds = totalDurationSeconds;
+
+      const fullSub = `${currentExam.category}${currentExam.subtag ? ' • ' + currentExam.subtag : ''} • ${currentExam.subtitle}`;
+      document.title = `${currentExam.title} - Cô Nguyễn Võ Diễm Thy`;
+      document.getElementById('exam-title').textContent = currentExam.title;
+      document.getElementById('exam-subtitle').textContent = fullSub;
+      document.getElementById('mob-exam-title').textContent = currentExam.title;
+      document.getElementById('mob-exam-subtitle').textContent = fullSub;
+
+      // Populate Start Gate summary
+      document.getElementById('gate-title').textContent = currentExam.title;
+      document.getElementById('gate-subtitle').textContent = fullSub;
+      const c = currentExam.counts || {};
+      const metaChips = [`<span class="start-meta-chip">⏱ Thời gian: ${mins} phút</span>`, `<span class="start-meta-chip">📝 Tổng: ${questionsData.length} câu</span>`];
+      if (c.mc) metaChips.push(`<span class="start-meta-chip">${c.mc} Trắc nghiệm</span>`);
+      if (c.tf) metaChips.push(`<span class="start-meta-chip">${c.tf} Đúng/Sai</span>`);
+      if (c.sa) metaChips.push(`<span class="start-meta-chip">${c.sa} Trả lời ngắn</span>`);
+      if (c.tl) metaChips.push(`<span class="start-meta-chip">${c.tl} Tự luận</span>`);
+      document.getElementById('gate-meta').innerHTML = metaChips.join('');
+
+      if (isCustomPractice) {
+        const stuCard = document.getElementById('student-card');
+        if (stuCard) stuCard.style.display = 'none';
+        enterExamWorkspace(false);
+      } else if (isTeacherMode()) {
+        enterExamWorkspace(false);
+      } else if (loadDraft()) {
+        enterExamWorkspace(false);
+      } else {
+        showStartGate();
+      }
+    }
+
     function bootExam() {
       const params = new URLSearchParams(window.location.search);
       const rawId = params.get('id') || '';
@@ -2574,45 +2623,34 @@
         return;
       }
 
+      if (safeId === 'custom') {
+        isCustomPractice = true;
+        try {
+          const rawCustom = sessionStorage.getItem('web_luyen_custom_exam_v1');
+          if (!rawCustom) {
+            showLoadError('Chưa có danh sách câu hỏi tự luyện. Hãy chọn câu trong mục Ngân hàng rồi bấm "Làm bài trực tiếp".');
+            return;
+          }
+          const customExam = JSON.parse(rawCustom);
+          if (!customExam || !Array.isArray(customExam.questions) || customExam.questions.length === 0) {
+            showLoadError('Danh sách câu hỏi tự luyện trống.');
+            return;
+          }
+          initializeLoadedExam(customExam);
+        } catch (e) {
+          showLoadError('Không đọc được bộ câu hỏi tự luyện.');
+        }
+        return;
+      }
+
       const script = document.createElement('script');
-      script.src = `data/${safeId}.js?v=20270101182537`;
+      script.src = `data/${safeId}.js?v=20270101190259`;
       script.onload = () => {
         if (!window.EXAM_DATA) {
           showLoadError('File dữ liệu đề thi không hợp lệ.');
           return;
         }
-        currentExam = window.EXAM_DATA;
-        questionsData = currentExam.questions || [];
-        const mins = currentExam.durationMinutes || 90;
-        totalDurationSeconds = mins * 60;
-        remainingSeconds = totalDurationSeconds;
-
-        const fullSub = `${currentExam.category}${currentExam.subtag ? ' • ' + currentExam.subtag : ''} • ${currentExam.subtitle}`;
-        document.title = `${currentExam.title} - Cô Nguyễn Võ Diễm Thy`;
-        document.getElementById('exam-title').textContent = currentExam.title;
-        document.getElementById('exam-subtitle').textContent = fullSub;
-        document.getElementById('mob-exam-title').textContent = currentExam.title;
-        document.getElementById('mob-exam-subtitle').textContent = fullSub;
-
-        // Populate Start Gate summary
-        document.getElementById('gate-title').textContent = currentExam.title;
-        document.getElementById('gate-subtitle').textContent = fullSub;
-        const c = currentExam.counts || {};
-        const metaChips = [`<span class="start-meta-chip">⏱ Thời gian: ${mins} phút</span>`, `<span class="start-meta-chip">📝 Tổng: ${questionsData.length} câu</span>`];
-        if (c.mc) metaChips.push(`<span class="start-meta-chip">${c.mc} Trắc nghiệm</span>`);
-        if (c.tf) metaChips.push(`<span class="start-meta-chip">${c.tf} Đúng/Sai</span>`);
-        if (c.sa) metaChips.push(`<span class="start-meta-chip">${c.sa} Trả lời ngắn</span>`);
-        if (c.tl) metaChips.push(`<span class="start-meta-chip">${c.tl} Tự luận</span>`);
-        document.getElementById('gate-meta').innerHTML = metaChips.join('');
-
-        // Teacher Test Mode or resuming an active draft skips the Start Gate
-        if (isTeacherMode()) {
-          enterExamWorkspace(false);
-        } else if (loadDraft()) {
-          enterExamWorkspace(false);
-        } else {
-          showStartGate();
-        }
+        initializeLoadedExam(window.EXAM_DATA);
       };
       script.onerror = () => {
         showLoadError('Không tìm thấy đề thi được yêu cầu. Vui lòng quay lại trang chủ để chọn đề.');

@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngân hàng câu hỏi — Lớp Toán Cô Nguyễn Võ Diễm Thy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --primary: #6b0f26;
+      --primary-mid: #8c1d35;
+      --primary-hover: #520b1d;
+      --primary-soft: #fdf2f4;
+      --primary-border: #e8b8c3;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #fca5a5;
+      --radius: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 2px 8px rgba(79, 11, 28, 0.06);
+      --header-h: 64px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-top: var(--header-h);
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    /* Sticky Top Navbar */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6b0f26 0%, #8c1d35 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .brand-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-light);
+      display: block;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .nav-tab {
+      text-decoration: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover:not(.active) { color: var(--primary); }
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-cart {
+      border: 1.5px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-cart.has-items { background: var(--primary); color: #fff; }
+    .btn-cart:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; }
+
+    /* Layout */
+    .page-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .bank-layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .bank-sidebar {
+      position: sticky;
+      top: calc(var(--header-h) + 18px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      max-height: calc(100vh - var(--header-h) - 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .side-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+    }
+
+    .side-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .side-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-wrap { position: relative; }
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 12px 9px 34px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-wrap input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(107, 15, 38, 0.1);
+    }
+    .search-ico {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .tree-scroll {
+      overflow-y: auto;
+      flex: 1;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tree-node-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.35;
+    }
+    .tree-node-btn:hover { background: var(--bg); color: var(--primary); }
+    .tree-node-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .tree-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-light);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 1px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .tree-node-btn.active .tree-count {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tree-group { margin-bottom: 2px; }
+    .tree-grade-header { display: flex; align-items: center; gap: 4px; }
+    .tree-caret {
+      border: none;
+      background: transparent;
+      color: var(--text-light);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .tree-caret:hover { background: var(--bg); color: var(--primary); }
+    .tree-children {
+      padding-left: 14px;
+      margin-left: 11px;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 2px;
+    }
+    .tree-children.collapsed { display: none; }
+    .tree-lesson-btn { font-size: 12.5px; color: var(--text-muted); padding: 6px 9px; }
+
+    /* Right Pane */
+    .bank-main { min-width: 0; width: 100%; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    @media (hover: hover) {
+      .btn:hover:not(:disabled):not(.btn-primary) {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: var(--primary-soft);
+      }
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #fff;
+    }
+    .btn-danger-outline { color: var(--red); border-color: var(--red-border); }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--red-bg); color: var(--red); border-color: var(--red); }
+
+    .bank-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bank-toolbar-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .bank-heading { margin: 0; font-size: 18px; font-weight: 800; color: var(--primary); }
+    .bank-sub { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .f-chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .f-chip.active, .f-chip.active:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 14px 0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .pagination-info { color: var(--primary); font-weight: 800; }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+      max-width: 100%;
+    }
+    .q-card.in-cart {
+      border-color: var(--primary-border);
+      box-shadow: inset 3px 0 0 var(--primary), var(--shadow-sm);
+    }
+
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .q-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+    .badge-slate { background: #f1f5f9; color: var(--text-muted); border: 1px solid var(--border); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+
+    .q-stem {
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 2px 0;
+    }
+
+    /* Interactive SVG Figure Zoom Controls */
+    .fig-wrapper {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 12px 0;
+      max-width: 100%;
+    }
+    .fig-viewport {
+      flex: 1;
+      min-width: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      overflow: auto;
+      max-height: 70vh;
+    }
+    .fig-viewport img {
+      max-width: 100%;
+      height: auto;
+      display: inline-block;
+      vertical-align: middle;
+      transition: width 0.16s ease;
+    }
+    .fig-viewport.zoomed img { max-width: none; }
+    .fig-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 5px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .fig-btn {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fig-btn:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+    .fig-zoom-pct { font-size: 10px; font-weight: 700; color: var(--text-muted); line-height: 1; }
+
+    .table-wrap { overflow-x: auto; overflow-y: hidden; margin: 12px 0; }
+    .math-table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+    .math-table th, .math-table td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: center; }
+    .math-table th { background: #f8fafc; font-weight: 700; }
+
+    .mc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .mc-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .mc-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .mc-body { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; }
+
+    .tf-list { display: flex; flex-direction: column; gap: 8px; }
+    .tf-row {
+      padding: 10px 13px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sol-box {
+      display: none;
+      margin-top: 12px;
+      padding: 15px 17px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 9px;
+      font-size: 14.5px;
+      line-height: 1.8;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .sol-box.open { display: block; }
+    .sol-title { font-size: 12.5px; font-weight: 800; text-transform: uppercase; color: var(--primary); margin-bottom: 6px; }
+    .sol-list { margin: 6px 0; padding-left: 20px; }
+    .sol-list li { margin-bottom: 5px; }
+    .sol-itemchoice { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .sol-ic-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .sol-ic-label { font-weight: 800; color: var(--primary); min-width: 22px; }
+    .sol-ic-content { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; }
+
+    /* Modal Giỏ Đề tự luyện */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 1500;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 620px;
+      max-height: 84vh;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.24);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--primary); }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cart-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 2000;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      padding: 20px 16px 32px;
+    }
+
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+    @media (max-width: 960px) {
+      .bank-layout { grid-template-columns: minmax(0, 1fr); }
+      .bank-sidebar { position: static; max-height: 340px; }
+    }
+    @media (max-width: 640px) {
+      .header-inner { padding: 0 10px; gap: 6px; }
+      .brand-sub { display: none; }
+      .brand-name { font-size: 13px; }
+      .nav-tab { padding: 6px 10px; font-size: 12px; }
+      .btn-cart { padding: 6px 10px; font-size: 12px; }
+      .page-wrap { padding: 12px; }
+      .mc-grid { grid-template-columns: 1fr; }
+      .q-card { padding: 15px; }
+      .fig-btn { width: 30px; height: 30px; font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark">📐</div>
+        <div>
+          <span class="brand-name">Lớp Toán Cô Thy</span>
+          <span class="brand-sub">Nguyễn Võ Diễm Thy</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a class="nav-tab" href="index.html">Phòng thi</a>
+        <a class="nav-tab active" href="bank.html">Ngân hàng</a>
+      </nav>
+
+      <div class="header-right">
+        <button class="btn-cart" id="cart-btn" onclick="openCartModal()">
+          Đề tự luyện · <span id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="bank-layout">
+      <aside class="bank-sidebar">
+        <div class="side-tabs">
+          <button class="side-tab active" id="stab-topic" onclick="setSidebarTab('topic')">Theo Dạng</button>
+          <button class="side-tab" id="stab-exam" onclick="setSidebarTab('exam')">Theo Đề</button>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-ico">🔍</span>
+          <input type="text" id="bank-search" placeholder="Tìm chương, bài, dạng, tên đề..." oninput="onBankSearch()" />
+        </div>
+
+        <div class="tree-scroll" id="sidebar-tree"></div>
+      </aside>
+
+      <div class="bank-main">
+        <div class="bank-toolbar">
+          <div class="bank-toolbar-top">
+            <div>
+              <h1 class="bank-heading" id="bank-title">Tất cả câu hỏi</h1>
+              <div class="bank-sub" id="bank-subtitle">Đang tải ngân hàng câu hỏi...</div>
+            </div>
+            <button class="btn" onclick="addCurrentPageToCart()">+ Thêm trang này vào đề luyện</button>
+          </div>
+          <div class="filter-chips" id="type-filters">
+            <button class="f-chip active" data-type="ALL" onclick="setTypeFilter('ALL')">Tất cả</button>
+            <button class="f-chip" data-type="mc" onclick="setTypeFilter('mc')">Phần I · Trắc nghiệm</button>
+            <button class="f-chip" data-type="tf" onclick="setTypeFilter('tf')">Phần II · Đúng / Sai</button>
+            <button class="f-chip" data-type="sa" onclick="setTypeFilter('sa')">Phần III · Trả lời ngắn</button>
+            <button class="f-chip" data-type="tl" onclick="setTypeFilter('tl')">Tự luận</button>
+          </div>
+        </div>
+
+        <div class="pagination" id="pag-top"></div>
+        <div id="bank-questions"></div>
+        <div class="pagination" id="pag-bottom"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <strong>Lớp Toán Cô Nguyễn Võ Diễm Thy</strong> • ĐT / Zalo: <a href="tel:0937251099" style="color:var(--primary);font-weight:700;text-decoration:none;">0937 251 099</a>
+  </footer>
+
+  <!-- Modal Giỏ Đề Tự Luyện (Chỉ làm bài trực tiếp - bảo mật 100% file LaTeX gốc) -->
+  <div class="modal-backdrop" id="cart-modal" onclick="closeCartModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>📝 Đề tự luyện của em (<span id="modal-cart-count">0</span> câu)</h3>
+        <button class="btn" style="padding:5px 10px;" onclick="closeCartModal()">✕</button>
+      </div>
+      <div class="modal-body" id="cart-modal-body"></div>
+      <div class="modal-foot">
+        <button class="btn btn-danger-outline" id="btn-clear-cart" onclick="clearCart()">🗑 Xóa tất cả</button>
+        <button class="btn btn-primary" id="btn-run-cart" onclick="startCustomPractice()">▶ Làm bài trực tiếp</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data/bank.js?v=20270101190259"></script>
+  <script>
+    const CART_KEY = 'web_luyen_custom_cart_v1';
+    const PAGE_SIZE = 10;
+
+    let bankData = { exams: [], questions: [] };
+    let questionMap = new Map();
+    let cartIds = [];
+    let sidebarTab = 'topic';
+    let selectedFilter = { kind: 'ALL', label: 'Tất cả câu hỏi' };
+    let typeFilter = 'ALL';
+    let bankPage = 1;
+    let expandedNodes = new Set();
+
+    function removeAccents(str) {
+      return String(str || '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function renderKaTeX(el) {
+      if (window.renderMathInElement && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function enhanceFigures(container) {
+      if (!container) return;
+      container.querySelectorAll('figure.tikz-figure').forEach(fig => {
+        if (fig.dataset.enhanced === '1') return;
+        const img = fig.querySelector('img');
+        if (!img) return;
+        fig.dataset.enhanced = '1';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'fig-wrapper';
+        const viewport = document.createElement('div');
+        viewport.className = 'fig-viewport';
+        viewport.appendChild(img);
+
+        const controls = document.createElement('div');
+        controls.className = 'fig-controls';
+
+        const btnPlus = document.createElement('button');
+        btnPlus.type = 'button'; btnPlus.className = 'fig-btn'; btnPlus.textContent = '+'; btnPlus.title = 'Phóng to';
+        const btnMinus = document.createElement('button');
+        btnMinus.type = 'button'; btnMinus.className = 'fig-btn'; btnMinus.textContent = '−'; btnMinus.title = 'Thu nhỏ';
+        const btnReset = document.createElement('button');
+        btnReset.type = 'button'; btnReset.className = 'fig-btn'; btnReset.textContent = '↺'; btnReset.title = 'Kích thước gốc';
+        const pctLabel = document.createElement('span');
+        pctLabel.className = 'fig-zoom-pct'; pctLabel.textContent = '100%';
+
+        let scale = 1.0, baseWidth = 0;
+        function getBaseWidth() {
+          if (baseWidth > 0) return baseWidth;
+          const rw = img.getBoundingClientRect().width;
+          if (rw > 20) { baseWidth = rw; return baseWidth; }
+          return img.naturalWidth > 20 ? img.naturalWidth : 260;
+        }
+        function applyZoom() {
+          pctLabel.textContent = Math.round(scale * 100) + '%';
+          if (Math.abs(scale - 1.0) < 0.01) {
+            viewport.classList.remove('zoomed');
+            img.style.width = '';
+          } else {
+            viewport.classList.add('zoomed');
+            img.style.width = Math.round(getBaseWidth() * scale) + 'px';
+          }
+          btnPlus.disabled = scale >= 2.2;
+          btnMinus.disabled = scale <= 0.6;
+          btnReset.disabled = Math.abs(scale - 1.0) < 0.01;
+        }
+        btnPlus.addEventListener('click', () => { scale = Math.min(2.2, Math.round((scale + 0.2) * 10) / 10); applyZoom(); });
+        btnMinus.addEventListener('click', () => { scale = Math.max(0.6, Math.round((scale - 0.2) * 10) / 10); applyZoom(); });
+        btnReset.addEventListener('click', () => { scale = 1.0; applyZoom(); });
+
+        applyZoom();
+        controls.append(btnPlus, btnMinus, btnReset, pctLabel);
+        wrapper.append(viewport, controls);
+        fig.replaceWith(wrapper);
+      });
+    }
+
+    /* Cart */
+    function loadCart() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+        cartIds = Array.isArray(raw) ? raw.filter(id => questionMap.has(id)) : [];
+      } catch (e) { cartIds = []; }
+      updateCartBadge();
+    }
+    function saveCart() {
+      try { localStorage.setItem(CART_KEY, JSON.stringify(cartIds)); } catch (e) {}
+      updateCartBadge();
+    }
+    function updateCartBadge() {
+      document.getElementById('cart-count').textContent = cartIds.length;
+      document.getElementById('cart-btn').classList.toggle('has-items', cartIds.length > 0);
+    }
+    function toggleCartItem(uid) {
+      const idx = cartIds.indexOf(uid);
+      if (idx === -1) { cartIds.push(uid); showToast('Đã thêm câu vào Đề tự luyện'); }
+      else { cartIds.splice(idx, 1); showToast('Đã gỡ câu khỏi Đề tự luyện'); }
+      saveCart();
+      renderBankQuestions();
+    }
+    function removeCartItem(uid) {
+      cartIds = cartIds.filter(id => id !== uid);
+      saveCart();
+      renderCartModalBody();
+      renderBankQuestions();
+    }
+    function clearCart() {
+      if (cartIds.length === 0) return;
+      if (!confirm('Xóa toàn bộ câu hỏi trong Đề tự luyện?')) return;
+      cartIds = [];
+      saveCart();
+      renderCartModalBody();
+      renderBankQuestions();
+    }
+    function openCartModal() {
+      renderCartModalBody();
+      document.getElementById('cart-modal').classList.add('open');
+    }
+    function closeCartModal() {
+      document.getElementById('cart-modal').classList.remove('open');
+    }
+    function renderCartModalBody() {
+      document.getElementById('modal-cart-count').textContent = cartIds.length;
+      const body = document.getElementById('cart-modal-body');
+      const hasItems = cartIds.length > 0;
+      document.getElementById('btn-clear-cart').disabled = !hasItems;
+      document.getElementById('btn-run-cart').disabled = !hasItems;
+
+      if (!hasItems) {
+        body.innerHTML = `<div style="text-align:center; padding:32px 12px; color:var(--text-muted);">
+          <div style="font-size:32px; margin-bottom:8px;">📝</div>
+          <strong>Chưa có câu hỏi nào được chọn</strong>
+          <div style="font-size:13px; margin-top:4px;">Bấm <strong>+ Thêm vào đề luyện</strong> ở các câu hỏi để tự ghép thành 1 bài luyện tập riêng!</div>
+        </div>`;
+        return;
+      }
+
+      const typeNames = { mc: 'Phần I · TN', tf: 'Phần II · Đ/S', sa: 'Phần III · TLN', tl: 'Tự luận' };
+      body.innerHTML = cartIds.map((uid, i) => {
+        const q = questionMap.get(uid);
+        if (!q) return '';
+        return `
+          <div class="cart-item">
+            <div style="min-width:0; flex:1;">
+              <div class="q-badges">
+                <span class="badge badge-primary">Câu ${i + 1}</span>
+                <span class="badge badge-slate">${typeNames[q.type] || q.type}</span>
+                ${q.meta.id6 ? `<span class="badge badge-slate">${escapeHtml(q.meta.id6)}</span>` : ''}
+              </div>
+              <div style="font-size:13px; margin-top:4px; color:var(--text);">${escapeHtml(q.preview)}</div>
+            </div>
+            <button class="btn btn-danger-outline" style="padding:4px 9px;" onclick="removeCartItem('${uid}')">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startCustomPractice() {
+      if (cartIds.length === 0) return;
+      const order = { mc: 1, tf: 2, sa: 3, tl: 4 };
+      const selected = cartIds
+        .map(uid => questionMap.get(uid))
+        .filter(Boolean)
+        .sort((a, b) => (order[a.type] || 9) - (order[b.type] || 9));
+
+      const counters = { mc: 0, tf: 0, sa: 0, tl: 0 };
+      const secMap = { mc: 1, tf: 2, sa: 3, tl: 4 };
+      const formattedQs = selected.map((q, idx) => {
+        counters[q.type] = (counters[q.type] || 0) + 1;
+        const obj = {
+          id: idx + 1,
+          section: secMap[q.type] || 1,
+          number: counters[q.type],
+          type: q.type,
+          question: q.question,
+          solution: q.solution
+        };
+        if (q.options) obj.options = q.options;
+        if (q.correct !== undefined) obj.correct = q.correct;
+        return obj;
+      });
+
+      const payload = {
+        id: 'custom-practice',
+        category: 'Tự luyện',
+        subtag: 'Từ Ngân hàng',
+        title: `Đề tự luyện từ Ngân hàng (${formattedQs.length} câu)`,
+        subtitle: 'Lớp Toán Cô Nguyễn Võ Diễm Thy',
+        durationMinutes: Math.max(15, Math.min(90, formattedQs.length * 3)),
+        counts: counters,
+        questions: formattedQs
+      };
+
+      try {
+        sessionStorage.setItem('web_luyen_custom_exam_v1', JSON.stringify(payload));
+        window.location.href = 'exam.html?id=custom';
+      } catch (e) {
+        showToast('Không thể tạo đề tự luyện trên trình duyệt này.');
+      }
+    }
+
+    /* Sidebar & Filtering */
+    function setSidebarTab(tab) {
+      sidebarTab = tab;
+      document.getElementById('stab-topic').classList.toggle('active', tab === 'topic');
+      document.getElementById('stab-exam').classList.toggle('active', tab === 'exam');
+      renderSidebarTree();
+    }
+    function onBankSearch() {
+      bankPage = 1;
+      renderSidebarTree();
+      renderBankQuestions();
+    }
+    function setTypeFilter(t) {
+      typeFilter = t;
+      bankPage = 1;
+      document.querySelectorAll('#type-filters .f-chip').forEach(c => c.classList.toggle('active', c.dataset.type === t));
+      renderBankQuestions();
+    }
+    function selectNode(filterObj) {
+      selectedFilter = filterObj;
+      bankPage = 1;
+      renderSidebarTree();
+      renderBankQuestions();
+    }
+    function toggleExpand(key) {
+      if (expandedNodes.has(key)) expandedNodes.delete(key);
+      else expandedNodes.add(key);
+      renderSidebarTree();
+    }
+
+    function getFilteredQuestions() {
+      const qSearch = removeAccents(document.getElementById('bank-search').value.trim());
+      return bankData.questions.filter(q => {
+        if (typeFilter !== 'ALL' && q.type !== typeFilter) return false;
+        if (selectedFilter.kind === 'GRADE' && q.meta.grade !== selectedFilter.grade) return false;
+        if (selectedFilter.kind === 'CHAPTER' && (q.meta.grade !== selectedFilter.grade || q.meta.chapter !== selectedFilter.chapter)) return false;
+        if (selectedFilter.kind === 'LESSON' && (q.meta.grade !== selectedFilter.grade || q.meta.chapter !== selectedFilter.chapter || q.meta.lesson !== selectedFilter.lesson)) return false;
+        if (selectedFilter.kind === 'EXAM' && q.exam_id !== selectedFilter.examId) return false;
+        if (qSearch) {
+          const hay = removeAccents(`${q.meta.grade} ${q.meta.chapter} ${q.meta.lesson} ${q.meta.topic} ${q.meta.id6} ${q.meta.level} ${q.exam_title} ${q.preview}`);
+          if (!hay.includes(qSearch)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderSidebarTree() {
+      const container = document.getElementById('sidebar-tree');
+      const qSearch = removeAccents(document.getElementById('bank-search').value.trim());
+
+      if (sidebarTab === 'exam') {
+        const exams = bankData.exams.filter(ex => !qSearch || removeAccents(`${ex.title} ${ex.subtitle} ${ex.category}`).includes(qSearch));
+        let html = `<button class="tree-node-btn ${selectedFilter.kind === 'ALL' ? 'active' : ''}" onclick="selectNode({kind:'ALL', label:'Tất cả câu hỏi'})">
+          <span>📚 Tất cả đề thi</span><span class="tree-count">${bankData.questions.length}</span></button>`;
+        exams.forEach(ex => {
+          const isAct = selectedFilter.kind === 'EXAM' && selectedFilter.examId === ex.id;
+          const payload = JSON.stringify({ kind: 'EXAM', examId: ex.id, label: ex.title }).replace(/'/g, '&#39;');
+          html += `<button class="tree-node-btn ${isAct ? 'active' : ''}" onclick='selectNode(${payload})'>
+            <span style="min-width:0;">📄 ${escapeHtml(ex.title)}<br><small style="color:var(--text-light);font-weight:500;">${escapeHtml(ex.category)} • ${escapeHtml(ex.subtitle)}</small></span>
+            <span class="tree-count">${ex.total_questions}</span>
+          </button>`;
+        });
+        container.innerHTML = html;
+        return;
+      }
+
+      const tree = new Map();
+      bankData.questions.forEach(q => {
+        const g = q.meta.grade || 'Chưa phân loại';
+        const c = q.meta.chapter || 'Chưa phân loại';
+        const l = q.meta.lesson || 'Tổng hợp';
+        if (!tree.has(g)) tree.set(g, new Map());
+        const chMap = tree.get(g);
+        if (!chMap.has(c)) chMap.set(c, new Map());
+        const lMap = chMap.get(c);
+        lMap.set(l, (lMap.get(l) || 0) + 1);
+      });
+
+      let html = `<button class="tree-node-btn ${selectedFilter.kind === 'ALL' ? 'active' : ''}" onclick="selectNode({kind:'ALL', label:'Tất cả câu hỏi'})">
+        <span>📚 Tất cả câu hỏi</span><span class="tree-count">${bankData.questions.length}</span></button>`;
+
+      const sortedGrades = Array.from(tree.keys()).sort((a, b) => a === 'Chưa phân loại' ? 1 : b === 'Chưa phân loại' ? -1 : a.localeCompare(b, 'vi'));
+      sortedGrades.forEach(grade => {
+        const chMap = tree.get(grade);
+        let gradeCount = 0;
+        chMap.forEach(lMap => lMap.forEach(cnt => gradeCount += cnt));
+        const gKey = `G::${grade}`;
+        const gExpanded = qSearch ? true : expandedNodes.has(gKey);
+        const gAct = selectedFilter.kind === 'GRADE' && selectedFilter.grade === grade;
+
+        let chaptersHtml = '';
+        Array.from(chMap.keys()).sort((a, b) => a.localeCompare(b, 'vi')).forEach(chap => {
+          const lMap = chMap.get(chap);
+          let chapCount = 0;
+          lMap.forEach(cnt => chapCount += cnt);
+          const lessons = Array.from(lMap.keys()).sort((a, b) => a.localeCompare(b, 'vi'));
+          const matchedLessons = qSearch ? lessons.filter(ls => removeAccents(`${grade} ${chap} ${ls}`).includes(qSearch)) : lessons;
+          if (qSearch && matchedLessons.length === 0 && !removeAccents(`${grade} ${chap}`).includes(qSearch)) return;
+
+          const cKey = `C::${grade}::${chap}`;
+          const cExpanded = qSearch ? true : expandedNodes.has(cKey);
+          const cAct = selectedFilter.kind === 'CHAPTER' && selectedFilter.grade === grade && selectedFilter.chapter === chap;
+
+          let lessonsHtml = '';
+          (matchedLessons.length ? matchedLessons : lessons).forEach(ls => {
+            const lAct = selectedFilter.kind === 'LESSON' && selectedFilter.grade === grade && selectedFilter.chapter === chap && selectedFilter.lesson === ls;
+            const payload = JSON.stringify({ kind: 'LESSON', grade, chapter: chap, lesson: ls, label: `${grade} · ${ls}` }).replace(/'/g, '&#39;');
+            lessonsHtml += `<button class="tree-node-btn tree-lesson-btn ${lAct ? 'active' : ''}" onclick='selectNode(${payload})'>
+              <span>• ${escapeHtml(ls)}</span><span class="tree-count">${lMap.get(ls)}</span></button>`;
+          });
+
+          const cPayload = JSON.stringify({ kind: 'CHAPTER', grade, chapter: chap, label: `${grade} · ${chap}` }).replace(/'/g, '&#39;');
+          chaptersHtml += `<div class="tree-group">
+            <div class="tree-grade-header">
+              <button class="tree-caret" onclick="toggleExpand('${escapeHtml(cKey)}')">${cExpanded ? '▾' : '▸'}</button>
+              <button class="tree-node-btn ${cAct ? 'active' : ''}" style="font-size:13px;" onclick='selectNode(${cPayload})'>
+                <span>${escapeHtml(chap)}</span><span class="tree-count">${chapCount}</span>
+              </button>
+            </div>
+            <div class="tree-children ${cExpanded ? '' : 'collapsed'}">${lessonsHtml}</div>
+          </div>`;
+        });
+
+        if (qSearch && !chaptersHtml && !removeAccents(grade).includes(qSearch)) return;
+        const gPayload = JSON.stringify({ kind: 'GRADE', grade, label: grade }).replace(/'/g, '&#39;');
+        html += `<div class="tree-group">
+          <div class="tree-grade-header">
+            <button class="tree-caret" onclick="toggleExpand('${escapeHtml(gKey)}')">${gExpanded ? '▾' : '▸'}</button>
+            <button class="tree-node-btn ${gAct ? 'active' : ''}" style="font-weight:700;" onclick='selectNode(${gPayload})'>
+              <span>📁 ${escapeHtml(grade)}</span><span class="tree-count">${gradeCount}</span>
+            </button>
+          </div>
+          <div class="tree-children ${gExpanded ? '' : 'collapsed'}">${chaptersHtml}</div>
+        </div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderPagination(totalItems, totalPages) {
+      const html = `
+        <button class="btn" onclick="gotoBankPage(${bankPage - 1})" ${bankPage <= 1 ? 'disabled' : ''}>← TRƯỚC</button>
+        <span class="pagination-info">Trang ${bankPage} / ${totalPages} <span style="font-weight:600;color:var(--text-light);">(${totalItems} câu)</span></span>
+        <button class="btn" onclick="gotoBankPage(${bankPage + 1})" ${bankPage >= totalPages ? 'disabled' : ''}>SAU →</button>
+      `;
+      document.getElementById('pag-top').innerHTML = html;
+      document.getElementById('pag-bottom').innerHTML = html;
+    }
+
+    function gotoBankPage(p) {
+      bankPage = p;
+      renderBankQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function addCurrentPageToCart() {
+      const filtered = getFilteredQuestions();
+      const slice = filtered.slice((bankPage - 1) * PAGE_SIZE, bankPage * PAGE_SIZE);
+      let added = 0;
+      slice.forEach(q => { if (!cartIds.includes(q.uid)) { cartIds.push(q.uid); added++; } });
+      saveCart();
+      renderBankQuestions();
+      showToast(added > 0 ? `Đã thêm ${added} câu ở trang này vào Đề tự luyện` : 'Tất cả câu ở trang này đã có trong Đề tự luyện');
+    }
+
+    function renderBankQuestions() {
+      const filtered = getFilteredQuestions();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (bankPage > totalPages) bankPage = totalPages;
+      if (bankPage < 1) bankPage = 1;
+
+      document.getElementById('bank-title').textContent = selectedFilter.label || 'Tất cả câu hỏi';
+      document.getElementById('bank-subtitle').textContent =
+        `Hiển thị ${filtered.length} câu hỏi • Tổng kho: ${bankData.total_exams} đề (${bankData.total_questions} câu)`;
+
+      renderPagination(filtered.length, totalPages);
+
+      const container = document.getElementById('bank-questions');
+      if (filtered.length === 0) {
+        const resetBtn = selectedFilter.kind !== 'ALL'
+          ? `<div style="margin-top:12px;"><button class="btn btn-primary" onclick="selectNode({kind:'ALL', label:'Tất cả câu hỏi'})">Tìm trong toàn bộ ${bankData.total_questions} câu hỏi</button></div>`
+          : '';
+        container.innerHTML = `<div class="q-card" style="text-align:center; padding:42px 20px; color:var(--text-muted);">
+          <div style="font-size:32px; margin-bottom:8px;">🔎</div>
+          <strong>Không có câu hỏi nào khớp bộ lọc hiện tại.</strong>${resetBtn}
+        </div>`;
+        return;
+      }
+
+      const start = (bankPage - 1) * PAGE_SIZE;
+      const pageItems = filtered.slice(start, start + PAGE_SIZE);
+      const mcLabels = ['A', 'B', 'C', 'D'];
+      const tfLabels = ['a)', 'b)', 'c)', 'd)'];
+      const typeNames = { mc: 'Phần I · Trắc nghiệm', tf: 'Phần II · Đúng / Sai', sa: 'Phần III · Trả lời ngắn', tl: 'Tự luận' };
+
+      container.innerHTML = pageItems.map((q, idx) => {
+        const inCart = cartIds.includes(q.uid);
+        let bodyHtml = '';
+        if (q.type === 'mc') {
+          bodyHtml = `<div class="mc-grid">` + q.options.map((opt, i) => `
+            <div class="mc-opt"><span class="mc-letter">${mcLabels[i]}</span><div class="mc-body">${opt}</div></div>
+          `).join('') + `</div>`;
+        } else if (q.type === 'tf') {
+          bodyHtml = `<div class="tf-list">` + q.options.map((opt, i) => `
+            <div class="tf-row"><strong>${tfLabels[i]}</strong> ${opt}</div>
+          `).join('') + `</div>`;
+        } else if (q.type === 'sa') {
+          bodyHtml = `<div style="font-size:13px; color:var(--text-muted); font-style:italic;">(Câu trả lời ngắn — mở lời giải để xem đáp số)</div>`;
+        }
+
+        let ansKeyHtml = '';
+        if (q.type === 'mc') ansKeyHtml = `<div style="margin-bottom:8px; font-weight:700; color:var(--green);">✓ Đáp án đúng: ${mcLabels[q.correct]}</div>`;
+        else if (q.type === 'tf') ansKeyHtml = `<div style="margin-bottom:8px; font-weight:700; color:var(--green);">✓ Đáp án: ${q.correct.map((v, i) => `${tfLabels[i]} ${v ? 'Đúng' : 'Sai'}`).join(' • ')}</div>`;
+        else if (q.type === 'sa') ansKeyHtml = `<div style="margin-bottom:8px; font-weight:700; color:var(--green);">✓ Đáp số: ${escapeHtml(q.correct)}</div>`;
+
+        return `
+          <article class="q-card ${inCart ? 'in-cart' : ''}">
+            <div class="q-top">
+              <div class="q-badges">
+                <span class="badge badge-primary">Câu ${start + idx + 1}</span>
+                <span class="badge badge-slate">${typeNames[q.type] || q.type}</span>
+                ${q.meta.id6 ? `<span class="badge badge-slate">${escapeHtml(q.meta.id6)}</span>` : ''}
+                ${q.meta.level && q.meta.level !== 'Chưa rõ' ? `<span class="badge badge-amber">${escapeHtml(q.meta.level)}</span>` : ''}
+              </div>
+              <span style="font-size:12px; color:var(--text-light);">${escapeHtml(q.meta.grade)} • ${escapeHtml(q.exam_title)}</span>
+            </div>
+
+            <div class="q-stem">${q.question}</div>
+            ${bodyHtml}
+
+            <div class="q-actions">
+              <button class="btn" id="bank-sol-btn-${q.uid}" onclick="toggleBankSol('${q.uid}')">📖 Xem lời giải</button>
+              <button class="btn ${inCart ? 'btn-primary' : ''}" onclick="toggleCartItem('${q.uid}')">
+                ${inCart ? '✓ Đã chọn luyện' : '+ Thêm vào đề luyện'}
+              </button>
+            </div>
+
+            <div class="sol-box" id="bank-sol-${q.uid}">
+              <div class="sol-title">Lời giải chi tiết</div>
+              ${ansKeyHtml}
+              <div>${q.solution}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      enhanceFigures(container);
+      renderKaTeX(container);
+    }
+
+    function toggleBankSol(uid) {
+      const box = document.getElementById(`bank-sol-${uid}`);
+      const btn = document.getElementById(`bank-sol-btn-${uid}`);
+      if (!box || !btn) return;
+      const isOpen = box.classList.toggle('open');
+      btn.textContent = isOpen ? '🔼 Ẩn lời giải' : '📖 Xem lời giải';
+    }
+
+    async function initBank() {
+      if (window.BANK_DATA) {
+        bankData = window.BANK_DATA;
+      } else {
+        try {
+          const res = await fetch('data/bank.json?v=20270101190259');
+          if (res.ok) bankData = await res.json();
+        } catch (e) {}
+      }
+
+      questionMap = new Map();
+      (bankData.questions || []).forEach(q => questionMap.set(q.uid, q));
+
+      const firstGrade = bankData.questions[0]?.meta?.grade;
+      if (firstGrade) expandedNodes.add(`G::${firstGrade}`);
+
+      loadCart();
+      renderSidebarTree();
+      renderBankQuestions();
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCartModal(); });
+    window.addEventListener('DOMContentLoaded', initBank);
+    window.addEventListener('load', () => renderKaTeX(document.getElementById('bank-questions')));
+  </script>
+</body>
+</html>
