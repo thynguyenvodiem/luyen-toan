@@ -476,6 +476,34 @@
       font-weight: 600;
     }
 
+    .draft-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .draft-banner.show { display: flex; }
+    .draft-banner-close {
+      border: none;
+      background: transparent;
+      color: #92400e;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .draft-banner-close:hover { background: rgba(146, 64, 14, 0.1); }
+
     /* Submit Info Modal */
     .submit-modal-backdrop {
       display: none;
@@ -1118,6 +1146,11 @@
         </div>
       </div>
 
+      <div class="draft-banner" id="draft-banner">
+        <span id="draft-banner-text">💾 Đã khôi phục bài làm tạm của em.</span>
+        <button class="draft-banner-close" onclick="document.getElementById('draft-banner').classList.remove('show')" aria-label="Đóng">✕</button>
+      </div>
+
       <div class="result-banner" id="result-banner">
         <div class="result-top">
           <div>
@@ -1204,7 +1237,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101171022"></script>
+  <script src="data/catalog.js?v=20270101171521"></script>
   <script>
     const GOOGLE_SHEET_URL = "";
     let currentExam = null;
@@ -1287,13 +1320,83 @@
       return `${m}:${s}`;
     }
 
-    function startTimer() {
+    function getDraftKey() {
+      return currentExam ? ('web_luyen_draft_v1_' + currentExam.id) : null;
+    }
+
+    function saveDraft() {
+      const key = getDraftKey();
+      if (!key || isSubmitted) return;
+      try {
+        const hasAny = Object.keys(userAnswers).some(k => {
+          const v = userAnswers[k];
+          if (v === undefined || v === null) return false;
+          if (typeof v === 'number') return true;
+          if (typeof v === 'string') return v.trim() !== '';
+          if (typeof v === 'object') return Object.keys(v).length > 0;
+          return false;
+        });
+        if (!hasAny && elapsedSeconds < 2) return;
+        localStorage.setItem(key, JSON.stringify({
+          answers: userAnswers,
+          elapsedSeconds: elapsedSeconds,
+          savedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      const key = getDraftKey();
+      if (!key) return false;
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (!data || typeof data !== 'object') return false;
+        if (data.answers && typeof data.answers === 'object') {
+          userAnswers = data.answers;
+        }
+        if (typeof data.elapsedSeconds === 'number' && data.elapsedSeconds > 0) {
+          elapsedSeconds = Math.floor(data.elapsedSeconds);
+        }
+        let answeredCount = 0;
+        for (let i = 0; i < questionsData.length; i++) {
+          if (isQuestionAnswered(i)) answeredCount++;
+        }
+        if (answeredCount > 0 || elapsedSeconds > 0) {
+          const banner = document.getElementById('draft-banner');
+          const txt = document.getElementById('draft-banner-text');
+          if (banner && txt) {
+            txt.textContent = `💾 Đã tự động khôi phục bài làm dở (${answeredCount}/${questionsData.length} câu • thời gian ${formatTime(elapsedSeconds)}).`;
+            banner.classList.add('show');
+          }
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function clearDraft() {
+      const key = getDraftKey();
+      if (!key) return;
+      try {
+        localStorage.removeItem(key);
+      } catch (e) {}
+      const banner = document.getElementById('draft-banner');
+      if (banner) banner.classList.remove('show');
+    }
+
+    function startTimer(initialSeconds) {
       clearInterval(timerInterval);
-      elapsedSeconds = 0;
-      document.getElementById('timer-pill').textContent = '⏱ 00:00';
+      if (typeof initialSeconds === 'number') {
+        elapsedSeconds = initialSeconds;
+      }
+      document.getElementById('timer-pill').textContent = '⏱ ' + formatTime(elapsedSeconds);
       timerInterval = setInterval(() => {
         elapsedSeconds++;
         document.getElementById('timer-pill').textContent = '⏱ ' + formatTime(elapsedSeconds);
+        // Periodically persist timer every 5 seconds so switching apps / F5 keeps time accurate
+        if (elapsedSeconds % 5 === 0) saveDraft();
       }, 1000);
     }
 
@@ -1640,6 +1743,7 @@
       if (card) {
         card.querySelectorAll('.choice-item').forEach((el, i) => el.classList.toggle('selected', i === oIdx));
       }
+      saveDraft();
       renderNavigation();
       updateProgress();
     }
@@ -1657,6 +1761,7 @@
           btns[1].classList.toggle('active', val === false);
         }
       }
+      saveDraft();
       renderNavigation();
       updateProgress();
     }
@@ -1664,6 +1769,7 @@
     function inputText(qIdx, val) {
       if (isSubmitted) return;
       userAnswers[qIdx] = val;
+      saveDraft();
       renderNavigation();
       updateProgress();
     }
@@ -1804,6 +1910,7 @@
       isSubmitted = true;
       allSolutionsOpen = false;
       clearInterval(timerInterval);
+      clearDraft();
       setStudentInputsDisabled(true);
 
       let totalScore = 0, maxTotalScore = 0;
@@ -1879,13 +1986,14 @@
     }
 
     function resetExam() {
-      const hasAny = Object.keys(userAnswers).length > 0 || isSubmitted;
+      const hasAny = Object.keys(userAnswers).length > 0 || isSubmitted || elapsedSeconds > 0;
       if (hasAny && !confirm('Bạn có muốn xóa toàn bộ câu trả lời và làm lại từ đầu không?')) {
         return;
       }
       userAnswers = {};
       isSubmitted = false;
       allSolutionsOpen = false;
+      clearDraft();
       setStudentInputsDisabled(false);
       document.getElementById('result-banner').classList.remove('show');
       const syncEl = document.getElementById('sync-status');
@@ -1895,7 +2003,7 @@
       if (navSolBtn) navSolBtn.style.display = 'none';
       document.getElementById('top-submit-btn').disabled = false;
       document.getElementById('mob-submit-btn').disabled = false;
-      startTimer();
+      startTimer(0);
       renderQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1934,7 +2042,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = `data/${safeId}.js?v=20270101171022`;
+      script.src = `data/${safeId}.js?v=20270101171521`;
       script.onload = () => {
         if (!window.EXAM_DATA) {
           showLoadError('File dữ liệu đề thi không hợp lệ.');
@@ -1948,8 +2056,10 @@
         document.getElementById('exam-subtitle').textContent = fullSub;
         document.getElementById('mob-exam-title').textContent = currentExam.title;
         document.getElementById('mob-exam-subtitle').textContent = fullSub;
+        elapsedSeconds = 0;
+        loadDraft();
         renderQuiz();
-        startTimer();
+        startTimer(elapsedSeconds);
       };
       script.onerror = () => {
         showLoadError('Không tìm thấy đề thi được yêu cầu. Vui lòng quay lại trang chủ để chọn đề.');
@@ -1977,6 +2087,11 @@
     });
 
     window.addEventListener('DOMContentLoaded', bootExam);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveDraft();
+    });
+    window.addEventListener('pagehide', saveDraft);
+    window.addEventListener('beforeunload', saveDraft);
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeDrawer();

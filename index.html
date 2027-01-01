@@ -591,6 +591,13 @@
       margin-left: auto;
     }
 
+    .tag-draft {
+      background: var(--amber-bg);
+      color: #a16207;
+      border: 1px solid #fde047;
+      margin-left: auto;
+    }
+
     .exam-title {
       margin: 0;
       font-size: 16.5px;
@@ -886,7 +893,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101171022"></script>
+  <script src="data/catalog.js?v=20270101171521"></script>
   <script>
     const catalog = window.EXAM_CATALOG || [];
     const buildMeta = window.SITE_META || {};
@@ -1020,6 +1027,26 @@
       pillsEl.innerHTML = html;
     }
 
+    function getExamDraft(examId) {
+      try {
+        const raw = localStorage.getItem('web_luyen_draft_v1_' + examId);
+        if (!raw) return null;
+        const d = JSON.parse(raw);
+        if (!d || !d.answers) return null;
+        const count = Object.keys(d.answers).filter(k => {
+          const v = d.answers[k];
+          if (v === undefined || v === null) return false;
+          if (typeof v === 'number') return true;
+          if (typeof v === 'string') return v.trim() !== '';
+          if (typeof v === 'object') return Object.keys(v).length > 0;
+          return false;
+        }).length;
+        return count > 0 ? { count, elapsedSeconds: d.elapsedSeconds || 0 } : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     function renderCatalog() {
       const root = document.getElementById('catalog-root');
       const query = removeAccents(document.getElementById('search-input').value.trim());
@@ -1054,12 +1081,16 @@
         const gridCls = items.length <= 2 ? 'exam-grid two-col' : 'exam-grid';
         const cards = items.map(item => {
           const h = history[item.id];
-          let doneBadge = '';
-          if (h && typeof h.bestScore === 'number') {
+          const draft = getExamDraft(item.id);
+          let statusBadge = '';
+          if (draft) {
+            statusBadge = `<span class="tag tag-draft">⏳ Đang làm dở (${draft.count}/${item.totalQuestions})</span>`;
+          } else if (h && typeof h.bestScore === 'number') {
             const s1 = h.bestScore.toFixed(2).replace('.', ',');
             const s2 = (h.maxScore || 10).toFixed(2).replace('.', ',');
-            doneBadge = `<span class="tag tag-done">✓ Cao nhất: ${s1}/${s2}đ</span>`;
+            statusBadge = `<span class="tag tag-done">✓ Cao nhất: ${s1}/${s2}đ</span>`;
           }
+          const ctaText = draft ? 'Tiếp tục làm →' : 'Vào làm bài →';
 
           const chips = [];
           if (item.counts.mc) chips.push(`<span class="chip">${item.counts.mc} Trắc nghiệm</span>`);
@@ -1073,7 +1104,7 @@
                 <div class="card-tags">
                   <span class="tag tag-cat">${escapeHtml(item.category)}</span>
                   ${item.subtag ? `<span class="tag tag-sub">${escapeHtml(item.subtag)}</span>` : ''}
-                  ${doneBadge}
+                  ${statusBadge}
                 </div>
                 <h3 class="exam-title">${escapeHtml(item.title)}</h3>
                 <div class="exam-sub">${escapeHtml(item.subtitle)}</div>
@@ -1081,7 +1112,7 @@
               </div>
               <div class="card-footer">
                 <span class="card-total">Tổng ${item.totalQuestions} câu</span>
-                <a class="btn-go" href="exam.html?id=${encodeURIComponent(item.id)}">Vào làm bài →</a>
+                <a class="btn-go" href="exam.html?id=${encodeURIComponent(item.id)}">${ctaText}</a>
               </div>
             </article>
           `;
