@@ -29,9 +29,10 @@ window.EXAM_DATA = {
       "meta": {
         "id6": "1D6N1-2",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 1. Phép tính lũy thừa",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 1. Phép tính luỹ thừa",
         "topic": "Dạng 2",
+        "topicName": "Biến đổi, rút gọn biểu thức chứa lũy thừa",
         "level": "Nhận biết"
       }
     },
@@ -52,9 +53,10 @@ window.EXAM_DATA = {
       "meta": {
         "id6": "1D6N2-2",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 2. Phép tính lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 2. Phép tính lôgarít",
         "topic": "Dạng 2",
+        "topicName": "Biến đổi, biểu diễn biểu thức chứa lôgarít",
         "level": "Nhận biết"
       }
     },
@@ -78,6 +80,7 @@ window.EXAM_DATA = {
         "chapter": "Chương 9. Xác suất",
         "lesson": "Bài 2. Biến cố hợp và quy tắc cộng xác suất",
         "topic": "Dạng 3",
+        "topicName": "Quy tắc cộng cho hai biến cố xung khắc",
         "level": "Nhận biết"
       }
     },
@@ -98,9 +101,10 @@ window.EXAM_DATA = {
       "meta": {
         "id6": "1D6N3-3",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 3. Hàm số mũ và hàm số lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 3. Hàm số mũ. Hàm số lôgarít",
         "topic": "Dạng 3",
+        "topicName": "Sự biến thiên và đồ thị của hàm số mũ, lôgarít",
         "level": "Nhận biết"
       }
     },
@@ -124,6 +128,7 @@ window.EXAM_DATA = {
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
         "lesson": "Bài 2. Đường thẳng vuông góc với mặt phẳng",
         "topic": "Dạng 2",
+        "topicName": "Xác định hoặc chứng minh đường thẳng và mặt phẳng vuông góc",
         "level": "Thông hiểu"
       }
     },
@@ -144,9 +149,10 @@ window.EXAM_DATA = {
       "meta": {
         "id6": "1D6H3-5",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 3. Hàm số mũ và hàm số lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 3. Hàm số mũ. Hàm số lôgarít",
         "topic": "Dạng 5",
+        "topicName": "Toán thực tế áp dụng hàm số mũ, lôgarít",
         "level": "Thông hiểu"
       }
     },
@@ -167,9 +173,10 @@ window.EXAM_DATA = {
       "meta": {
         "id6": "1D6H4-4",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 4. Phương trình, bất phương trình mũ và lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 4. Phương trình, bất phương trình mũ và lôgarít",
         "topic": "Dạng 4",
+        "topicName": "Phương trình mũ, lôgarít đưa về cùng cơ số",
         "level": "Thông hiểu"
       }
     },
@@ -193,6 +200,7 @@ window.EXAM_DATA = {
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
         "lesson": "Bài 6. Góc giữa đường thẳng và mặt phẳng. Góc nhị diện",
         "topic": "Dạng 1",
+        "topicName": "Góc giữa đường thẳng và mặt phẳng",
         "level": "Thông hiểu"
       }
     },
@@ -216,6 +224,7 @@ window.EXAM_DATA = {
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
         "lesson": "Bài 2. Đường thẳng vuông góc với mặt phẳng",
         "topic": "Dạng 2",
+        "topicName": "Xác định hoặc chứng minh đường thẳng và mặt phẳng vuông góc",
         "level": "Thông hiểu"
       }
     },
@@ -239,6 +248,7 @@ window.EXAM_DATA = {
         "chapter": "Chương 9. Xác suất",
         "lesson": "Bài 1. Biến cố giao và quy tắc nhân xác suất",
         "topic": "Dạng 1",
+        "topicName": "Câu hỏi lí thuyết",
         "level": "Nhận biết"
       }
     },
@@ -259,9 +269,10 @@ window.EXAM_DATA = {
       "meta": {
         "id6": "1D6N2-1",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 2. Phép tính lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 2. Phép tính lôgarít",
         "topic": "Dạng 1",
+        "topicName": "Tính giá trị biểu thức chứa lôgarít",
         "level": "Nhận biết"
       }
     },
@@ -285,6 +296,7 @@ window.EXAM_DATA = {
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
         "lesson": "Bài 2. Đường thẳng vuông góc với mặt phẳng",
         "topic": "Dạng 2",
+        "topicName": "Xác định hoặc chứng minh đường thẳng và mặt phẳng vuông góc",
         "level": "Thông hiểu"
       }
     },
@@ -310,9 +322,10 @@ window.EXAM_DATA = {
       "meta": {
         "id6": "1D6H3-3",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 3. Hàm số mũ và hàm số lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 3. Hàm số mũ. Hàm số lôgarít",
         "topic": "Dạng 3",
+        "topicName": "Sự biến thiên và đồ thị của hàm số mũ, lôgarít",
         "level": "Thông hiểu"
       }
     },
@@ -338,9 +351,10 @@ window.EXAM_DATA = {
       "meta": {
         "id6": "1D6V4-4",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 4. Phương trình, bất phương trình mũ và lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 4. Phương trình, bất phương trình mũ và lôgarít",
         "topic": "Dạng 4",
+        "topicName": "Phương trình mũ, lôgarít đưa về cùng cơ số",
         "level": "Vận dụng"
       }
     },
@@ -369,6 +383,7 @@ window.EXAM_DATA = {
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
         "lesson": "Bài 6. Góc giữa đường thẳng và mặt phẳng. Góc nhị diện",
         "topic": "Dạng 2",
+        "topicName": "Góc nhị diện, góc phẳng nhị diện",
         "level": "Thông hiểu"
       }
     },
@@ -397,6 +412,7 @@ window.EXAM_DATA = {
         "chapter": "Chương 9. Xác suất",
         "lesson": "Bài 2. Biến cố hợp và quy tắc cộng xác suất",
         "topic": "Dạng 4",
+        "topicName": "Quy tắc cộng cho hai biến cố bất kì",
         "level": "Thông hiểu"
       }
     },
@@ -414,6 +430,7 @@ window.EXAM_DATA = {
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
         "lesson": "Bài 6. Góc giữa đường thẳng và mặt phẳng. Góc nhị diện",
         "topic": "Dạng 1",
+        "topicName": "Góc giữa đường thẳng và mặt phẳng",
         "level": "Thông hiểu"
       }
     },
@@ -428,9 +445,10 @@ window.EXAM_DATA = {
       "meta": {
         "id6": "1D6N4-3",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 4. Phương trình, bất phương trình mũ và lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 4. Phương trình, bất phương trình mũ và lôgarít",
         "topic": "Dạng 3",
+        "topicName": "Bất phương trình mũ, lôgarít cơ bản",
         "level": "Nhận biết"
       }
     },
@@ -448,6 +466,7 @@ window.EXAM_DATA = {
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
         "lesson": "Bài 6. Góc giữa đường thẳng và mặt phẳng. Góc nhị diện",
         "topic": "Dạng 7",
+        "topicName": "Toán thực tế về góc đường thẳng, mặt phẳng, góc nhị diện",
         "level": "Vận dụng"
       }
     },
@@ -465,6 +484,7 @@ window.EXAM_DATA = {
         "chapter": "Chương 9. Xác suất",
         "lesson": "Bài 2. Biến cố hợp và quy tắc cộng xác suất",
         "topic": "Dạng 4",
+        "topicName": "Quy tắc cộng cho hai biến cố bất kì",
         "level": "Thông hiểu"
       }
     },
@@ -480,8 +500,9 @@ window.EXAM_DATA = {
         "id6": "1H8H7-9",
         "grade": "Lớp 11",
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
-        "lesson": "Bài 7. Thể tích và khoảng cách trong không gian",
+        "lesson": "Bài 7. Hình lăng trụ đứng. Hình chóp đều. Thể tích",
         "topic": "Dạng 9",
+        "topicName": "Toán thực tế hình lăng trụ đứng, chóp đều, thể tích",
         "level": "Thông hiểu"
       }
     },
@@ -496,9 +517,10 @@ window.EXAM_DATA = {
       "meta": {
         "id6": "1D6H4-6",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 4. Phương trình, bất phương trình mũ và lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 4. Phương trình, bất phương trình mũ và lôgarít",
         "topic": "Dạng 6",
+        "topicName": "Toán thực tế áp dụng phương trình mũ, lôgarít",
         "level": "Thông hiểu"
       }
     }

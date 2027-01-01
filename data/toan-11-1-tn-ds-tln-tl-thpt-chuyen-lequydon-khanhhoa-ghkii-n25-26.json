@@ -29,9 +29,10 @@
       "meta": {
         "id6": "1D5N1-2",
         "grade": "Lớp 11",
-        "chapter": "Chương 5. Các số đặc trưng đo xu thế trung tâm",
+        "chapter": "Chương 5. Các số đặc trưng đo xu thế trung tâm cho mẫu số liệu ghép nhóm",
         "lesson": "Bài 1. Số trung bình và mốt của mẫu số liệu ghép nhóm",
         "topic": "Dạng 2",
+        "topicName": "Mẫu số liệu ghép nhóm",
         "level": "Nhận biết"
       }
     },
@@ -55,6 +56,7 @@
         "chapter": "Chương 9. Xác suất",
         "lesson": "Bài 2. Biến cố hợp và quy tắc cộng xác suất",
         "topic": "Dạng 5",
+        "topicName": "Tính xác suất biến cố hợp bằng sơ đồ hình cây",
         "level": "Nhận biết"
       }
     },
@@ -78,6 +80,7 @@
         "chapter": "Chương 9. Xác suất",
         "lesson": "Bài 2. Biến cố hợp và quy tắc cộng xác suất",
         "topic": "Dạng 1",
+        "topicName": "Câu hỏi lí thuyết",
         "level": "Thông hiểu"
       }
     },
@@ -98,9 +101,10 @@
       "meta": {
         "id6": "1D6H1-2",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 1. Phép tính lũy thừa",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 1. Phép tính luỹ thừa",
         "topic": "Dạng 2",
+        "topicName": "Biến đổi, rút gọn biểu thức chứa lũy thừa",
         "level": "Thông hiểu"
       }
     },
@@ -121,9 +125,10 @@
       "meta": {
         "id6": "1D6H2-2",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 2. Phép tính lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 2. Phép tính lôgarít",
         "topic": "Dạng 2",
+        "topicName": "Biến đổi, biểu diễn biểu thức chứa lôgarít",
         "level": "Thông hiểu"
       }
     },
@@ -144,9 +149,10 @@
       "meta": {
         "id6": "1D6N2-1",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 2. Phép tính lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 2. Phép tính lôgarít",
         "topic": "Dạng 1",
+        "topicName": "Tính giá trị biểu thức chứa lôgarít",
         "level": "Nhận biết"
       }
     },
@@ -167,9 +173,10 @@
       "meta": {
         "id6": "1D6N3-2",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 3. Hàm số mũ và hàm số lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 3. Hàm số mũ. Hàm số lôgarít",
         "topic": "Dạng 2",
+        "topicName": "Tập xác định của hàm số",
         "level": "Nhận biết"
       }
     },
@@ -193,6 +200,7 @@
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
         "lesson": "Bài 1. Hai đường thẳng vuông góc",
         "topic": "Dạng 1",
+        "topicName": "Câu hỏi lí thuyết",
         "level": "Thông hiểu"
       }
     },
@@ -216,6 +224,7 @@
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
         "lesson": "Bài 1. Hai đường thẳng vuông góc",
         "topic": "Dạng 3",
+        "topicName": "Tìm góc giữa hai đường thẳng",
         "level": "Thông hiểu"
       }
     },
@@ -239,6 +248,7 @@
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
         "lesson": "Bài 2. Đường thẳng vuông góc với mặt phẳng",
         "topic": "Dạng 2",
+        "topicName": "Xác định hoặc chứng minh đường thẳng và mặt phẳng vuông góc",
         "level": "Thông hiểu"
       }
     },
@@ -259,9 +269,10 @@
       "meta": {
         "id6": "1D5H1-3",
         "grade": "Lớp 11",
-        "chapter": "Chương 5. Các số đặc trưng đo xu thế trung tâm",
+        "chapter": "Chương 5. Các số đặc trưng đo xu thế trung tâm cho mẫu số liệu ghép nhóm",
         "lesson": "Bài 1. Số trung bình và mốt của mẫu số liệu ghép nhóm",
         "topic": "Dạng 3",
+        "topicName": "Số trung bình",
         "level": "Thông hiểu"
       }
     },
@@ -285,6 +296,7 @@
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
         "lesson": "Bài 2. Đường thẳng vuông góc với mặt phẳng",
         "topic": "Dạng 5",
+        "topicName": "Hình chiếu vuông góc của một hình trên mặt phẳng (tìm điểm, tìm đoạn thẳng, tính diện tích)",
         "level": "Thông hiểu"
       }
     },
@@ -310,9 +322,10 @@
       "meta": {
         "id6": "1D6H4-3",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 4. Phương trình, bất phương trình mũ và lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 4. Phương trình, bất phương trình mũ và lôgarít",
         "topic": "Dạng 3",
+        "topicName": "Bất phương trình mũ, lôgarít cơ bản",
         "level": "Thông hiểu"
       }
     },
@@ -341,6 +354,7 @@
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
         "lesson": "Bài 2. Đường thẳng vuông góc với mặt phẳng",
         "topic": "Dạng 5",
+        "topicName": "Hình chiếu vuông góc của một hình trên mặt phẳng (tìm điểm, tìm đoạn thẳng, tính diện tích)",
         "level": "Vận dụng"
       }
     },
@@ -355,9 +369,10 @@
       "meta": {
         "id6": "1D5N1-2",
         "grade": "Lớp 11",
-        "chapter": "Chương 5. Các số đặc trưng đo xu thế trung tâm",
+        "chapter": "Chương 5. Các số đặc trưng đo xu thế trung tâm cho mẫu số liệu ghép nhóm",
         "lesson": "Bài 1. Số trung bình và mốt của mẫu số liệu ghép nhóm",
         "topic": "Dạng 2",
+        "topicName": "Mẫu số liệu ghép nhóm",
         "level": "Nhận biết"
       }
     },
@@ -375,6 +390,7 @@
         "chapter": "Chương 9. Xác suất",
         "lesson": "Bài 1. Biến cố giao và quy tắc nhân xác suất",
         "topic": "Dạng 3",
+        "topicName": "Công thức nhân xác suất cho 2 biến cố độc lập",
         "level": "Thông hiểu"
       }
     },
@@ -389,9 +405,10 @@
       "meta": {
         "id6": "1D6H4-6",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 4. Phương trình, bất phương trình mũ và lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 4. Phương trình, bất phương trình mũ và lôgarít",
         "topic": "Dạng 6",
+        "topicName": "Toán thực tế áp dụng phương trình mũ, lôgarít",
         "level": "Thông hiểu"
       }
     },
@@ -409,6 +426,7 @@
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
         "lesson": "Bài 2. Đường thẳng vuông góc với mặt phẳng",
         "topic": "Dạng 3",
+        "topicName": "Xác định hoặc chứng minh hai đường thẳng vuông góc",
         "level": "Thông hiểu"
       }
     },
@@ -425,6 +443,7 @@
         "chapter": "Chương 9. Xác suất",
         "lesson": "Bài 2. Biến cố hợp và quy tắc cộng xác suất",
         "topic": "Dạng 5",
+        "topicName": "Tính xác suất biến cố hợp bằng sơ đồ hình cây",
         "level": "Thông hiểu"
       }
     },
@@ -438,9 +457,10 @@
       "meta": {
         "id6": "1D6H2-2",
         "grade": "Lớp 11",
-        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarit",
-        "lesson": "Bài 2. Phép tính lôgarit",
+        "chapter": "Chương 6. Hàm số mũ và hàm số lôgarít",
+        "lesson": "Bài 2. Phép tính lôgarít",
         "topic": "Dạng 2",
+        "topicName": "Biến đổi, biểu diễn biểu thức chứa lôgarít",
         "level": "Thông hiểu"
       }
     },
@@ -457,6 +477,7 @@
         "chapter": "Chương 8. Quan hệ vuông góc trong không gian",
         "lesson": "Bài 2. Đường thẳng vuông góc với mặt phẳng",
         "topic": "Dạng 2",
+        "topicName": "Xác định hoặc chứng minh đường thẳng và mặt phẳng vuông góc",
         "level": "Thông hiểu"
       }
     }

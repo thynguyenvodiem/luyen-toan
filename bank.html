@@ -935,6 +935,130 @@
 
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 
+    /* ID6 Editor Modal & Badges */
+    .badge-click { cursor: pointer; transition: filter 0.12s ease, transform 0.12s ease; }
+    .badge-click:hover { filter: brightness(0.95); }
+    .btn-edit-id {
+      border: 1px dashed var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+    }
+    .btn-edit-id:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .q-topic-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .id6-preview-bar {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .id6-preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .id6-code-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--primary);
+      padding: 4px 12px;
+      border-radius: 7px;
+      letter-spacing: 0.6px;
+    }
+    .id6-path-text {
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .id6-level-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .id6-lvl-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.13s ease;
+    }
+    .id6-lvl-btn:hover:not(.active) {
+      border-color: var(--primary-border);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .id6-lvl-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .id6-search-results {
+      display: none;
+      max-height: 160px;
+      overflow-y: auto;
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      background: #fff;
+      margin-top: 4px;
+    }
+    .id6-search-results.open { display: block; }
+    .id6-sr-item {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      text-align: left;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .id6-sr-item:last-child { border-bottom: none; }
+    .id6-sr-item:hover { background: var(--primary-soft); }
+    .id6-sr-code {
+      font-family: ui-monospace, monospace;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .id6-level-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 960px) {
       .bank-layout { grid-template-columns: minmax(0, 1fr); }
       .bank-sidebar { position: static; max-height: 340px; }
@@ -1049,6 +1173,13 @@
             <button class="f-chip" data-type="sa" onclick="setTypeFilter('sa')">Phần III · Trả lời ngắn</button>
             <button class="f-chip" data-type="tl" onclick="setTypeFilter('tl')">Tự luận</button>
           </div>
+          <div class="filter-chips" id="level-filters">
+            <button class="f-chip active" data-level="ALL" onclick="setLevelFilter('ALL')">Tất cả mức độ</button>
+            <button class="f-chip" data-level="Nhận biết" onclick="setLevelFilter('Nhận biết')">Nhận biết</button>
+            <button class="f-chip" data-level="Thông hiểu" onclick="setLevelFilter('Thông hiểu')">Thông hiểu</button>
+            <button class="f-chip" data-level="Vận dụng" onclick="setLevelFilter('Vận dụng')">Vận dụng</button>
+            <button class="f-chip" data-level="Vận dụng cao" onclick="setLevelFilter('Vận dụng cao')">Vận dụng cao</button>
+          </div>
         </div>
 
         <div class="pagination" id="pag-top"></div>
@@ -1102,16 +1233,91 @@
     </div>
   </div>
 
+  <!-- Modal Chỉnh sửa mã ID6 câu hỏi (theo Danh mục ID 6 tham số CTST 2018) -->
+  <div class="modal-backdrop" id="id6-modal" onclick="closeId6Modal()">
+    <div class="modal-card" style="max-width:660px;" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3>✏️ Chỉnh sửa mã ID6 câu hỏi</h3>
+        <button class="btn" style="padding:5px 10px;" onclick="closeId6Modal()">✕</button>
+      </div>
+      <div class="modal-body" style="gap:12px;">
+        <div class="id6-preview-bar">
+          <div class="id6-preview-top">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="id6-code-pill" id="id6-preview-code">1D6H4-4</span>
+              <span class="badge badge-amber" id="id6-preview-level">Thông hiểu</span>
+            </div>
+            <span style="font-size:12px; color:var(--text-muted);" id="id6-editing-qinfo"></span>
+          </div>
+          <div class="id6-path-text" id="id6-preview-path"></div>
+        </div>
+
+        <div class="pdf-field">
+          <label>1. Chọn nhanh Mức độ (N / H / V / C)</label>
+          <div class="id6-level-row" id="id6-level-btns">
+            <button type="button" class="id6-lvl-btn" data-lv="N" onclick="pickId6Level('N')">N · Nhận biết</button>
+            <button type="button" class="id6-lvl-btn" data-lv="H" onclick="pickId6Level('H')">H · Thông hiểu</button>
+            <button type="button" class="id6-lvl-btn" data-lv="V" onclick="pickId6Level('V')">V · Vận dụng</button>
+            <button type="button" class="id6-lvl-btn" data-lv="C" onclick="pickId6Level('C')">C · Vận dụng cao</button>
+          </div>
+        </div>
+
+        <div class="pdf-field">
+          <label for="id6-quick-search">2. Tìm nhanh theo tên bài / dạng toán (tra bảng ID 10-11-12)</label>
+          <input type="text" id="id6-quick-search" placeholder="VD: bất phương trình mũ, cực trị, tiệm cận, thể tích, tích phân..." oninput="onId6QuickSearch()" />
+          <div class="id6-search-results" id="id6-search-results"></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 2fr; gap:8px;">
+          <div class="pdf-field">
+            <label for="id6-sel-grade">Lớp</label>
+            <select id="id6-sel-grade" onchange="onId6GradeChange()">
+              <option value="0">Lớp 10 (0)</option>
+              <option value="1">Lớp 11 (1)</option>
+              <option value="2">Lớp 12 (2)</option>
+            </select>
+          </div>
+          <div class="pdf-field">
+            <label for="id6-sel-chapter">Chương / Chuyên đề</label>
+            <select id="id6-sel-chapter" onchange="onId6ChapterChange()"></select>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1.3fr; gap:8px;">
+          <div class="pdf-field">
+            <label for="id6-sel-lesson">Bài</label>
+            <select id="id6-sel-lesson" onchange="onId6LessonChange()"></select>
+          </div>
+          <div class="pdf-field">
+            <label for="id6-sel-topic">Dạng toán</label>
+            <select id="id6-sel-topic" onchange="onId6TopicChange()"></select>
+          </div>
+        </div>
+
+        <div class="pdf-field">
+          <label for="edit-id6-code">Hoặc nhập trực tiếp mã ID6 (6 tham số, VD: 1D6V4-5)</label>
+          <input type="text" id="edit-id6-code" maxlength="10" style="font-family:ui-monospace,monospace; font-weight:800; letter-spacing:0.6px; text-transform:uppercase;" oninput="onId6ManualInput()" />
+        </div>
+        <div class="login-err" id="id6-edit-err"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeId6Modal()">Hủy</button>
+        <button class="btn btn-primary" id="btn-save-id6" onclick="saveEditedId6()">💾 Lưu mã ID</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
-  <script src="data/bank.js?v=20270101195426"></script>
+  <script src="data/bank.js?v=20270101200847"></script>
   <script>
     const CART_KEY = 'web_luyen_custom_cart_v1';
     const AUTH_KEY = 'web_luyen_teacher_auth_v1';
+    const ID6_OVERRIDE_KEY = 'web_luyen_id6_overrides_v1';
     const PAGE_SIZE = 10;
 
     let encryptedBundle = null;
-    let bankData = { exams: [], questions: [] };
+    let bankData = { exams: [], questions: [], id6Catalog: {} };
     let questionMap = new Map();
     let cartIds = [];
     let exportModalTab = 'full';
@@ -1119,8 +1325,12 @@
     let sidebarTab = 'topic';
     let selectedFilter = { kind: 'ALL', label: 'Tất cả câu hỏi' };
     let typeFilter = 'ALL';
+    let levelFilter = 'ALL';
     let bankPage = 1;
     let expandedNodes = new Set();
+    let editingUid = '';
+    let editingLevel = 'N';
+    let id6SearchIndex = [];
 
     /* ===== CRYPTO HELPERS (AES-256-CTR + HMAC-SHA256 + PBKDF2) ===== */
     function b64ToBytes(b64) {
@@ -1245,9 +1455,11 @@
     }
 
     function unlockBankApp(decoded) {
-      bankData = decoded || { exams: [], questions: [] };
+      bankData = decoded || { exams: [], questions: [], id6Catalog: {} };
       questionMap = new Map();
       (bankData.questions || []).forEach(q => questionMap.set(q.uid, q));
+      buildId6SearchIndex();
+      applySavedId6Overrides();
 
       if (bankData.exams && bankData.exams.length > 0 && !selectedFullExamId) {
         selectedFullExamId = bankData.exams[0].id;
@@ -1869,6 +2081,306 @@
       document.querySelectorAll('#type-filters .f-chip').forEach(c => c.classList.toggle('active', c.dataset.type === t));
       renderBankQuestions();
     }
+    function setLevelFilter(lv) {
+      levelFilter = lv;
+      bankPage = 1;
+      document.querySelectorAll('#level-filters .f-chip').forEach(c => c.classList.toggle('active', c.dataset.level === lv));
+      renderBankQuestions();
+    }
+
+    /* ===== ID6 TAXONOMY & EDITOR ===== */
+    const ID6_GRADE_MAP = { '0': 'Lớp 10', '1': 'Lớp 11', '2': 'Lớp 12' };
+    const ID6_LEVEL_MAP = { 'N': 'Nhận biết', 'H': 'Thông hiểu', 'V': 'Vận dụng', 'C': 'Vận dụng cao' };
+    const ID6_REGEX = /^[012][DHC][0-9][NHVC][0-9]-[0-9]$/i;
+
+    function decodeId6Client(rawCode) {
+      const code = String(rawCode || '').trim().toUpperCase();
+      if (!ID6_REGEX.test(code)) {
+        return { id6: '', grade: 'Chưa phân loại', chapter: 'Chưa phân loại', lesson: 'Tổng hợp', topic: '', topicName: '', level: 'Chưa rõ' };
+      }
+      const g = code[0], b = code[1], ch = code[2], lv = code[3], ls = code[4], tp = code[6];
+      const chKey = `${g}${b}${ch}`;
+      const cat = bankData.id6Catalog || {};
+      const chObj = cat[chKey];
+      let chapter = chObj ? chObj.name : `Chương ${ch}`;
+      let lesson = `Bài ${ls}`;
+      let topicName = '';
+      if (chObj && chObj.lessons && chObj.lessons[ls]) {
+        lesson = chObj.lessons[ls].name;
+        topicName = (chObj.lessons[ls].topics && chObj.lessons[ls].topics[tp]) || '';
+      }
+      return {
+        id6: code,
+        grade: ID6_GRADE_MAP[g] || 'Chưa phân loại',
+        chapter,
+        lesson,
+        topic: `Dạng ${tp}`,
+        topicName,
+        level: ID6_LEVEL_MAP[lv] || 'Chưa rõ'
+      };
+    }
+
+    function buildId6SearchIndex() {
+      id6SearchIndex = [];
+      const cat = bankData.id6Catalog || {};
+      Object.keys(cat).forEach(chKey => {
+        const chObj = cat[chKey];
+        const g = chKey[0];
+        const gName = ID6_GRADE_MAP[g] || '';
+        Object.keys(chObj.lessons || {}).forEach(lsKey => {
+          const lsObj = chObj.lessons[lsKey];
+          Object.keys(lsObj.topics || {}).forEach(tpKey => {
+            const tpName = lsObj.topics[tpKey];
+            const pattern = `${chKey}?${lsKey}-${tpKey}`;
+            id6SearchIndex.push({
+              grade: g,
+              chKey,
+              lsKey,
+              tpKey,
+              pattern,
+              label: `${gName} · ${chObj.name} · ${lsObj.name} · Dạng ${tpKey}: ${tpName}`,
+              hay: removeAccents(`${pattern} ${gName} ${chObj.name} ${lsObj.name} dang ${tpKey} ${tpName}`)
+            });
+          });
+        });
+      });
+    }
+
+    function loadId6Overrides() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(ID6_OVERRIDE_KEY) || '{}');
+        return (raw && typeof raw === 'object') ? raw : {};
+      } catch (e) { return {}; }
+    }
+    function saveId6Override(uid, newCode) {
+      try {
+        const map = loadId6Overrides();
+        map[uid] = newCode;
+        localStorage.setItem(ID6_OVERRIDE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+    function applySavedId6Overrides() {
+      const map = loadId6Overrides();
+      Object.keys(map).forEach(uid => {
+        const q = questionMap.get(uid);
+        if (q && ID6_REGEX.test(map[uid])) {
+          q.meta = decodeId6Client(map[uid]);
+        }
+      });
+    }
+
+    function openId6Modal(uid) {
+      const q = questionMap.get(uid);
+      if (!q) return;
+      editingUid = uid;
+      document.getElementById('id6-edit-err').style.display = 'none';
+      document.getElementById('id6-quick-search').value = '';
+      document.getElementById('id6-search-results').classList.remove('open');
+      document.getElementById('id6-editing-qinfo').textContent = `${q.uid} • ${q.exam_title}`;
+
+      const curCode = (q.meta && q.meta.id6 && ID6_REGEX.test(q.meta.id6)) ? q.meta.id6.toUpperCase() : '2D1N1-1';
+      syncId6FormFromCode(curCode);
+      document.getElementById('id6-modal').classList.add('open');
+    }
+
+    function closeId6Modal() {
+      document.getElementById('id6-modal').classList.remove('open');
+      editingUid = '';
+    }
+
+    function populateChapterSelect(gradeCode, preferredChKey) {
+      const sel = document.getElementById('id6-sel-chapter');
+      const cat = bankData.id6Catalog || {};
+      const keys = Object.keys(cat).filter(k => k[0] === gradeCode);
+      sel.innerHTML = keys.map(k => `<option value="${k}">[${k}] ${escapeHtml(cat[k].name)}</option>`).join('');
+      if (preferredChKey && keys.includes(preferredChKey)) sel.value = preferredChKey;
+      else if (keys.length) sel.value = keys[0];
+    }
+
+    function populateLessonSelect(chKey, preferredLs) {
+      const sel = document.getElementById('id6-sel-lesson');
+      const cat = bankData.id6Catalog || {};
+      const lessons = (cat[chKey] && cat[chKey].lessons) || {};
+      const keys = Object.keys(lessons);
+      sel.innerHTML = keys.map(k => `<option value="${k}">[${k}] ${escapeHtml(lessons[k].name)}</option>`).join('');
+      if (preferredLs && keys.includes(preferredLs)) sel.value = preferredLs;
+      else if (keys.length) sel.value = keys[0];
+    }
+
+    function populateTopicSelect(chKey, lsKey, preferredTp) {
+      const sel = document.getElementById('id6-sel-topic');
+      const cat = bankData.id6Catalog || {};
+      const topics = (cat[chKey] && cat[chKey].lessons && cat[chKey].lessons[lsKey] && cat[chKey].lessons[lsKey].topics) || {};
+      const keys = Object.keys(topics);
+      sel.innerHTML = keys.map(k => `<option value="${k}">Dạng ${k}: ${escapeHtml(topics[k])}</option>`).join('');
+      if (preferredTp && keys.includes(preferredTp)) sel.value = preferredTp;
+      else if (keys.length) sel.value = keys[0];
+    }
+
+    function syncId6FormFromCode(code) {
+      const c = String(code || '').trim().toUpperCase();
+      if (!ID6_REGEX.test(c)) return;
+      const g = c[0], chKey = c.slice(0, 3), lv = c[3], ls = c[4], tp = c[6];
+      editingLevel = lv;
+      document.getElementById('id6-sel-grade').value = g;
+      populateChapterSelect(g, chKey);
+      populateLessonSelect(document.getElementById('id6-sel-chapter').value, ls);
+      populateTopicSelect(document.getElementById('id6-sel-chapter').value, document.getElementById('id6-sel-lesson').value, tp);
+      updateId6Preview(c);
+    }
+
+    function composeId6FromSelects() {
+      const chKey = document.getElementById('id6-sel-chapter').value || '2D1';
+      const ls = document.getElementById('id6-sel-lesson').value || '1';
+      const tp = document.getElementById('id6-sel-topic').value || '1';
+      return `${chKey}${editingLevel}${ls}-${tp}`;
+    }
+
+    function updateId6Preview(code) {
+      const c = String(code || '').trim().toUpperCase();
+      document.getElementById('edit-id6-code').value = c;
+      document.querySelectorAll('#id6-level-btns .id6-lvl-btn').forEach(b => b.classList.toggle('active', b.dataset.lv === editingLevel));
+
+      const meta = decodeId6Client(c);
+      document.getElementById('id6-preview-code').textContent = meta.id6 || 'Chưa hợp lệ';
+      document.getElementById('id6-preview-level').textContent = meta.level;
+      if (meta.id6) {
+        const tpPart = meta.topicName ? ` → ${meta.topic}: ${meta.topicName}` : (meta.topic ? ` → ${meta.topic}` : '');
+        document.getElementById('id6-preview-path').textContent = `${meta.grade} → ${meta.chapter} → ${meta.lesson}${tpPart}`;
+      } else {
+        document.getElementById('id6-preview-path').textContent = 'Nhập đúng định dạng 6 tham số (VD: 1D6V4-4 hoặc 2D1H2-1)';
+      }
+    }
+
+    function pickId6Level(lv) {
+      editingLevel = lv;
+      const cur = document.getElementById('edit-id6-code').value.trim().toUpperCase();
+      if (ID6_REGEX.test(cur)) {
+        updateId6Preview(cur.slice(0, 3) + lv + cur.slice(4));
+      } else {
+        updateId6Preview(composeId6FromSelects());
+      }
+    }
+
+    function onId6GradeChange() {
+      const g = document.getElementById('id6-sel-grade').value;
+      populateChapterSelect(g, '');
+      const ch = document.getElementById('id6-sel-chapter').value;
+      populateLessonSelect(ch, '');
+      const ls = document.getElementById('id6-sel-lesson').value;
+      populateTopicSelect(ch, ls, '');
+      updateId6Preview(composeId6FromSelects());
+    }
+
+    function onId6ChapterChange() {
+      const ch = document.getElementById('id6-sel-chapter').value;
+      populateLessonSelect(ch, '');
+      const ls = document.getElementById('id6-sel-lesson').value;
+      populateTopicSelect(ch, ls, '');
+      updateId6Preview(composeId6FromSelects());
+    }
+
+    function onId6LessonChange() {
+      const ch = document.getElementById('id6-sel-chapter').value;
+      const ls = document.getElementById('id6-sel-lesson').value;
+      populateTopicSelect(ch, ls, '');
+      updateId6Preview(composeId6FromSelects());
+    }
+
+    function onId6TopicChange() {
+      updateId6Preview(composeId6FromSelects());
+    }
+
+    function onId6ManualInput() {
+      const val = document.getElementById('edit-id6-code').value.trim().toUpperCase();
+      document.getElementById('id6-edit-err').style.display = 'none';
+      if (ID6_REGEX.test(val)) {
+        syncId6FormFromCode(val);
+      } else {
+        document.getElementById('id6-preview-code').textContent = val || '...';
+        document.getElementById('id6-preview-level').textContent = 'Chưa hợp lệ';
+        document.getElementById('id6-preview-path').textContent = 'Định dạng đúng gồm 6 tham số, ví dụ: 1D6V4-4';
+      }
+    }
+
+    function onId6QuickSearch() {
+      const q = removeAccents(document.getElementById('id6-quick-search').value.trim());
+      const box = document.getElementById('id6-search-results');
+      if (!q || q.length < 2) {
+        box.classList.remove('open');
+        box.innerHTML = '';
+        return;
+      }
+      const hits = id6SearchIndex.filter(it => it.hay.includes(q)).slice(0, 18);
+      if (hits.length === 0) {
+        box.innerHTML = `<div style="padding:8px 10px; font-size:12.5px; color:var(--text-muted);">Không tìm thấy dạng nào khớp.</div>`;
+        box.classList.add('open');
+        return;
+      }
+      box.innerHTML = hits.map(it => {
+        const previewCode = `${it.chKey}${editingLevel}${it.lsKey}-${it.tpKey}`;
+        return `<button type="button" class="id6-sr-item" onclick="pickId6SearchHit('${previewCode}')">
+          <span class="id6-sr-code">${previewCode}</span>
+          <span>${escapeHtml(it.label)}</span>
+        </button>`;
+      }).join('');
+      box.classList.add('open');
+    }
+
+    function pickId6SearchHit(code) {
+      document.getElementById('id6-search-results').classList.remove('open');
+      document.getElementById('id6-quick-search').value = '';
+      syncId6FormFromCode(code);
+    }
+
+    async function saveEditedId6() {
+      const errEl = document.getElementById('id6-edit-err');
+      errEl.style.display = 'none';
+      const newCode = document.getElementById('edit-id6-code').value.trim().toUpperCase();
+      if (!ID6_REGEX.test(newCode)) {
+        errEl.textContent = 'Mã ID6 không hợp lệ! Ví dụ hợp lệ: 1D6V4-4, 2D1H2-1, 0H9N3-2.';
+        errEl.style.display = 'block';
+        return;
+      }
+      const q = questionMap.get(editingUid);
+      if (!q) return;
+
+      const btn = document.getElementById('btn-save-id6');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang lưu...';
+
+      // 1. Update UI + browser storage immediately
+      q.meta = decodeId6Client(newCode);
+      saveId6Override(editingUid, newCode);
+
+      let savedToTex = false;
+      try {
+        const serverBase = localPdfServerUrl || await checkLocalPdfServer();
+        if (serverBase) {
+          const res = await fetch(`${serverBase}/api/update-id`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ uid: editingUid, newId6: newCode })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.ok) {
+              if (data.meta) q.meta = data.meta;
+              savedToTex = true;
+            }
+          }
+        }
+      } catch (e) {}
+
+      btn.disabled = false;
+      btn.textContent = '💾 Lưu mã ID';
+      closeId6Modal();
+      renderSidebarTree();
+      renderBankQuestions();
+      showToast(savedToTex
+        ? `✅ Đã đổi ID thành ${newCode} (${q.meta.level}) & lưu thẳng vào file .tex gốc!`
+        : `✅ Đã đổi ID thành ${newCode} (${q.meta.level}) trên trình duyệt này!`);
+    }
     function selectNode(filterObj) {
       selectedFilter = filterObj;
       bankPage = 1;
@@ -1885,12 +2397,13 @@
       const qSearch = removeAccents(document.getElementById('bank-search').value.trim());
       return bankData.questions.filter(q => {
         if (typeFilter !== 'ALL' && q.type !== typeFilter) return false;
+        if (levelFilter !== 'ALL' && q.meta.level !== levelFilter) return false;
         if (selectedFilter.kind === 'GRADE' && q.meta.grade !== selectedFilter.grade) return false;
         if (selectedFilter.kind === 'CHAPTER' && (q.meta.grade !== selectedFilter.grade || q.meta.chapter !== selectedFilter.chapter)) return false;
         if (selectedFilter.kind === 'LESSON' && (q.meta.grade !== selectedFilter.grade || q.meta.chapter !== selectedFilter.chapter || q.meta.lesson !== selectedFilter.lesson)) return false;
         if (selectedFilter.kind === 'EXAM' && q.exam_id !== selectedFilter.examId) return false;
         if (qSearch) {
-          const hay = removeAccents(`${q.meta.grade} ${q.meta.chapter} ${q.meta.lesson} ${q.meta.topic} ${q.meta.id6} ${q.meta.level} ${q.exam_title} ${q.preview}`);
+          const hay = removeAccents(`${q.meta.grade} ${q.meta.chapter} ${q.meta.lesson} ${q.meta.topic} ${q.meta.topicName || ''} ${q.meta.id6} ${q.meta.level} ${q.exam_title} ${q.preview}`);
           if (!hay.includes(qSearch)) return false;
         }
         return true;
@@ -2076,11 +2589,13 @@
               <div class="q-badges">
                 <span class="badge badge-primary">Câu ${start + idx + 1}</span>
                 <span class="badge badge-slate">${typeNames[q.type] || q.type}</span>
-                ${q.meta.id6 ? `<span class="badge badge-slate">${escapeHtml(q.meta.id6)}</span>` : ''}
-                ${q.meta.level && q.meta.level !== 'Chưa rõ' ? `<span class="badge badge-amber">${escapeHtml(q.meta.level)}</span>` : ''}
+                ${q.meta.id6 ? `<span class="badge badge-slate badge-click" title="Bấm để chỉnh sửa ID6" onclick="openId6Modal('${q.uid}')">${escapeHtml(q.meta.id6)}</span>` : ''}
+                ${q.meta.level && q.meta.level !== 'Chưa rõ' ? `<span class="badge badge-amber badge-click" title="Bấm để chỉnh mức độ / ID6" onclick="openId6Modal('${q.uid}')">${escapeHtml(q.meta.level)}</span>` : ''}
+                <button type="button" class="btn-edit-id" onclick="openId6Modal('${q.uid}')">✏️ Sửa ID</button>
               </div>
               <span style="font-size:12px; color:var(--text-light);">${escapeHtml(q.meta.grade)} • ${escapeHtml(q.exam_title)}</span>
             </div>
+            ${q.meta.topicName ? `<div class="q-topic-sub">📌 ${escapeHtml(q.meta.lesson)} — <strong>${escapeHtml(q.meta.topic)}:</strong> ${escapeHtml(q.meta.topicName)}</div>` : ''}
 
             <div class="q-stem">${q.question}</div>
             ${bodyHtml}
@@ -2118,7 +2633,7 @@
         encryptedBundle = window.BANK_ENCRYPTED;
       } else {
         try {
-          const res = await fetch('data/bank.json?v=20270101195426');
+          const res = await fetch('data/bank.json?v=20270101200847');
           if (res.ok) encryptedBundle = await res.json();
         } catch (e) {}
       }
@@ -2146,7 +2661,7 @@
       if (idEl) idEl.focus();
     }
 
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCartModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCartModal(); closeId6Modal(); } });
     window.addEventListener('DOMContentLoaded', initBank);
     window.addEventListener('load', () => renderKaTeX(document.getElementById('bank-questions')));
   </script>

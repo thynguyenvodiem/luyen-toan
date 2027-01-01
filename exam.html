@@ -1297,6 +1297,130 @@
 
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 
+    /* ID6 Editor Modal & Badges */
+    .badge-click { cursor: pointer; transition: filter 0.12s ease, transform 0.12s ease; }
+    .badge-click:hover { filter: brightness(0.95); }
+    .btn-edit-id {
+      border: 1px dashed var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+    }
+    .btn-edit-id:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .q-topic-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .id6-preview-bar {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .id6-preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .id6-code-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--primary);
+      padding: 4px 12px;
+      border-radius: 7px;
+      letter-spacing: 0.6px;
+    }
+    .id6-path-text {
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .id6-level-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .id6-lvl-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.13s ease;
+    }
+    .id6-lvl-btn:hover:not(.active) {
+      border-color: var(--primary-border);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .id6-lvl-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .id6-search-results {
+      display: none;
+      max-height: 160px;
+      overflow-y: auto;
+      border: 1px solid var(--primary-border);
+      border-radius: 8px;
+      background: #fff;
+      margin-top: 4px;
+    }
+    .id6-search-results.open { display: block; }
+    .id6-sr-item {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      text-align: left;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .id6-sr-item:last-child { border-bottom: none; }
+    .id6-sr-item:hover { background: var(--primary-soft); }
+    .id6-sr-code {
+      font-family: ui-monospace, monospace;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .id6-level-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 960px) {
       .layout { grid-template-columns: minmax(0, 1fr); padding: 0 12px; }
       .sidebar { display: none; }
@@ -1527,7 +1651,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101195426"></script>
+  <script src="data/catalog.js?v=20270101200847"></script>
   <script>
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyayBmsOYyLdaCYwOvwyJDlpnAQSRy88Ldq8e18UFK-UXefYi9NTT0YyQtYNNFCKcYD/exec";
     let currentExam = null;
@@ -2640,7 +2764,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = `data/${safeId}.js?v=20270101195426`;
+      script.src = `data/${safeId}.js?v=20270101200847`;
       script.onload = () => {
         if (!window.EXAM_DATA) {
           showLoadError('File dữ liệu đề thi không hợp lệ.');

@@ -29,9 +29,10 @@
       "meta": {
         "id6": "2D4N2-1",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
         "lesson": "Bài 2. Tích phân",
         "topic": "Dạng 1",
+        "topicName": "Công thức lý thuyết",
         "level": "Nhận biết"
       }
     },
@@ -52,9 +53,10 @@
       "meta": {
         "id6": "2D4N2-2",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
         "lesson": "Bài 2. Tích phân",
         "topic": "Dạng 2",
+        "topicName": "Tích phân cơ bản đa thức, phân thức",
         "level": "Nhận biết"
       }
     },
@@ -75,9 +77,10 @@
       "meta": {
         "id6": "2D4H2-1",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
         "lesson": "Bài 2. Tích phân",
         "topic": "Dạng 1",
+        "topicName": "Công thức lý thuyết",
         "level": "Thông hiểu"
       }
     },
@@ -98,9 +101,10 @@
       "meta": {
         "id6": "2H5N1-2",
         "grade": "Lớp 12",
-        "chapter": "Chương 5. Phương pháp tọa độ trong không gian",
+        "chapter": "Chương 5. Phương trình mặt phẳng, đường thẳng, mặt cầu trong không gian Oxyz",
         "lesson": "Bài 1. Phương trình mặt phẳng",
         "topic": "Dạng 2",
+        "topicName": "Xác định véc-tơ pháp tuyến, cặp véc-tơ chỉ phương",
         "level": "Nhận biết"
       }
     },
@@ -121,9 +125,10 @@
       "meta": {
         "id6": "2H5H1-3",
         "grade": "Lớp 12",
-        "chapter": "Chương 5. Phương pháp tọa độ trong không gian",
+        "chapter": "Chương 5. Phương trình mặt phẳng, đường thẳng, mặt cầu trong không gian Oxyz",
         "lesson": "Bài 1. Phương trình mặt phẳng",
         "topic": "Dạng 3",
+        "topicName": "Viết phương trình tổng quát mặt phẳng",
         "level": "Thông hiểu"
       }
     },
@@ -144,9 +149,10 @@
       "meta": {
         "id6": "2D4N1-2",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
         "lesson": "Bài 1. Nguyên hàm",
         "topic": "Dạng 2",
+        "topicName": "Nguyên hàm cơ bản đa thức, phân thức",
         "level": "Nhận biết"
       }
     },
@@ -167,9 +173,10 @@
       "meta": {
         "id6": "2D4N1-4",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
         "lesson": "Bài 1. Nguyên hàm",
         "topic": "Dạng 4",
+        "topicName": "Nguyên hàm cơ bản hàm mũ, luỹ thừa",
         "level": "Nhận biết"
       }
     },
@@ -190,9 +197,10 @@
       "meta": {
         "id6": "2D4H1-2",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
         "lesson": "Bài 1. Nguyên hàm",
         "topic": "Dạng 2",
+        "topicName": "Nguyên hàm cơ bản đa thức, phân thức",
         "level": "Thông hiểu"
       }
     },
@@ -213,9 +221,10 @@
       "meta": {
         "id6": "2H5H1-3",
         "grade": "Lớp 12",
-        "chapter": "Chương 5. Phương pháp tọa độ trong không gian",
+        "chapter": "Chương 5. Phương trình mặt phẳng, đường thẳng, mặt cầu trong không gian Oxyz",
         "lesson": "Bài 1. Phương trình mặt phẳng",
         "topic": "Dạng 3",
+        "topicName": "Viết phương trình tổng quát mặt phẳng",
         "level": "Thông hiểu"
       }
     },
@@ -236,9 +245,10 @@
       "meta": {
         "id6": "2D4H3-4",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
-        "lesson": "Bài 3. Ứng dụng hình học của tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
+        "lesson": "Bài 3. Ứng dụng thực tế và hình học của tích phân",
         "topic": "Dạng 4",
+        "topicName": "Thể tích tính theo mặt cắt S(x)",
         "level": "Thông hiểu"
       }
     },
@@ -259,9 +269,10 @@
       "meta": {
         "id6": "2D4N3-1",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
-        "lesson": "Bài 3. Ứng dụng hình học của tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
+        "lesson": "Bài 3. Ứng dụng thực tế và hình học của tích phân",
         "topic": "Dạng 1",
+        "topicName": "Diện tích hình phẳng được giới hạn bởi các đồ thị",
         "level": "Nhận biết"
       }
     },
@@ -282,9 +293,10 @@
       "meta": {
         "id6": "2D4H3-3",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
-        "lesson": "Bài 3. Ứng dụng hình học của tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
+        "lesson": "Bài 3. Ứng dụng thực tế và hình học của tích phân",
         "topic": "Dạng 3",
+        "topicName": "Thể tích giới hạn bởi các đồ thị (tròn xoay)",
         "level": "Thông hiểu"
       }
     },
@@ -310,9 +322,10 @@
       "meta": {
         "id6": "2D4H2-1",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
         "lesson": "Bài 2. Tích phân",
         "topic": "Dạng 1",
+        "topicName": "Công thức lý thuyết",
         "level": "Thông hiểu"
       }
     },
@@ -338,9 +351,10 @@
       "meta": {
         "id6": "2H5V2-5",
         "grade": "Lớp 12",
-        "chapter": "Chương 5. Phương pháp tọa độ trong không gian",
+        "chapter": "Chương 5. Phương trình mặt phẳng, đường thẳng, mặt cầu trong không gian Oxyz",
         "lesson": "Bài 2. Phương trình đường thẳng trong không gian",
         "topic": "Dạng 5",
+        "topicName": "Vị trí tương đối giữa đường thẳng và mặt phẳng",
         "level": "Vận dụng"
       }
     },
@@ -355,9 +369,10 @@
       "meta": {
         "id6": "2D4H1-2",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
         "lesson": "Bài 1. Nguyên hàm",
         "topic": "Dạng 2",
+        "topicName": "Nguyên hàm cơ bản đa thức, phân thức",
         "level": "Thông hiểu"
       }
     },
@@ -372,9 +387,10 @@
       "meta": {
         "id6": "2D4V3-1",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
-        "lesson": "Bài 3. Ứng dụng hình học của tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
+        "lesson": "Bài 3. Ứng dụng thực tế và hình học của tích phân",
         "topic": "Dạng 1",
+        "topicName": "Diện tích hình phẳng được giới hạn bởi các đồ thị",
         "level": "Vận dụng"
       }
     },
@@ -389,9 +405,10 @@
       "meta": {
         "id6": "2H5V1-7",
         "grade": "Lớp 12",
-        "chapter": "Chương 5. Phương pháp tọa độ trong không gian",
+        "chapter": "Chương 5. Phương trình mặt phẳng, đường thẳng, mặt cầu trong không gian Oxyz",
         "lesson": "Bài 1. Phương trình mặt phẳng",
         "topic": "Dạng 7",
+        "topicName": "Toán thực tế áp dụng phương trình mặt phẳng",
         "level": "Vận dụng"
       }
     },
@@ -406,9 +423,10 @@
       "meta": {
         "id6": "2D4V3-2",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
-        "lesson": "Bài 3. Ứng dụng hình học của tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
+        "lesson": "Bài 3. Ứng dụng thực tế và hình học của tích phân",
         "topic": "Dạng 2",
+        "topicName": "Bài toán thực tế sử dụng diện tích hình phẳng",
         "level": "Vận dụng"
       }
     },
@@ -422,9 +440,10 @@
       "meta": {
         "id6": "2D4V2-2",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
         "lesson": "Bài 2. Tích phân",
         "topic": "Dạng 2",
+        "topicName": "Tích phân cơ bản đa thức, phân thức",
         "level": "Vận dụng"
       }
     },
@@ -438,9 +457,10 @@
       "meta": {
         "id6": "2H5V1-7",
         "grade": "Lớp 12",
-        "chapter": "Chương 5. Phương pháp tọa độ trong không gian",
+        "chapter": "Chương 5. Phương trình mặt phẳng, đường thẳng, mặt cầu trong không gian Oxyz",
         "lesson": "Bài 1. Phương trình mặt phẳng",
         "topic": "Dạng 7",
+        "topicName": "Toán thực tế áp dụng phương trình mặt phẳng",
         "level": "Vận dụng"
       }
     },
@@ -454,9 +474,10 @@
       "meta": {
         "id6": "2D4V2-6",
         "grade": "Lớp 12",
-        "chapter": "Chương 4. Nguyên hàm và tích phân",
+        "chapter": "Chương 4. Nguyên hàm, tích phân và ứng dụng",
         "lesson": "Bài 2. Tích phân",
         "topic": "Dạng 6",
+        "topicName": "Toán thực tế áp dụng tích phân",
         "level": "Vận dụng"
       }
     }

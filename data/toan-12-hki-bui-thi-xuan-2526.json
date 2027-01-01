@@ -30,8 +30,9 @@
         "id6": "2D1N1-1",
         "grade": "Lớp 12",
         "chapter": "Chương 1. Ứng dụng đạo hàm để khảo sát hàm số",
-        "lesson": "Bài 1. Tính đơn điệu của hàm số",
+        "lesson": "Bài 1. Sự đồng biến và nghịch biến của hàm số",
         "topic": "Dạng 1",
+        "topicName": "Xét tính đơn điệu của hàm số cho bởi công thức",
         "level": "Nhận biết"
       }
     },
@@ -52,9 +53,10 @@
       "meta": {
         "id6": "2H2H2-4",
         "grade": "Lớp 12",
-        "chapter": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
-        "lesson": "Bài 2. Tọa độ của vectơ trong không gian",
+        "chapter": "Chương 2. Tọa độ của véc-tơ trong không gian",
+        "lesson": "Bài 2. Toạ độ của véc-tơ và các công thức",
         "topic": "Dạng 4",
+        "topicName": "Công thức toạ độ của tích vô hướng và ứng dụng",
         "level": "Thông hiểu"
       }
     },
@@ -78,6 +80,7 @@
         "chapter": "Chương 1. Ứng dụng đạo hàm để khảo sát hàm số",
         "lesson": "Bài 5. Khảo sát sự biến thiên và vẽ đồ thị hàm số",
         "topic": "Dạng 8",
+        "topicName": "Toán thực tế ứng dụng khảo sát hàm số",
         "level": "Vận dụng"
       }
     },
@@ -98,9 +101,10 @@
       "meta": {
         "id6": "2H2N2-2",
         "grade": "Lớp 12",
-        "chapter": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
-        "lesson": "Bài 2. Tọa độ của vectơ trong không gian",
+        "chapter": "Chương 2. Tọa độ của véc-tơ trong không gian",
+        "lesson": "Bài 2. Toạ độ của véc-tơ và các công thức",
         "topic": "Dạng 2",
+        "topicName": "Tìm tọa độ điểm",
         "level": "Nhận biết"
       }
     },
@@ -122,8 +126,9 @@
         "id6": "2D1H3-1",
         "grade": "Lớp 12",
         "chapter": "Chương 1. Ứng dụng đạo hàm để khảo sát hàm số",
-        "lesson": "Bài 3. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
+        "lesson": "Bài 3. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
         "topic": "Dạng 1",
+        "topicName": "GTLN, GTNN trên đoạn [a; b]",
         "level": "Thông hiểu"
       }
     },
@@ -144,9 +149,10 @@
       "meta": {
         "id6": "2H5V2-8",
         "grade": "Lớp 12",
-        "chapter": "Chương 5. Phương pháp tọa độ trong không gian",
+        "chapter": "Chương 5. Phương trình mặt phẳng, đường thẳng, mặt cầu trong không gian Oxyz",
         "lesson": "Bài 2. Phương trình đường thẳng trong không gian",
         "topic": "Dạng 8",
+        "topicName": "Toán thực tế áp dụng phương trình đường thẳng",
         "level": "Vận dụng"
       }
     },
@@ -170,6 +176,7 @@
         "chapter": "Chương 1. Ứng dụng đạo hàm để khảo sát hàm số",
         "lesson": "Bài 5. Khảo sát sự biến thiên và vẽ đồ thị hàm số",
         "topic": "Dạng 1",
+        "topicName": "Nhận dạng đồ thị",
         "level": "Nhận biết"
       }
     },
@@ -190,9 +197,10 @@
       "meta": {
         "id6": "2H2H2-5",
         "grade": "Lớp 12",
-        "chapter": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
-        "lesson": "Bài 2. Tọa độ của vectơ trong không gian",
+        "chapter": "Chương 2. Tọa độ của véc-tơ trong không gian",
+        "lesson": "Bài 2. Toạ độ của véc-tơ và các công thức",
         "topic": "Dạng 5",
+        "topicName": "Công thức toạ độ của tích có hướng và ứng dụng",
         "level": "Thông hiểu"
       }
     },
@@ -213,9 +221,10 @@
       "meta": {
         "id6": "2H2H2-3",
         "grade": "Lớp 12",
-        "chapter": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
-        "lesson": "Bài 2. Tọa độ của vectơ trong không gian",
+        "chapter": "Chương 2. Tọa độ của véc-tơ trong không gian",
+        "lesson": "Bài 2. Toạ độ của véc-tơ và các công thức",
         "topic": "Dạng 3",
+        "topicName": "Tìm tọa độ véc-tơ",
         "level": "Thông hiểu"
       }
     },
@@ -239,6 +248,7 @@
         "chapter": "Chương 1. Ứng dụng đạo hàm để khảo sát hàm số",
         "lesson": "Bài 2. Cực trị của hàm số",
         "topic": "Dạng 2",
+        "topicName": "Tìm cực trị dựa vào BBT, đồ thị",
         "level": "Nhận biết"
       }
     },
@@ -259,9 +269,10 @@
       "meta": {
         "id6": "2H2N2-2",
         "grade": "Lớp 12",
-        "chapter": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
-        "lesson": "Bài 2. Tọa độ của vectơ trong không gian",
+        "chapter": "Chương 2. Tọa độ của véc-tơ trong không gian",
+        "lesson": "Bài 2. Toạ độ của véc-tơ và các công thức",
         "topic": "Dạng 2",
+        "topicName": "Tìm tọa độ điểm",
         "level": "Nhận biết"
       }
     },
@@ -282,9 +293,10 @@
       "meta": {
         "id6": "2D3N2-1",
         "grade": "Lớp 12",
-        "chapter": "Chương 3. Các số đặc trưng đo mức độ phân tán",
-        "lesson": "Bài 2. Phương sai và độ lệch chuẩn",
+        "chapter": "Chương 3. Các số đặc trưng đo mức độ phân tán cho mẫu số liệu ghép nhóm",
+        "lesson": "Bài 2. Phương sai, độ lệch chuẩn của mẫu số liệu ghép nhóm",
         "topic": "Dạng 1",
+        "topicName": "Công thức lý thuyết",
         "level": "Nhận biết"
       }
     },
@@ -310,9 +322,10 @@
       "meta": {
         "id6": "2H2V2-5",
         "grade": "Lớp 12",
-        "chapter": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
-        "lesson": "Bài 2. Tọa độ của vectơ trong không gian",
+        "chapter": "Chương 2. Tọa độ của véc-tơ trong không gian",
+        "lesson": "Bài 2. Toạ độ của véc-tơ và các công thức",
         "topic": "Dạng 5",
+        "topicName": "Công thức toạ độ của tích có hướng và ứng dụng",
         "level": "Vận dụng"
       }
     },
@@ -338,9 +351,10 @@
       "meta": {
         "id6": "2D3V1-4",
         "grade": "Lớp 12",
-        "chapter": "Chương 3. Các số đặc trưng đo mức độ phân tán",
-        "lesson": "Bài 1. Khoảng biến thiên và khoảng tứ phân vị",
+        "chapter": "Chương 3. Các số đặc trưng đo mức độ phân tán cho mẫu số liệu ghép nhóm",
+        "lesson": "Bài 1. Khoảng biến thiên, khoảng tứ phân vị của mẫu số liệu ghép nhóm",
         "topic": "Dạng 4",
+        "topicName": "Câu hỏi tổng hợp",
         "level": "Vận dụng"
       }
     },
@@ -369,6 +383,7 @@
         "chapter": "Chương 1. Ứng dụng đạo hàm để khảo sát hàm số",
         "lesson": "Bài 5. Khảo sát sự biến thiên và vẽ đồ thị hàm số",
         "topic": "Dạng 4",
+        "topicName": "Sự tương giao của hai đồ thị (liên quan đến tọa độ giao điểm)",
         "level": "Vận dụng"
       }
     },
@@ -397,6 +412,7 @@
         "chapter": "Chương 1. Ứng dụng đạo hàm để khảo sát hàm số",
         "lesson": "Bài 2. Cực trị của hàm số",
         "topic": "Dạng 2",
+        "topicName": "Tìm cực trị dựa vào BBT, đồ thị",
         "level": "Vận dụng cao"
       }
     },
@@ -411,9 +427,10 @@
       "meta": {
         "id6": "2D3H1-3",
         "grade": "Lớp 12",
-        "chapter": "Chương 3. Các số đặc trưng đo mức độ phân tán",
-        "lesson": "Bài 1. Khoảng biến thiên và khoảng tứ phân vị",
+        "chapter": "Chương 3. Các số đặc trưng đo mức độ phân tán cho mẫu số liệu ghép nhóm",
+        "lesson": "Bài 1. Khoảng biến thiên, khoảng tứ phân vị của mẫu số liệu ghép nhóm",
         "topic": "Dạng 3",
+        "topicName": "Tìm khoảng tứ phân vị",
         "level": "Thông hiểu"
       }
     },
@@ -429,8 +446,9 @@
         "id6": "2D1V4-1",
         "grade": "Lớp 12",
         "chapter": "Chương 1. Ứng dụng đạo hàm để khảo sát hàm số",
-        "lesson": "Bài 4. Đường tiệm cận của đồ thị hàm số",
+        "lesson": "Bài 4. Đường tiệm cận",
         "topic": "Dạng 1",
+        "topicName": "Bài toán xác định các đường tiệm cận của hàm số (không chứa tham số) hoặc biết BBT, đồ thị",
         "level": "Vận dụng"
       }
     },
@@ -446,8 +464,9 @@
         "id6": "2D1C3-6",
         "grade": "Lớp 12",
         "chapter": "Chương 1. Ứng dụng đạo hàm để khảo sát hàm số",
-        "lesson": "Bài 3. Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
+        "lesson": "Bài 3. Giá trị lớn nhất và giá trị nhỏ nhất của hàm số",
         "topic": "Dạng 6",
+        "topicName": "Toán thực tế ứng dụng GTLN, GTNN của hàm số",
         "level": "Vận dụng cao"
       }
     },
@@ -463,8 +482,9 @@
         "id6": "2D1H4-1",
         "grade": "Lớp 12",
         "chapter": "Chương 1. Ứng dụng đạo hàm để khảo sát hàm số",
-        "lesson": "Bài 4. Đường tiệm cận của đồ thị hàm số",
+        "lesson": "Bài 4. Đường tiệm cận",
         "topic": "Dạng 1",
+        "topicName": "Bài toán xác định các đường tiệm cận của hàm số (không chứa tham số) hoặc biết BBT, đồ thị",
         "level": "Thông hiểu"
       }
     },
@@ -479,9 +499,10 @@
       "meta": {
         "id6": "2H2V1-4",
         "grade": "Lớp 12",
-        "chapter": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
-        "lesson": "Bài 1. Vectơ và các phép toán trong không gian",
+        "chapter": "Chương 2. Tọa độ của véc-tơ trong không gian",
+        "lesson": "Bài 1. Véc-tơ và các phép toán véc-tơ trong không gian (chưa toạ độ hoá)",
         "topic": "Dạng 4",
+        "topicName": "Toán thực tế áp dụng các phép toán véc-tơ",
         "level": "Vận dụng"
       }
     },
@@ -496,9 +517,10 @@
       "meta": {
         "id6": "2H2V2-6",
         "grade": "Lớp 12",
-        "chapter": "Chương 2. Vectơ và hệ trục tọa độ trong không gian",
-        "lesson": "Bài 2. Tọa độ của vectơ trong không gian",
+        "chapter": "Chương 2. Tọa độ của véc-tơ trong không gian",
+        "lesson": "Bài 2. Toạ độ của véc-tơ và các công thức",
         "topic": "Dạng 6",
+        "topicName": "Toán thực tế áp dụng các phép toán toạ độ hoá véc-tơ",
         "level": "Vận dụng"
       }
     }
