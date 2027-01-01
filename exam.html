@@ -1237,7 +1237,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101171521"></script>
+  <script src="data/catalog.js?v=20270101171902"></script>
   <script>
     const GOOGLE_SHEET_URL = "";
     let currentExam = null;
@@ -1336,7 +1336,7 @@
           if (typeof v === 'object') return Object.keys(v).length > 0;
           return false;
         });
-        if (!hasAny && elapsedSeconds < 2) return;
+        if (!hasAny) return;
         localStorage.setItem(key, JSON.stringify({
           answers: userAnswers,
           elapsedSeconds: elapsedSeconds,
@@ -2042,7 +2042,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = `data/${safeId}.js?v=20270101171521`;
+      script.src = `data/${safeId}.js?v=20270101171902`;
       script.onload = () => {
         if (!window.EXAM_DATA) {
           showLoadError('File dữ liệu đề thi không hợp lệ.');
