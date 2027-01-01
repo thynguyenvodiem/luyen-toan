@@ -986,15 +986,19 @@
     }
     .tex-scope-btn {
       border: none;
+      outline: none;
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 12px;
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.14s ease;
+    }
+    .tex-scope-btn:focus-visible {
+      box-shadow: 0 0 0 2px rgba(107, 15, 38, 0.25);
     }
     .tex-scope-btn.active {
       background: #fff;
@@ -1290,8 +1294,8 @@
           <img src="assets/logo-mark.png" alt="THYOREM Mathematics" />
         </div>
         <div>
-          <span class="brand-name">Lớp Toán Cô Thy</span>
-          <span class="brand-sub">Nguyễn Võ Diễm Thy</span>
+          <span class="brand-name" style="letter-spacing:0.4px;">THYOREM Mathematics</span>
+          <span class="brand-sub">Lớp Toán Cô Nguyễn Võ Diễm Thy</span>
         </div>
       </a>
 
@@ -1444,8 +1448,8 @@
         <div class="tex-output-head">
           <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
             <div class="tex-scope-tabs" role="tablist">
-              <button type="button" class="tex-scope-btn" id="tex-tab-ex" onclick="setTexScope('ex_only')">Chỉ code \begin{ex} (Đề)</button>
-              <button type="button" class="tex-scope-btn active" id="tex-tab-full" onclick="setTexScope('full_main')">Đầy đủ (Main + Đề)</button>
+              <button type="button" class="tex-scope-btn" id="tex-tab-ex" onclick="setTexScope('ex_only')">Chỉ code ex</button>
+              <button type="button" class="tex-scope-btn active" id="tex-tab-full" onclick="setTexScope('full_main')">Đầy đủ main và ex</button>
             </div>
             <span id="tex-output-title" style="font-size:12px; color:var(--text-muted); font-weight:600;"></span>
           </div>
@@ -1678,7 +1682,7 @@
       }
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/bank.json?v=20270101224009');
+          const res = await fetch('data/bank.json?v=20270101224812');
           if (res.ok) {
             encryptedBundle = await res.json();
             return encryptedBundle;
@@ -1687,7 +1691,7 @@
       }
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/bank.js?v=20270101224009';
+        s.src = 'data/bank.js?v=20270101224812';
         s.onload = () => {
           encryptedBundle = window.BANK_ENCRYPTED || null;
           resolve(encryptedBundle);
@@ -1931,8 +1935,8 @@
       if (codeEl) codeEl.value = active.tex || '';
       if (titleEl) {
         titleEl.textContent = isEx
-          ? `${active.filename} · Chỉ các khối \\begin{ex}...\\end{ex}`
-          : `${active.filename} · Đầy đủ (${lastExportedTex.template} + Đề)`;
+          ? `${active.filename} · Chỉ code ex`
+          : `${active.filename} · Đầy đủ main và ex (${lastExportedTex.template})`;
       }
     }
 
@@ -2411,7 +2415,7 @@
       if (!active.tex) return;
       try {
         await navigator.clipboard.writeText(active.tex);
-        showToast(`Đã copy code LaTeX (${lastExportedTex.scope === 'ex_only' ? 'chỉ đề \\begin{ex}' : 'đầy đủ Main + Đề'}) vào bộ nhớ tạm.`);
+        showToast(`Đã copy code LaTeX (${lastExportedTex.scope === 'ex_only' ? 'chỉ code ex' : 'đầy đủ main và ex'}) vào bộ nhớ tạm.`);
       } catch (e) {
         const el = document.getElementById('tex-output-code');
         if (el) {
