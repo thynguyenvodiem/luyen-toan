@@ -75,4 +75,4 @@ window.EXAM_CATALOG = [
     "totalQuestions": 22
   }
 ];
-window.SITE_META = {"updatedAt": "01/01/2027 20:45", "totalExams": 5, "totalQuestions": 108};
+window.SITE_META = {"updatedAt": "01/01/2027 20:54", "totalExams": 5, "totalQuestions": 108};

@@ -17,7 +17,7 @@
       "section": 1,
       "number": 1,
       "type": "mc",
-      "question": "Nhiệt độ trong ngày tại một thành phố X đo được, biểu thị một hàm số được cho bởi bảng dưới đây<br>\t\t \t\\renewcommand\\arraystretch{1.5} \\begin{tabular}[align=center]{|p{3.5cm}|c|c|c|c|c|c|c|c|} \\hline \\centering\t<strong>Giờ</strong>&amp;1&amp;4 &amp;7&amp;10&amp;13&amp;16&amp;19&amp;22<br> \\hline \\centering <strong>Nhiệt độ ($^\\circ C$)</strong>&amp; 28&amp;28&amp;27&amp;32&amp;31&amp;29&amp;28&amp;27<br> \\hline \\end{tabular}<br>Tập xác định của hàm số đã cho là",
+      "question": "Nhiệt độ trong ngày tại một thành phố X đo được, biểu thị một hàm số được cho bởi bảng dưới đây<div class=\"table-wrap\"><table class=\"math-table\"><tr><th><strong>Giờ</strong></th><th>1</th><th>4</th><th>7</th><th>10</th><th>13</th><th>16</th><th>19</th><th>22</th></tr><tr><td><strong>Nhiệt độ ($^\\circ C$)</strong></td><td>28</td><td>28</td><td>27</td><td>32</td><td>31</td><td>29</td><td>28</td><td>27</td></tr></table></div>Tập xác định của hàm số đã cho là",
       "options": [
         "$\\mathscr{D}=\\{1;4;7;10;13;16;19;22\\}$",
         "$\\mathscr{D}=\\{27;28;29;31;32\\}$",
