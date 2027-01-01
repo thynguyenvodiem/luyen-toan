@@ -874,7 +874,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js"></script>
+  <script src="data/catalog.js?v=20270101165346"></script>
   <script>
     const catalog = window.EXAM_CATALOG || [];
     const buildMeta = window.SITE_META || {};
@@ -1127,6 +1127,13 @@
     function closeHistoryModal() {
       document.getElementById('history-modal').classList.remove('open');
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeHistoryModal();
+        closeMobileNav();
+      }
+    });
 
     window.addEventListener('scroll', () => {
       const btn = document.getElementById('btn-top-float');

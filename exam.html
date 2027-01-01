@@ -965,7 +965,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js"></script>
+  <script src="data/catalog.js?v=20270101165346"></script>
   <script>
     let currentExam = null;
     let questionsData = [];
@@ -1552,7 +1552,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = `data/${safeId}.js`;
+      script.src = `data/${safeId}.js?v=20270101165346`;
       script.onload = () => {
         if (!window.EXAM_DATA) {
           showLoadError('File dữ liệu đề thi không hợp lệ.');
@@ -1593,6 +1593,13 @@
     });
 
     window.addEventListener('DOMContentLoaded', bootExam);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+        const m = document.getElementById('switcher-menu');
+        if (m) m.classList.remove('open');
+      }
+    });
     window.addEventListener('load', () => {
       if (questionsData.length > 0) renderKaTeX(document.getElementById('quiz-container'));
     });
