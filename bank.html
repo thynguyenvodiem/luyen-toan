@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ngân hàng câu hỏi — Lớp Toán Cô Nguyễn Võ Diễm Thy</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b0f26'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%93%90%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1088,20 +1089,24 @@
 
     @media (max-width: 960px) {
       .bank-layout { grid-template-columns: minmax(0, 1fr); }
-      .bank-sidebar { position: static; max-height: 340px; }
+      .bank-sidebar { position: static; max-height: 460px; }
+      .tree-caret { width: 34px; height: 34px; font-size: 13px; }
+      .btn-edit-id { min-height: 32px; padding: 4px 10px; }
     }
     @media (max-width: 640px) {
       .header-inner { display: flex; justify-content: space-between; padding: 0 10px; gap: 6px; }
       .brand > div:not(.brand-mark) { display: none; }
       .brand-mark { width: 34px; height: 34px; font-size: 16px; }
-      .nav-tab { padding: 0 11px; height: 32px; font-size: 12.5px; }
-      .btn-cart { padding: 0 10px; height: 34px; font-size: 12px; }
-      .btn-logout { padding: 0 8px; height: 34px; font-size: 11.5px; }
+      .nav-tab { padding: 0 10px; height: 32px; font-size: 12px; }
+      .header-right { gap: 5px; }
+      .btn-cart { padding: 0 9px; height: 34px; font-size: 12px; }
+      .btn-logout { width: 34px; padding: 0; height: 34px; justify-content: center; font-size: 14px; }
+      .btn-logout .logout-txt { display: none; }
       .modal-tabs { grid-template-columns: 1fr; }
       .page-wrap { padding: 12px; }
       .mc-grid { grid-template-columns: 1fr; }
       .q-card { padding: 15px; }
-      .fig-btn { width: 30px; height: 30px; font-size: 15px; }
+      .fig-btn { width: 38px; height: 38px; font-size: 17px; }
     }
   </style>
 </head>
@@ -1129,7 +1134,7 @@
         <button class="btn-cart" id="cart-btn" onclick="openCartModal()">
           Xuất đề · <span id="cart-count">0</span>
         </button>
-        <button class="btn-logout" onclick="logoutTeacher()" title="Đăng xuất tài khoản giáo viên">Đăng xuất</button>
+        <button class="btn-logout" onclick="logoutTeacher()" title="Đăng xuất tài khoản giáo viên" aria-label="Đăng xuất">🚪 <span class="logout-txt">Đăng xuất</span></button>
       </div>
     </div>
   </header>
@@ -1336,7 +1341,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="data/bank.js?v=20270101205408"></script>
   <script>
     const CART_KEY = 'web_luyen_custom_cart_v1';
     const AUTH_KEY = 'web_luyen_teacher_auth_v1';
@@ -1445,15 +1449,38 @@
       showToast('Đã đăng xuất khỏi Ngân hàng đề.');
     }
 
+    async function ensureEncryptedBundleLoaded() {
+      if (encryptedBundle) return encryptedBundle;
+      if (window.BANK_ENCRYPTED) {
+        encryptedBundle = window.BANK_ENCRYPTED;
+        return encryptedBundle;
+      }
+      if (window.location.protocol !== 'file:') {
+        try {
+          const res = await fetch('data/bank.json?v=20270101210653');
+          if (res.ok) {
+            encryptedBundle = await res.json();
+            return encryptedBundle;
+          }
+        } catch (e) {}
+      }
+      return new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = 'data/bank.js?v=20270101210653';
+        s.onload = () => {
+          encryptedBundle = window.BANK_ENCRYPTED || null;
+          resolve(encryptedBundle);
+        };
+        s.onerror = () => resolve(null);
+        document.body.appendChild(s);
+      });
+    }
+
     async function handleTeacherLogin(e) {
       if (e) e.preventDefault();
       showLoginError('');
       if (!window.crypto || !window.crypto.subtle) {
         showLoginError('Trình duyệt không hỗ trợ giải mã ở chế độ file://. Cô vui lòng mở qua link web GitHub hoặc nhấp đúp MO-XUAT-PDF.bat!');
-        return;
-      }
-      if (!encryptedBundle) {
-        showLoginError('Không tải được dữ liệu ngân hàng mã hóa. Hãy tải lại trang (Ctrl + F5).');
         return;
       }
       const idVal = document.getElementById('login-id').value.trim();
@@ -1464,6 +1491,11 @@
       btn.disabled = true;
       btn.textContent = '⏳ Đang xác thực...';
       try {
+        await ensureEncryptedBundleLoaded();
+        if (!encryptedBundle) {
+          showLoginError('Không tải được dữ liệu ngân hàng mã hóa. Hãy tải lại trang (Ctrl + F5).');
+          return;
+        }
         const saltBytes = b64ToBytes(encryptedBundle.salt);
         const { encRaw, macRaw } = await deriveKeysFromCredentials(idVal, passVal, saltBytes, encryptedBundle.iter || 120000);
         const decoded = await decryptBankWithKeys(encryptedBundle, encRaw, macRaw);
@@ -1642,8 +1674,19 @@
     }
 
     let localPdfServerUrl = '';
+    function isMobileBrowser() {
+      return window.innerWidth < 860 && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    }
     async function checkLocalPdfServer() {
       const badge = document.getElementById('pdf-engine-badge');
+      localPdfServerUrl = '';
+      if (isMobileBrowser() && window.location.hostname !== '127.0.0.1' && window.location.hostname !== 'localhost') {
+        if (badge) {
+          badge.className = 'pdf-engine-badge';
+          badge.textContent = '📄 Chế độ in PDF trực tiếp trên thiết bị di động';
+        }
+        return '';
+      }
       const candidates = [];
       if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
         candidates.push(window.location.origin);
@@ -2711,18 +2754,10 @@
     }
 
     async function initBank() {
-      if (window.BANK_ENCRYPTED) {
-        encryptedBundle = window.BANK_ENCRYPTED;
-      } else {
-        try {
-          const res = await fetch('data/bank.json?v=20270101205408');
-          if (res.ok) encryptedBundle = await res.json();
-        } catch (e) {}
-      }
-
-      if (encryptedBundle && window.crypto && window.crypto.subtle) {
-        const saved = loadSavedAuthKeys();
-        if (saved) {
+      const saved = loadSavedAuthKeys();
+      if (saved && window.crypto && window.crypto.subtle) {
+        await ensureEncryptedBundleLoaded();
+        if (encryptedBundle) {
           try {
             const decoded = await decryptBankWithKeys(encryptedBundle, saved.encRaw, saved.macRaw);
             if (decoded) {

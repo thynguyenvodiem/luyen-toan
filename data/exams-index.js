@@ -1,7 +1,7 @@
 window.EXAMS_INDEX = [
   {
     "id": "toan-10-cd-0-othk1-de06",
-    "title": "CD_0-OTHK1_De06",
+    "title": "Đề ôn tập Cuối học kỳ I — Đề số 06 (Toán 10)",
     "subtitle": "Đề luyện tập Toán",
     "grade": 10,
     "examType": "ck1",
@@ -42,7 +42,7 @@ window.EXAMS_INDEX = [
     "title": "ĐỀ THI GIỮA HỌC KỲ I NĂM HỌC 2025-2026 — THPT Chuyên Lê Quý Đôn - Khánh Hòa",
     "subtitle": "THPT Chuyên Lê Quý Đôn - Khánh Hòa",
     "grade": 11,
-    "examType": "gk2",
+    "examType": "gk1",
     "schoolOrUnit": "Đề Trường",
     "province": "Khánh Hòa",
     "file": "data/toan-11-1-tn-ds-tln-tl-thpt-chuyen-lequydon-khanhhoa-ghkii-n25-26.json",
@@ -95,4 +95,4 @@ window.EXAMS_INDEX = [
     "totalQuestions": 22
   }
 ];
-window.SITE_META = {"updatedAt": "01/01/2027 20:54", "totalExams": 5, "totalQuestions": 108};
+window.SITE_META = {"updatedAt": "01/01/2027 21:06", "totalExams": 5, "totalQuestions": 108};

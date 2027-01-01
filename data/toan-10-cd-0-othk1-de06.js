@@ -121,7 +121,7 @@ window.EXAM_DATA = {
         "$f(x)&gt;0$, $\\forall x\\in \\left(-1;-\\dfrac{1}{2}\\right)$"
       ],
       "correct": 2,
-      "solution": "Ta có $f(x)=0 \\Leftrightarrow 10x^2+15x+5=0 \\Leftrightarrow \\left[\\begin{aligned} &amp;x=-1\\\\&amp;x=-\\dfrac{1}{2}. \\end{aligned}\\right.$<br> Bảng xét dấu <figure class=\"tikz-figure\"><img src=\"images/toan-10-cd-0-othk1-de06/p1-c5-lg.svg\" alt=\"Hình minh họa p1-c5-lg\" decoding=\"async\" /><\/figure>\tTừ bảng xét dấu suy ra $f(x)&gt;0$, $\\forall x\\in (-\\infty;-1)\\cup \\left(-\\dfrac{1}{2};+\\infty\\right)$.",
+      "solution": "Ta có $$\nf(x)=0 \\Leftrightarrow 10x^2+15x+5=0 \\Leftrightarrow \\left[\\begin{aligned} &amp;x=-1\\\\&amp;x=-\\dfrac{1}{2}. \\end{aligned}\\right.\n$$<br> Bảng xét dấu <figure class=\"tikz-figure\"><img src=\"images/toan-10-cd-0-othk1-de06/p1-c5-lg.svg\" alt=\"Hình minh họa p1-c5-lg\" decoding=\"async\" /><\/figure>\tTừ bảng xét dấu suy ra $f(x)&gt;0$, $\\forall x\\in (-\\infty;-1)\\cup \\left(-\\dfrac{1}{2};+\\infty\\right)$.",
       "meta": {
         "id6": "0D7H1-2",
         "grade": "Lớp 10",
