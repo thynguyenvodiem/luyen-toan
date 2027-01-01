@@ -4,6 +4,7 @@ window.EXAM_DATA = {
   "subtag": "",
   "title": "ÔN TẬP GIỮA KỲ II KHỐI 12 NĂM 2026",
   "subtitle": "Biên soạn: Vũ Hồng Toàn • Phản biện: Đỗ Đức Nam",
+  "durationMinutes": 90,
   "counts": {
     "mc": 12,
     "tf": 2,

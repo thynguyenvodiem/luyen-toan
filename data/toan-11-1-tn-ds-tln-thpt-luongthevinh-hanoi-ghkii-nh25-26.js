@@ -4,6 +4,7 @@ window.EXAM_DATA = {
   "subtag": "",
   "title": "ĐỀ THI GIỮA HỌC KỲ II NĂM HỌC 2025-2026",
   "subtitle": "THPT Lương Thế Vinh - Hà Nội",
+  "durationMinutes": 90,
   "counts": {
     "mc": 12,
     "tf": 4,

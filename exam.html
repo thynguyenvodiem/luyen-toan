@@ -221,7 +221,156 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
     }
+    .stat-pill.timer-warn {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    .stat-pill.timer-danger {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+      animation: timerPulse 1.1s ease-in-out infinite;
+    }
+    @keyframes timerPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* Start Gate (Check-in Screen before starting countdown) */
+    .start-gate {
+      display: none;
+      max-width: 580px;
+      margin: 28px auto 40px;
+      padding: 0 16px;
+    }
+    .start-gate.show { display: block; }
+
+    .start-card {
+      background: #fff;
+      border: 1.5px solid var(--primary-border);
+      border-top: 5px solid var(--primary);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 10px 30px rgba(79, 11, 28, 0.08);
+    }
+    .start-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .start-card h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-deeper);
+      line-height: 1.35;
+    }
+    .start-sub {
+      margin: 6px 0 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .start-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .start-meta-chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+    .start-rules {
+      background: #fdf2f4;
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--primary-deeper);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+    .start-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .start-err {
+      display: none;
+      color: var(--red);
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-start-exam {
+      width: 100%;
+      padding: 13px 20px;
+      font-size: 15.5px;
+      border-radius: 12px;
+      margin-top: 6px;
+    }
+
+    /* Teacher Test Mode Banner */
+    .teacher-exam-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      border-radius: 12px;
+      padding: 11px 15px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .teacher-exam-bar.show { display: flex; }
+    .teacher-exam-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-teacher {
+      border: 1px solid #d97706;
+      background: #fff;
+      color: #92400e;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-teacher:hover { background: #fde68a; }
+    .btn-teacher-primary {
+      background: #b45309;
+      border-color: #b45309;
+      color: #fff;
+    }
+    .btn-teacher-primary:hover { background: #92400e; }
 
     .btn {
       border: none;
@@ -1209,7 +1358,7 @@
     </div>
   </header>
 
-  <nav class="section-navbar" aria-label="Điều hướng các phần">
+  <nav class="section-navbar" id="section-navbar" aria-label="Điều hướng các phần">
     <div class="section-navbar-inner">
       <div class="sec-nav-pills" id="sec-nav-pills"></div>
       <div class="sec-nav-tools">
@@ -1221,8 +1370,46 @@
 
   <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
 
+  <!-- Start Gate Screen (Cách 1: Nhập Họ tên & Lớp trước khi bấm Bắt đầu làm bài) -->
+  <section class="start-gate" id="start-gate">
+    <div class="start-card">
+      <div class="start-brand-badge" onclick="handleGateLogoTap()" title="Lớp Toán Cô Nguyễn Võ Diễm Thy">📐 Lớp Toán Cô Nguyễn Võ Diễm Thy</div>
+      <h1 id="gate-title">Đang tải đề...</h1>
+      <p class="start-sub" id="gate-subtitle"></p>
+      <div class="start-meta-row" id="gate-meta"></div>
+      <div class="start-rules">
+        ⏱ Sau khi bấm <strong>Bắt đầu làm bài</strong>, đồng hồ sẽ bắt đầu <strong>đếm ngược</strong> và <strong>tự động thu bài khi hết giờ</strong>.<br />
+        💾 Bài làm và thời gian được <strong>tự động lưu tạm</strong> nếu em lỡ tải lại trang (F5) hoặc chuyển sang Zalo.
+      </div>
+      <div class="start-form">
+        <div class="start-err" id="gate-err"></div>
+        <div class="field-group">
+          <label for="gate-name">Họ và tên <span style="color:var(--red);">*</span></label>
+          <input id="gate-name" type="text" class="field-input" placeholder="Ví dụ: Nguyễn Văn An" />
+        </div>
+        <div class="field-group">
+          <label for="gate-class">Lớp <span style="color:var(--red);">*</span></label>
+          <input id="gate-class" type="text" class="field-input" placeholder="Ví dụ: 12A1" />
+        </div>
+        <div class="field-group">
+          <label for="gate-email">Email (tùy chọn)</label>
+          <input id="gate-email" type="email" class="field-input" placeholder="hocsinh@gmail.com" />
+        </div>
+        <button class="btn btn-primary btn-start-exam" onclick="startExamFromGate()">▶ Bắt đầu làm bài</button>
+      </div>
+    </div>
+  </section>
+
   <main class="layout" id="main-layout">
     <section class="main-col">
+      <div class="teacher-exam-bar" id="exam-teacher-bar">
+        <span>🔧 Chế độ Giáo viên (Test đề) — Không gửi điểm về Google Sheets</span>
+        <div class="teacher-exam-actions">
+          <button class="btn-teacher btn-teacher-primary" onclick="quickTeacherPreview()">👁 Xem nhanh đáp án &amp; lời giải</button>
+          <button class="btn-teacher" onclick="exitTeacherModeExam()">Tắt Test</button>
+        </div>
+      </div>
+
       <div class="exam-mobile-header" id="exam-mobile-header">
         <h1 id="mob-exam-title">Đang tải đề...</h1>
         <p id="mob-exam-subtitle"></p>
@@ -1298,7 +1485,7 @@
 
   <button class="btn-top-float" id="btn-top-float" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Lên đầu trang">↑</button>
 
-  <div class="mobile-bar">
+  <div class="mobile-bar" id="mobile-bar">
     <button class="btn btn-outline" onclick="openDrawer()" style="flex:1;">☰ Câu (<span id="mob-progress">0/0</span>)</button>
     <button class="btn btn-outline" onclick="resetExam()">↻ Lại</button>
     <button class="btn btn-primary" id="mob-submit-btn" onclick="submitExam()" style="flex:1.15;">✓ Nộp bài</button>
@@ -1340,17 +1527,67 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101181315"></script>
+  <script src="data/catalog.js?v=20270101182537"></script>
   <script>
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyayBmsOYyLdaCYwOvwyJDlpnAQSRy88Ldq8e18UFK-UXefYi9NTT0YyQtYNNFCKcYD/exec";
     let currentExam = null;
     let questionsData = [];
     let userAnswers = {};
     let isSubmitted = false;
+    let isExamStarted = false;
     let allSolutionsOpen = false;
-    let elapsedSeconds = 0;
+    let totalDurationSeconds = 90 * 60;
+    let remainingSeconds = 90 * 60;
     let timerInterval = null;
     let activeSection = 1;
+    let gateTapCount = 0;
+    let gateTapTimer = null;
+
+    function isTeacherMode() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('test') === '1') {
+        try { sessionStorage.setItem('web_luyen_teacher_mode', '1'); } catch (e) {}
+        return true;
+      }
+      if (window.location.protocol === 'file:' && sessionStorage.getItem('web_luyen_teacher_mode') !== '0') {
+        return true;
+      }
+      return sessionStorage.getItem('web_luyen_teacher_mode') === '1';
+    }
+
+    function isTestStudentName(name) {
+      const n = String(name || '').trim().toLowerCase();
+      return n === 'test' || n.startsWith('test ') || n === 'gv' || n === 'giao vien' || n === 'giáo viên';
+    }
+
+    function handleGateLogoTap() {
+      gateTapCount++;
+      clearTimeout(gateTapTimer);
+      if (gateTapCount >= 3) {
+        gateTapCount = 0;
+        try { sessionStorage.setItem('web_luyen_teacher_mode', '1'); } catch (e) {}
+        enterExamWorkspace(false);
+        return;
+      }
+      gateTapTimer = setTimeout(() => { gateTapCount = 0; }, 1200);
+    }
+
+    function exitTeacherModeExam() {
+      try { sessionStorage.setItem('web_luyen_teacher_mode', '0'); } catch (e) {}
+      const url = new URL(window.location.href);
+      url.searchParams.delete('test');
+      window.location.href = url.toString();
+    }
+
+    function quickTeacherPreview() {
+      if (!isExamStarted) enterExamWorkspace(false);
+      if (!isSubmitted) {
+        finalizeSubmission(false);
+      }
+      if (!allSolutionsOpen) {
+        toggleAllSolutions();
+      }
+    }
 
     const SECTION_META = {
       1: {
@@ -1429,20 +1666,12 @@
 
     function saveDraft() {
       const key = getDraftKey();
-      if (!key || isSubmitted) return;
+      if (!key || isSubmitted || !isExamStarted || isTeacherMode()) return;
       try {
-        const hasAny = Object.keys(userAnswers).some(k => {
-          const v = userAnswers[k];
-          if (v === undefined || v === null) return false;
-          if (typeof v === 'number') return true;
-          if (typeof v === 'string') return v.trim() !== '';
-          if (typeof v === 'object') return Object.keys(v).length > 0;
-          return false;
-        });
-        if (!hasAny) return;
         localStorage.setItem(key, JSON.stringify({
+          started: true,
           answers: userAnswers,
-          elapsedSeconds: elapsedSeconds,
+          remainingSeconds: remainingSeconds,
           savedAt: Date.now()
         }));
       } catch (e) {}
@@ -1459,18 +1688,22 @@
         if (data.answers && typeof data.answers === 'object') {
           userAnswers = data.answers;
         }
-        if (typeof data.elapsedSeconds === 'number' && data.elapsedSeconds > 0) {
-          elapsedSeconds = Math.floor(data.elapsedSeconds);
+        if (typeof data.remainingSeconds === 'number' && data.remainingSeconds > 0) {
+          remainingSeconds = Math.min(totalDurationSeconds, Math.floor(data.remainingSeconds));
+        } else if (typeof data.elapsedSeconds === 'number' && data.elapsedSeconds > 0) {
+          remainingSeconds = Math.max(60, totalDurationSeconds - Math.floor(data.elapsedSeconds));
         }
+
         let answeredCount = 0;
         for (let i = 0; i < questionsData.length; i++) {
           if (isQuestionAnswered(i)) answeredCount++;
         }
-        if (answeredCount > 0 || elapsedSeconds > 0) {
+
+        if (data.started || answeredCount > 0) {
           const banner = document.getElementById('draft-banner');
           const txt = document.getElementById('draft-banner-text');
           if (banner && txt) {
-            txt.textContent = `💾 Đã tự động khôi phục bài làm dở (${answeredCount}/${questionsData.length} câu • thời gian ${formatTime(elapsedSeconds)}).`;
+            txt.textContent = `💾 Đã tự động khôi phục bài làm dở (${answeredCount}/${questionsData.length} câu • còn lại ${formatTime(remainingSeconds)}).`;
             banner.classList.add('show');
           }
           return true;
@@ -1489,18 +1722,99 @@
       if (banner) banner.classList.remove('show');
     }
 
-    function startTimer(initialSeconds) {
-      clearInterval(timerInterval);
-      if (typeof initialSeconds === 'number') {
-        elapsedSeconds = initialSeconds;
+    function updateTimerPillDisplay() {
+      const pill = document.getElementById('timer-pill');
+      if (!pill) return;
+      pill.textContent = '⏱ ' + formatTime(Math.max(0, remainingSeconds));
+      pill.classList.remove('timer-warn', 'timer-danger');
+      if (!isSubmitted && isExamStarted && !isTeacherMode()) {
+        if (remainingSeconds <= 300) pill.classList.add('timer-danger');
+        else if (remainingSeconds <= 600) pill.classList.add('timer-warn');
       }
-      document.getElementById('timer-pill').textContent = '⏱ ' + formatTime(elapsedSeconds);
+    }
+
+    function startTimer(initialRemaining) {
+      clearInterval(timerInterval);
+      if (typeof initialRemaining === 'number') {
+        remainingSeconds = Math.max(0, initialRemaining);
+      }
+      updateTimerPillDisplay();
       timerInterval = setInterval(() => {
-        elapsedSeconds++;
-        document.getElementById('timer-pill').textContent = '⏱ ' + formatTime(elapsedSeconds);
-        // Periodically persist timer every 5 seconds so switching apps / F5 keeps time accurate
-        if (elapsedSeconds % 5 === 0) saveDraft();
+        if (isSubmitted || !isExamStarted) return;
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerPillDisplay();
+          if (remainingSeconds % 5 === 0) saveDraft();
+        }
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          if (!isTeacherMode()) {
+            finalizeSubmission(true);
+          }
+        }
       }, 1000);
+    }
+
+    function showStartGate() {
+      isExamStarted = false;
+      clearInterval(timerInterval);
+      document.getElementById('start-gate').classList.add('show');
+      document.getElementById('main-layout').style.display = 'none';
+      document.getElementById('section-navbar').style.display = 'none';
+      const mobBar = document.getElementById('mobile-bar');
+      if (mobBar) mobBar.style.display = 'none';
+      document.getElementById('top-submit-btn').disabled = true;
+
+      const info = getStudentInfo();
+      document.getElementById('gate-name').value = info.name;
+      document.getElementById('gate-class').value = info.cls;
+      document.getElementById('gate-email').value = info.email;
+      document.getElementById('gate-err').style.display = 'none';
+
+      remainingSeconds = totalDurationSeconds;
+      updateTimerPillDisplay();
+    }
+
+    function enterExamWorkspace(shouldSaveDraft) {
+      isExamStarted = true;
+      document.getElementById('start-gate').classList.remove('show');
+      document.getElementById('main-layout').style.display = '';
+      document.getElementById('section-navbar').style.display = '';
+      const mobBar = document.getElementById('mobile-bar');
+      if (mobBar) mobBar.style.display = '';
+      document.getElementById('top-submit-btn').disabled = false;
+      document.getElementById('mob-submit-btn').disabled = false;
+
+      const tBar = document.getElementById('exam-teacher-bar');
+      if (tBar) tBar.classList.toggle('show', isTeacherMode());
+
+      // Lock name/class during active student exam (editable in Teacher Mode)
+      setStudentInputsDisabled(!isTeacherMode() && !!(getStudentInfo().name && getStudentInfo().cls));
+
+      renderQuiz();
+      startTimer(remainingSeconds);
+      if (shouldSaveDraft) saveDraft();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startExamFromGate() {
+      const name = document.getElementById('gate-name').value.trim();
+      const cls = document.getElementById('gate-class').value.trim();
+      const email = document.getElementById('gate-email').value.trim();
+      const errEl = document.getElementById('gate-err');
+
+      if (!name || !cls) {
+        errEl.textContent = 'Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu làm bài.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      document.getElementById('stu-name').value = name;
+      document.getElementById('stu-class').value = cls;
+      document.getElementById('stu-email').value = email;
+      saveStudentField();
+      remainingSeconds = totalDurationSeconds;
+      enterExamWorkspace(true);
     }
 
     function renderSwitcher(currentId) {
@@ -2003,8 +2317,8 @@
       if (navSolBtn) navSolBtn.textContent = label;
     }
 
-    function saveHistory(score, maxScore) {
-      if (!currentExam) return;
+    function saveHistory(score, maxScore, spentSeconds) {
+      if (!currentExam || isTeacherMode()) return;
       try {
         const key = 'web_luyen_history_v1';
         const history = JSON.parse(localStorage.getItem(key) || '{}');
@@ -2014,7 +2328,7 @@
           bestScore,
           lastScore: score,
           maxScore,
-          timeSec: elapsedSeconds,
+          timeSec: spentSeconds,
           updatedAt: new Date().toISOString()
         };
         localStorage.setItem(key, JSON.stringify(history));
@@ -2067,6 +2381,12 @@
       const syncEl = document.getElementById('sync-status');
       if (!syncEl) return;
 
+      if (isTeacherMode() || isTestStudentName(payload.studentName)) {
+        syncEl.style.display = 'inline-flex';
+        syncEl.textContent = '🔧 Chế độ Test (Giáo viên): Đã chấm thử, KHÔNG gửi về Google Sheets.';
+        return;
+      }
+
       if (!GOOGLE_SHEET_URL) {
         syncEl.style.display = 'inline-flex';
         syncEl.textContent = '💾 Kết quả đã được lưu trên thiết bị của em.';
@@ -2091,32 +2411,35 @@
     }
 
     function submitExam() {
-      if (isSubmitted) return;
+      if (isSubmitted || !isExamStarted) return;
       const autoQs = questionsData.map((q, i) => ({ q, i })).filter(x => x.q.type !== 'tl');
       let done = 0;
       autoQs.forEach(x => { if (isQuestionAnswered(x.i)) done++; });
 
       const info = getStudentInfo();
-      if (!info.name || !info.cls) {
+      if (!isTeacherMode() && (!info.name || !info.cls)) {
         openSubmitModal(done, autoQs.length);
         return;
       }
 
-      if (done < autoQs.length) {
+      if (!isTeacherMode() && done < autoQs.length) {
         const ok = confirm(`Bạn mới hoàn thành ${done}/${autoQs.length} câu trắc nghiệm. Bạn có chắc muốn nộp bài ngay không?`);
         if (!ok) return;
       }
 
-      finalizeSubmission();
+      finalizeSubmission(false);
     }
 
-    function finalizeSubmission() {
+    function finalizeSubmission(isAutoTimeout) {
       if (isSubmitted) return;
       isSubmitted = true;
       allSolutionsOpen = false;
       clearInterval(timerInterval);
       clearDraft();
       setStudentInputsDisabled(true);
+      updateTimerPillDisplay();
+
+      const spentSeconds = Math.max(0, totalDurationSeconds - remainingSeconds);
 
       let totalScore = 0, maxTotalScore = 0;
       let mcRight = 0, mcTotal = 0, mcScore = 0;
@@ -2139,16 +2462,17 @@
         }
       });
 
-      saveHistory(totalScore, maxTotalScore);
+      saveHistory(totalScore, maxTotalScore, spentSeconds);
 
       const info = getStudentInfo();
       const fmt = (n) => n.toFixed(2).replace('.', ',');
       const tlNote = tlTotal > 0 ? ` (chưa tính ${tlTotal} câu tự luận)` : '';
+      const timeoutPrefix = isAutoTimeout ? '⏰ ĐÃ HẾT GIỜ (Tự động thu bài) • ' : '';
       const stuLabel = info.name ? `👤 ${info.name}${info.cls ? ' • Lớp ' + info.cls : ''}${info.email ? ' • ' + info.email : ''} — ` : '';
 
       document.getElementById('score-total').textContent = `${fmt(totalScore)} / ${fmt(maxTotalScore)} điểm`;
       document.getElementById('score-summary').textContent =
-        `${stuLabel}Thời gian làm bài: ${formatTime(elapsedSeconds)}${tlNote}`;
+        `${timeoutPrefix}${stuLabel}Thời gian làm bài: ${formatTime(spentSeconds)}${tlNote}`;
 
       let breakdown = '';
       if (mcTotal) breakdown += `<div class="result-card">Phần I (Trắc nghiệm)<strong>${mcRight}/${mcTotal} câu đúng (${fmt(mcScore)}đ)</strong></div>`;
@@ -2183,7 +2507,7 @@
         mcDetail: mcTotal ? `${mcRight}/${mcTotal} (${fmt(mcScore)}đ)` : '',
         tfDetail: tfTotal ? `${tfRightItems}/${tfTotal * 4} ý (${fmt(tfScore)}đ)` : '',
         saDetail: saTotal ? `${saRight}/${saTotal} (${fmt(saScore)}đ)` : '',
-        duration: formatTime(elapsedSeconds)
+        duration: formatTime(spentSeconds)
       });
 
       renderQuiz();
@@ -2191,7 +2515,7 @@
     }
 
     function resetExam() {
-      const hasAny = Object.keys(userAnswers).length > 0 || isSubmitted || elapsedSeconds > 0;
+      const hasAny = Object.keys(userAnswers).length > 0 || isSubmitted || remainingSeconds < totalDurationSeconds;
       if (hasAny && !confirm('Bạn có muốn xóa toàn bộ câu trả lời và làm lại từ đầu không?')) {
         return;
       }
@@ -2208,9 +2532,13 @@
       if (navSolBtn) navSolBtn.style.display = 'none';
       document.getElementById('top-submit-btn').disabled = false;
       document.getElementById('mob-submit-btn').disabled = false;
-      startTimer(0);
-      renderQuiz();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      remainingSeconds = totalDurationSeconds;
+
+      if (isTeacherMode()) {
+        enterExamWorkspace(false);
+      } else {
+        showStartGate();
+      }
     }
 
     function jumpTo(idx) {
@@ -2247,7 +2575,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = `data/${safeId}.js?v=20270101181315`;
+      script.src = `data/${safeId}.js?v=20270101182537`;
       script.onload = () => {
         if (!window.EXAM_DATA) {
           showLoadError('File dữ liệu đề thi không hợp lệ.');
@@ -2255,16 +2583,36 @@
         }
         currentExam = window.EXAM_DATA;
         questionsData = currentExam.questions || [];
+        const mins = currentExam.durationMinutes || 90;
+        totalDurationSeconds = mins * 60;
+        remainingSeconds = totalDurationSeconds;
+
         const fullSub = `${currentExam.category}${currentExam.subtag ? ' • ' + currentExam.subtag : ''} • ${currentExam.subtitle}`;
         document.title = `${currentExam.title} - Cô Nguyễn Võ Diễm Thy`;
         document.getElementById('exam-title').textContent = currentExam.title;
         document.getElementById('exam-subtitle').textContent = fullSub;
         document.getElementById('mob-exam-title').textContent = currentExam.title;
         document.getElementById('mob-exam-subtitle').textContent = fullSub;
-        elapsedSeconds = 0;
-        loadDraft();
-        renderQuiz();
-        startTimer(elapsedSeconds);
+
+        // Populate Start Gate summary
+        document.getElementById('gate-title').textContent = currentExam.title;
+        document.getElementById('gate-subtitle').textContent = fullSub;
+        const c = currentExam.counts || {};
+        const metaChips = [`<span class="start-meta-chip">⏱ Thời gian: ${mins} phút</span>`, `<span class="start-meta-chip">📝 Tổng: ${questionsData.length} câu</span>`];
+        if (c.mc) metaChips.push(`<span class="start-meta-chip">${c.mc} Trắc nghiệm</span>`);
+        if (c.tf) metaChips.push(`<span class="start-meta-chip">${c.tf} Đúng/Sai</span>`);
+        if (c.sa) metaChips.push(`<span class="start-meta-chip">${c.sa} Trả lời ngắn</span>`);
+        if (c.tl) metaChips.push(`<span class="start-meta-chip">${c.tl} Tự luận</span>`);
+        document.getElementById('gate-meta').innerHTML = metaChips.join('');
+
+        // Teacher Test Mode or resuming an active draft skips the Start Gate
+        if (isTeacherMode()) {
+          enterExamWorkspace(false);
+        } else if (loadDraft()) {
+          enterExamWorkspace(false);
+        } else {
+          showStartGate();
+        }
       };
       script.onerror = () => {
         showLoadError('Không tìm thấy đề thi được yêu cầu. Vui lòng quay lại trang chủ để chọn đề.');
