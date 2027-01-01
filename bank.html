@@ -846,7 +846,7 @@
     }
     .pdf-opts-grid {
       display: grid;
-      grid-template-columns: 1.5fr 0.8fr 1.2fr;
+      grid-template-columns: 1.25fr 0.65fr 1.45fr;
       gap: 8px;
     }
     .pdf-field {
@@ -1087,8 +1087,9 @@
           <div class="pdf-field">
             <label for="pdf-mode">Kiểu xuất PDF</label>
             <select id="pdf-mode">
-              <option value="dethi">Chỉ đề thi + Bảng đáp án</option>
-              <option value="loigiai">Đề kèm lời giải chi tiết</option>
+              <option value="dethi_only">Chỉ đề thi (không đáp án, không lời giải)</option>
+              <option value="dethi_ans" selected>Đề thi + Bảng đáp án (không lời giải)</option>
+              <option value="loigiai_ans">Đề thi + Lời giải chi tiết + Bảng đáp án</option>
             </select>
           </div>
         </div>
@@ -1103,7 +1104,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="data/bank.js?v=20270101194123"></script>
+  <script src="data/bank.js?v=20270101195426"></script>
   <script>
     const CART_KEY = 'web_luyen_custom_cart_v1';
     const AUTH_KEY = 'web_luyen_teacher_auth_v1';
@@ -1430,10 +1431,10 @@
       if (badge) {
         if (localPdfServerUrl) {
           badge.className = 'pdf-engine-badge connected';
-          badge.textContent = '🟢 Đã kết nối máy in LaTeX (xuất PDF trực tiếp từ mainnoc.tex)';
+          badge.textContent = '🟢 Sẵn sàng tải PDF chuẩn LaTeX (mẫu mainnoc.tex)';
         } else {
           badge.className = 'pdf-engine-badge';
-          badge.textContent = '📄 In PDF trực tiếp trên trình duyệt (chạy MO-XUAT-PDF.bat trên máy tính để xuất bằng mainnoc.tex)';
+          badge.textContent = '📄 Chế độ in PDF nhanh trên trình duyệt (trên máy cô sẽ tự kết nối mainnoc.tex)';
         }
       }
       return localPdfServerUrl;
@@ -1595,7 +1596,7 @@
       const btn = document.getElementById('btn-export-pdf');
       const title = (document.getElementById('pdf-title')?.value || 'Đề ôn tập Toán').trim();
       const gradeLabel = (document.getElementById('pdf-grade')?.value || 'Toán 12').trim();
-      const mode = document.getElementById('pdf-mode')?.value || 'dethi';
+      const mode = document.getElementById('pdf-mode')?.value || 'dethi_ans';
 
       btn.disabled = true;
       const oldText = btn.textContent;
@@ -1657,7 +1658,8 @@
       const tfQs = selected.filter(q => q.type === 'tf');
       const saQs = selected.filter(q => q.type === 'sa');
       const tlQs = selected.filter(q => q.type === 'tl');
-      const showSol = mode === 'loigiai';
+      const showSol = mode === 'loigiai_ans' || mode === 'loigiai';
+      const showAns = mode !== 'dethi_only';
       const mcLabels = ['A', 'B', 'C', 'D'];
       const tfLabels = ['a)', 'b)', 'c)', 'd)'];
 
@@ -1709,7 +1711,7 @@
       ].join('');
 
       let ansHtml = '';
-      if (mcQs.length || tfQs.length || saQs.length) {
+      if (showAns && (mcQs.length || tfQs.length || saQs.length)) {
         ansHtml = `
           <div class="ans-page">
             <div class="ans-banner">BẢNG ĐÁP ÁN</div>
@@ -2116,7 +2118,7 @@
         encryptedBundle = window.BANK_ENCRYPTED;
       } else {
         try {
-          const res = await fetch('data/bank.json?v=20270101194123');
+          const res = await fetch('data/bank.json?v=20270101195426');
           if (res.ok) encryptedBundle = await res.json();
         } catch (e) {}
       }
