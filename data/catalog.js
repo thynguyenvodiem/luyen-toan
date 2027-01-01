@@ -1,5 +1,20 @@
 window.EXAM_CATALOG = [
   {
+    "id": "toan-10-cd-0-othk1-de06",
+    "category": "Toán 10",
+    "subtag": "",
+    "title": "CD_0-OTHK1_De06",
+    "subtitle": "Đề luyện tập Toán",
+    "durationMinutes": 90,
+    "counts": {
+      "mc": 12,
+      "tf": 2,
+      "sa": 4,
+      "tl": 4
+    },
+    "totalQuestions": 22
+  },
+  {
     "id": "toan-11-1-tn-ds-tln-thpt-luongthevinh-hanoi-ghkii-nh25-26",
     "category": "Toán 11",
     "subtag": "",
@@ -60,4 +75,4 @@ window.EXAM_CATALOG = [
     "totalQuestions": 22
   }
 ];
-window.SITE_META = {"updatedAt": "01/01/2027 20:08", "totalExams": 4, "totalQuestions": 86};
+window.SITE_META = {"updatedAt": "01/01/2027 20:33", "totalExams": 5, "totalQuestions": 108};
