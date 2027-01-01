@@ -136,10 +136,15 @@
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 700;
-      padding: 7px 16px;
+      line-height: 1.25;
+      height: 34px;
+      padding: 0 16px;
       border-radius: 7px;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.15s ease;
     }
 
@@ -159,13 +164,19 @@
     }
 
     .btn-cart {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       border: 1.5px solid var(--primary);
       background: #fff;
       color: var(--primary);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      padding: 7px 14px;
+      line-height: 1.25;
+      height: 36px;
+      padding: 0 14px;
       border-radius: 9px;
       cursor: pointer;
       white-space: nowrap;
@@ -707,10 +718,10 @@
     }
     @media (max-width: 640px) {
       .header-inner { display: flex; justify-content: space-between; padding: 0 10px; gap: 6px; }
-      .brand-sub { display: none; }
-      .brand-name { font-size: 13px; }
-      .nav-tab { padding: 6px 10px; font-size: 12px; }
-      .btn-cart { padding: 6px 10px; font-size: 12px; }
+      .brand > div { display: none; }
+      .brand-mark { width: 34px; height: 34px; font-size: 16px; }
+      .nav-tab { padding: 0 11px; height: 32px; font-size: 12.5px; }
+      .btn-cart { padding: 0 10px; height: 34px; font-size: 12px; }
       .page-wrap { padding: 12px; }
       .mc-grid { grid-template-columns: 1fr; }
       .q-card { padding: 15px; }
@@ -805,7 +816,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="data/bank.js?v=20270101191635"></script>
+  <script src="data/bank.js?v=20270101191921"></script>
   <script>
     const CART_KEY = 'web_luyen_custom_cart_v1';
     const PAGE_SIZE = 10;
@@ -1300,7 +1311,7 @@
         bankData = window.BANK_DATA;
       } else {
         try {
-          const res = await fetch('data/bank.json?v=20270101191635');
+          const res = await fetch('data/bank.json?v=20270101191921');
           if (res.ok) bankData = await res.json();
         } catch (e) {}
       }

@@ -131,10 +131,15 @@
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 700;
-      padding: 7px 16px;
+      line-height: 1.25;
+      height: 34px;
+      padding: 0 16px;
       border-radius: 7px;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: all 0.15s ease;
     }
 
@@ -158,13 +163,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       border: 1.5px solid #6b0f26;
       background: #fff;
       color: #6b0f26;
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      padding: 7px 14px;
+      line-height: 1.25;
+      height: 36px;
+      padding: 0 14px;
       border-radius: 9px;
       cursor: pointer;
       white-space: nowrap;
@@ -797,10 +805,10 @@
         padding: 0 10px;
         gap: 6px;
       }
-      .brand-sub { display: none; }
-      .brand-name { font-size: 13px; }
-      .nav-tab { padding: 6px 10px; font-size: 12px; }
-      .btn-cart { padding: 6px 10px; font-size: 12px; }
+      .brand > div { display: none; }
+      .brand-mark { width: 34px; height: 34px; font-size: 16px; }
+      .nav-tab { padding: 0 11px; height: 32px; font-size: 12.5px; }
+      .btn-cart { padding: 0 10px; height: 34px; font-size: 12px; }
     }
 
     @media (max-width: 720px) {
@@ -920,7 +928,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101191635"></script>
+  <script src="data/catalog.js?v=20270101191921"></script>
   <script>
     const catalog = window.EXAM_CATALOG || [];
     const buildMeta = window.SITE_META || {};
