@@ -1,5 +1,5 @@
 window.BANK_DATA = {
-  "updatedAt": "01/01/2027 19:02",
+  "updatedAt": "01/01/2027 19:16",
   "total_exams": 4,
   "total_questions": 86,
   "exams": [
