@@ -718,7 +718,7 @@
     }
     @media (max-width: 640px) {
       .header-inner { display: flex; justify-content: space-between; padding: 0 10px; gap: 6px; }
-      .brand > div { display: none; }
+      .brand > div:not(.brand-mark) { display: none; }
       .brand-mark { width: 34px; height: 34px; font-size: 16px; }
       .nav-tab { padding: 0 11px; height: 32px; font-size: 12.5px; }
       .btn-cart { padding: 0 10px; height: 34px; font-size: 12px; }
@@ -816,7 +816,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="data/bank.js?v=20270101191921"></script>
+  <script src="data/bank.js?v=20270101192118"></script>
   <script>
     const CART_KEY = 'web_luyen_custom_cart_v1';
     const PAGE_SIZE = 10;
@@ -1311,7 +1311,7 @@
         bankData = window.BANK_DATA;
       } else {
         try {
-          const res = await fetch('data/bank.json?v=20270101191921');
+          const res = await fetch('data/bank.json?v=20270101192118');
           if (res.ok) bankData = await res.json();
         } catch (e) {}
       }

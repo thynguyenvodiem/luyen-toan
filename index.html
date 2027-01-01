@@ -805,7 +805,7 @@
         padding: 0 10px;
         gap: 6px;
       }
-      .brand > div { display: none; }
+      .brand > div:not(.brand-mark) { display: none; }
       .brand-mark { width: 34px; height: 34px; font-size: 16px; }
       .nav-tab { padding: 0 11px; height: 32px; font-size: 12.5px; }
       .btn-cart { padding: 0 10px; height: 34px; font-size: 12px; }
@@ -928,7 +928,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101191921"></script>
+  <script src="data/catalog.js?v=20270101192118"></script>
   <script>
     const catalog = window.EXAM_CATALOG || [];
     const buildMeta = window.SITE_META || {};
