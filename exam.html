@@ -1527,7 +1527,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101193134"></script>
+  <script src="data/catalog.js?v=20270101194123"></script>
   <script>
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyayBmsOYyLdaCYwOvwyJDlpnAQSRy88Ldq8e18UFK-UXefYi9NTT0YyQtYNNFCKcYD/exec";
     let currentExam = null;
@@ -1829,11 +1829,7 @@
         groups.get(item.category).push(item);
       });
 
-      let html = `
-        <a class="switcher-item" href="bank.html" style="font-weight:700; color:var(--primary-dark); border-bottom:1px solid var(--border); margin-bottom:4px; border-radius:8px;">
-          📚 Mở Ngân hàng câu hỏi theo Chương / Bài
-        </a>
-      `;
+      let html = '';
       groups.forEach((items, cat) => {
         html += `<div class="switcher-cat">${escapeHtml(cat)}</div>`;
         items.forEach(item => {
@@ -2644,7 +2640,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = `data/${safeId}.js?v=20270101193134`;
+      script.src = `data/${safeId}.js?v=20270101194123`;
       script.onload = () => {
         if (!window.EXAM_DATA) {
           showLoadError('File dữ liệu đề thi không hợp lệ.');

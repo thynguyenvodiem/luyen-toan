@@ -656,6 +656,172 @@
       background: var(--bg);
     }
     .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--primary); }
+    .modal-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 10px 20px 0;
+      background: #fff;
+    }
+    .modal-tab-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .modal-tab-btn:hover:not(.active) {
+      border-color: var(--primary-border);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .modal-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .full-exam-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .full-exam-card {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 11px 14px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .full-exam-card:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+    }
+    .full-exam-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .full-exam-card-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+    .full-exam-card-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .btn-logout {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-logout:hover { border-color: var(--red-border); color: var(--red); background: var(--red-bg); }
+    .login-gate {
+      max-width: 440px;
+      margin: 48px auto;
+      padding: 0 16px;
+    }
+    .login-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 28px 26px;
+      box-shadow: 0 12px 32px rgba(79, 11, 28, 0.08);
+    }
+    .login-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+    .login-card h1 { margin: 0; font-size: 19px; font-weight: 800; color: var(--primary); }
+    .login-sub { margin: 6px 0 18px; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    .login-form { display: flex; flex-direction: column; gap: 12px; }
+    .login-input-wrap { position: relative; }
+    .login-input-wrap input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .login-input-wrap input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(107, 15, 38, 0.12);
+    }
+    .btn-eye {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 15px;
+      padding: 4px 6px;
+      color: var(--text-muted);
+    }
+    .login-remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .login-err {
+      display: none;
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .login-back {
+      display: block;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .login-back:hover { color: var(--primary); }
     .pdf-opts-box {
       padding: 12px 20px;
       border-bottom: 1px solid var(--border);
@@ -779,6 +945,8 @@
       .brand-mark { width: 34px; height: 34px; font-size: 16px; }
       .nav-tab { padding: 0 11px; height: 32px; font-size: 12.5px; }
       .btn-cart { padding: 0 10px; height: 34px; font-size: 12px; }
+      .btn-logout { padding: 0 8px; height: 34px; font-size: 11.5px; }
+      .modal-tabs { grid-template-columns: 1fr; }
       .page-wrap { padding: 12px; }
       .mc-grid { grid-template-columns: 1fr; }
       .q-card { padding: 15px; }
@@ -803,15 +971,50 @@
         <a class="nav-tab active" href="bank.html">Ngân hàng</a>
       </nav>
 
-      <div class="header-right">
+      <div class="header-right" id="header-right-guest">
+        <span class="btn-cart" style="cursor:default; pointer-events:none;">🔒 Giáo viên</span>
+      </div>
+      <div class="header-right" id="header-right-auth" style="display:none;">
         <button class="btn-cart" id="cart-btn" onclick="openCartModal()">
           Xuất đề · <span id="cart-count">0</span>
         </button>
+        <button class="btn-logout" onclick="logoutTeacher()" title="Đăng xuất tài khoản giáo viên">Đăng xuất</button>
       </div>
     </div>
   </header>
 
-  <main class="page-wrap">
+  <!-- Màn hình đăng nhập dành riêng cho Giáo viên -->
+  <section class="login-gate" id="login-gate">
+    <div class="login-card">
+      <div class="login-icon">🔐</div>
+      <h1>Đăng nhập Ngân hàng đề</h1>
+      <p class="login-sub">Khu vực quản lý câu hỏi &amp; xuất đề PDF dành riêng cho <strong>Cô Nguyễn Võ Diễm Thy</strong>.<br>Học sinh không cần đăng nhập — vào mục <strong>Phòng thi</strong> để làm bài.</p>
+      <form class="login-form" onsubmit="handleTeacherLogin(event)">
+        <div class="pdf-field">
+          <label for="login-id">Tên đăng nhập (ID)</label>
+          <div class="login-input-wrap">
+            <input type="text" id="login-id" autocomplete="username" placeholder="Nhập ID giáo viên..." required />
+          </div>
+        </div>
+        <div class="pdf-field">
+          <label for="login-pass">Mật khẩu</label>
+          <div class="login-input-wrap">
+            <input type="password" id="login-pass" autocomplete="current-password" placeholder="Nhập mật khẩu..." style="padding-right:38px;" required />
+            <button type="button" class="btn-eye" onclick="togglePassVis()" title="Hiện/ẩn mật khẩu">👁</button>
+          </div>
+        </div>
+        <label class="login-remember">
+          <input type="checkbox" id="login-remember" checked />
+          <span>Ghi nhớ đăng nhập trên máy này</span>
+        </label>
+        <div class="login-err" id="login-error"></div>
+        <button type="submit" class="btn btn-primary" id="btn-login-submit" style="width:100%; padding:11px; font-size:14px;">🔐 Đăng nhập Ngân hàng</button>
+      </form>
+      <a class="login-back" href="index.html">← Quay lại Phòng thi học sinh</a>
+    </div>
+  </section>
+
+  <main class="page-wrap" id="bank-app" style="display:none;">
     <div class="bank-layout">
       <aside class="bank-sidebar">
         <div class="side-tabs">
@@ -834,7 +1037,10 @@
               <h1 class="bank-heading" id="bank-title">Tất cả câu hỏi</h1>
               <div class="bank-sub" id="bank-subtitle">Đang tải ngân hàng câu hỏi...</div>
             </div>
-            <button class="btn" onclick="addCurrentPageToCart()">+ Thêm trang này vào đề</button>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-primary" id="btn-quick-full-pdf" style="display:none;" onclick="openQuickFullExamPdf()">📑 Xuất nguyên đề này (PDF)</button>
+              <button class="btn" onclick="addCurrentPageToCart()">+ Thêm trang này vào đề</button>
+            </div>
           </div>
           <div class="filter-chips" id="type-filters">
             <button class="f-chip active" data-type="ALL" onclick="setTypeFilter('ALL')">Tất cả</button>
@@ -856,19 +1062,23 @@
     <strong>Lớp Toán Cô Nguyễn Võ Diễm Thy</strong> • ĐT / Zalo: <a href="tel:0937251099" style="color:var(--primary);font-weight:700;text-decoration:none;">0937 251 099</a>
   </footer>
 
-  <!-- Modal Xuất đề PDF (chỉ xuất file PDF theo mẫu mainnoc.tex, bảo mật 100% file LaTeX gốc) -->
+  <!-- Modal Xuất đề PDF (2 chức năng: Xuất nguyên đề PDF & Chọn câu theo chương xuất PDF) -->
   <div class="modal-backdrop" id="cart-modal" onclick="closeCartModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-head">
-        <h3>📄 Xuất đề PDF (<span id="modal-cart-count">0</span> câu)</h3>
+        <h3>📄 Xuất đề PDF (mẫu mainnoc.tex)</h3>
         <button class="btn" style="padding:5px 10px;" onclick="closeCartModal()">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab-btn active" id="mtab-full" onclick="setExportTab('full')">📑 1. Xuất nguyên đề PDF</button>
+        <button type="button" class="modal-tab-btn" id="mtab-custom" onclick="setExportTab('custom')">✂️ 2. Chọn câu theo chương (<span id="modal-cart-count">0</span>)</button>
       </div>
       <div class="pdf-opts-box">
         <div class="pdf-engine-badge" id="pdf-engine-badge">⏳ Đang kiểm tra kết nối máy in LaTeX (mainnoc.tex)...</div>
         <div class="pdf-opts-grid">
           <div class="pdf-field">
             <label for="pdf-title">Tiêu đề đề thi</label>
-            <input type="text" id="pdf-title" value="Đề ôn tập Toán" placeholder="VD: Đề ôn tập Giữa kỳ II" />
+            <input type="text" id="pdf-title" value="Đề ôn tập Toán" placeholder="VD: Đề thi Học kỳ I - THPT Bùi Thị Xuân" />
           </div>
           <div class="pdf-field">
             <label for="pdf-grade">Chân trang (Lớp)</label>
@@ -893,19 +1103,171 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="data/bank.js?v=20270101193134"></script>
+  <script src="data/bank.js?v=20270101194123"></script>
   <script>
     const CART_KEY = 'web_luyen_custom_cart_v1';
+    const AUTH_KEY = 'web_luyen_teacher_auth_v1';
     const PAGE_SIZE = 10;
 
+    let encryptedBundle = null;
     let bankData = { exams: [], questions: [] };
     let questionMap = new Map();
     let cartIds = [];
+    let exportModalTab = 'full';
+    let selectedFullExamId = '';
     let sidebarTab = 'topic';
     let selectedFilter = { kind: 'ALL', label: 'Tất cả câu hỏi' };
     let typeFilter = 'ALL';
     let bankPage = 1;
     let expandedNodes = new Set();
+
+    /* ===== CRYPTO HELPERS (AES-256-CTR + HMAC-SHA256 + PBKDF2) ===== */
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    function bytesToB64(bytes) {
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+    async function deriveKeysFromCredentials(loginId, loginPass, saltBytes, iterations) {
+      const secretStr = `${String(loginId || '').trim().toLowerCase()}:${String(loginPass || '')}`;
+      const secretBytes = new TextEncoder().encode(secretStr);
+      const baseKey = await crypto.subtle.importKey('raw', secretBytes, 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', hash: 'SHA-256', salt: saltBytes, iterations },
+        baseKey,
+        512
+      );
+      const all = new Uint8Array(bits);
+      return { encRaw: all.slice(0, 32), macRaw: all.slice(32, 64) };
+    }
+    async function decryptBankWithKeys(encPayload, encRaw, macRaw) {
+      const iv = b64ToBytes(encPayload.iv);
+      const ct = b64ToBytes(encPayload.ct);
+      const expectedMac = b64ToBytes(encPayload.mac);
+
+      const macInput = new Uint8Array(iv.length + ct.length);
+      macInput.set(iv, 0);
+      macInput.set(ct, iv.length);
+
+      const hmacKey = await crypto.subtle.importKey('raw', macRaw, { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+      const valid = await crypto.subtle.verify('HMAC', hmacKey, expectedMac, macInput);
+      if (!valid) return null;
+
+      const aesKey = await crypto.subtle.importKey('raw', encRaw, { name: 'AES-CTR' }, false, ['decrypt']);
+      const ptBuf = await crypto.subtle.decrypt({ name: 'AES-CTR', counter: iv, length: 64 }, aesKey, ct);
+      return JSON.parse(new TextDecoder('utf-8').decode(ptBuf));
+    }
+
+    function togglePassVis() {
+      const el = document.getElementById('login-pass');
+      if (el) el.type = el.type === 'password' ? 'text' : 'password';
+    }
+    function showLoginError(msg) {
+      const el = document.getElementById('login-error');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = msg ? 'block' : 'none';
+    }
+    function saveAuthKeys(encRaw, macRaw, remember) {
+      const obj = JSON.stringify({ enc: bytesToB64(encRaw), mac: bytesToB64(macRaw) });
+      try {
+        sessionStorage.setItem(AUTH_KEY, obj);
+        if (remember) localStorage.setItem(AUTH_KEY, obj);
+        else localStorage.removeItem(AUTH_KEY);
+      } catch (e) {}
+    }
+    function loadSavedAuthKeys() {
+      try {
+        const raw = sessionStorage.getItem(AUTH_KEY) || localStorage.getItem(AUTH_KEY);
+        if (!raw) return null;
+        const p = JSON.parse(raw);
+        if (p && p.enc && p.mac) return { encRaw: b64ToBytes(p.enc), macRaw: b64ToBytes(p.mac) };
+      } catch (e) {}
+      return null;
+    }
+    function logoutTeacher() {
+      try {
+        sessionStorage.removeItem(AUTH_KEY);
+        localStorage.removeItem(AUTH_KEY);
+      } catch (e) {}
+      bankData = { exams: [], questions: [] };
+      questionMap = new Map();
+      closeCartModal();
+      document.getElementById('bank-app').style.display = 'none';
+      document.getElementById('header-right-auth').style.display = 'none';
+      document.getElementById('header-right-guest').style.display = 'flex';
+      document.getElementById('login-gate').style.display = 'block';
+      document.getElementById('login-pass').value = '';
+      showLoginError('');
+      showToast('Đã đăng xuất khỏi Ngân hàng đề.');
+    }
+
+    async function handleTeacherLogin(e) {
+      if (e) e.preventDefault();
+      showLoginError('');
+      if (!window.crypto || !window.crypto.subtle) {
+        showLoginError('Trình duyệt không hỗ trợ giải mã ở chế độ file://. Cô vui lòng mở qua link web GitHub hoặc nhấp đúp MO-XUAT-PDF.bat!');
+        return;
+      }
+      if (!encryptedBundle) {
+        showLoginError('Không tải được dữ liệu ngân hàng mã hóa. Hãy tải lại trang (Ctrl + F5).');
+        return;
+      }
+      const idVal = document.getElementById('login-id').value.trim();
+      const passVal = document.getElementById('login-pass').value;
+      const remember = !!document.getElementById('login-remember').checked;
+      const btn = document.getElementById('btn-login-submit');
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang xác thực...';
+      try {
+        const saltBytes = b64ToBytes(encryptedBundle.salt);
+        const { encRaw, macRaw } = await deriveKeysFromCredentials(idVal, passVal, saltBytes, encryptedBundle.iter || 120000);
+        const decoded = await decryptBankWithKeys(encryptedBundle, encRaw, macRaw);
+        if (!decoded) {
+          showLoginError('❌ Sai tên đăng nhập (ID) hoặc mật khẩu giáo viên!');
+          return;
+        }
+        saveAuthKeys(encRaw, macRaw, remember);
+        unlockBankApp(decoded);
+      } catch (err) {
+        showLoginError('Lỗi xác thực: ' + (err && err.message ? err.message : err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔐 Đăng nhập Ngân hàng';
+      }
+    }
+
+    function unlockBankApp(decoded) {
+      bankData = decoded || { exams: [], questions: [] };
+      questionMap = new Map();
+      (bankData.questions || []).forEach(q => questionMap.set(q.uid, q));
+
+      if (bankData.exams && bankData.exams.length > 0 && !selectedFullExamId) {
+        selectedFullExamId = bankData.exams[0].id;
+      }
+
+      const firstGrade = bankData.questions[0]?.meta?.grade;
+      if (firstGrade) expandedNodes.add(`G::${firstGrade}`);
+
+      document.getElementById('login-gate').style.display = 'none';
+      document.getElementById('header-right-guest').style.display = 'none';
+      document.getElementById('header-right-auth').style.display = 'flex';
+      document.getElementById('bank-app').style.display = 'block';
+
+      loadCart();
+      renderSidebarTree();
+      renderBankQuestions();
+
+      if (new URLSearchParams(window.location.search).get('openCart') === '1') {
+        openCartModal(cartIds.length > 0 ? 'custom' : 'full');
+      }
+    }
 
     function removeAccents(str) {
       return String(str || '')
@@ -1077,9 +1439,55 @@
       return localPdfServerUrl;
     }
 
-    function openCartModal() {
+    function setExportTab(tab) {
+      exportModalTab = tab;
+      document.getElementById('mtab-full').classList.toggle('active', tab === 'full');
+      document.getElementById('mtab-custom').classList.toggle('active', tab === 'custom');
+      syncPdfFieldsForTab();
       renderCartModalBody();
-      autoFillPdfGrade();
+    }
+
+    function selectFullExam(examId) {
+      selectedFullExamId = examId;
+      syncPdfFieldsForTab();
+      renderCartModalBody();
+    }
+
+    function syncPdfFieldsForTab() {
+      const titleInput = document.getElementById('pdf-title');
+      const gradeInput = document.getElementById('pdf-grade');
+      if (!titleInput || !gradeInput) return;
+
+      if (exportModalTab === 'full') {
+        const ex = (bankData.exams || []).find(e => e.id === selectedFullExamId) || (bankData.exams || [])[0];
+        if (ex) {
+          selectedFullExamId = ex.id;
+          titleInput.value = ex.subtitle ? `${ex.title} — ${ex.subtitle}` : ex.title;
+          gradeInput.value = ex.category || 'Toán 12';
+        }
+      } else {
+        titleInput.value = 'Đề ôn tập theo chuyên đề';
+        autoFillPdfGrade();
+      }
+    }
+
+    function openQuickFullExamPdf() {
+      if (selectedFilter.kind === 'EXAM' && selectedFilter.examId) {
+        selectedFullExamId = selectedFilter.examId;
+      }
+      openCartModal('full');
+    }
+
+    function openCartModal(defaultTab) {
+      if (defaultTab === 'full' || defaultTab === 'custom') {
+        exportModalTab = defaultTab;
+      } else {
+        exportModalTab = cartIds.length > 0 ? 'custom' : 'full';
+      }
+      document.getElementById('mtab-full').classList.toggle('active', exportModalTab === 'full');
+      document.getElementById('mtab-custom').classList.toggle('active', exportModalTab === 'custom');
+      syncPdfFieldsForTab();
+      renderCartModalBody();
       document.getElementById('cart-modal').classList.add('open');
       checkLocalPdfServer();
     }
@@ -1099,15 +1507,56 @@
     function renderCartModalBody() {
       document.getElementById('modal-cart-count').textContent = cartIds.length;
       const body = document.getElementById('cart-modal-body');
+      const clearBtn = document.getElementById('btn-clear-cart');
+      const exportBtn = document.getElementById('btn-export-pdf');
+
+      if (exportModalTab === 'full') {
+        clearBtn.style.display = 'none';
+        const exams = bankData.exams || [];
+        exportBtn.disabled = exams.length === 0;
+        exportBtn.textContent = '📄 Xuất nguyên đề PDF';
+
+        if (exams.length === 0) {
+          body.innerHTML = `<div style="text-align:center; padding:28px 12px; color:var(--text-muted);">Chưa có đề nào trong ngân hàng.</div>`;
+          return;
+        }
+        if (!selectedFullExamId && exams.length) selectedFullExamId = exams[0].id;
+
+        body.innerHTML = `<div class="full-exam-list">` + exams.map(ex => {
+          const isSel = ex.id === selectedFullExamId;
+          const c = ex.counts || {};
+          const parts = [];
+          if (c.mc) parts.push(`${c.mc} TN`);
+          if (c.tf) parts.push(`${c.tf} Đ/S`);
+          if (c.sa) parts.push(`${c.sa} TLN`);
+          if (c.tl) parts.push(`${c.tl} TL`);
+          return `
+            <button type="button" class="full-exam-card ${isSel ? 'selected' : ''}" onclick="selectFullExam('${escapeHtml(ex.id)}')">
+              <div class="q-badges">
+                <span class="badge badge-primary">${escapeHtml(ex.category)}</span>
+                <span class="badge badge-slate">${ex.total_questions} câu</span>
+                <span class="badge badge-slate">${parts.join(' · ')}</span>
+                ${isSel ? `<span class="badge" style="background:var(--green-bg);color:#166534;margin-left:auto;">✓ Đang chọn</span>` : ''}
+              </div>
+              <div class="full-exam-card-title">${escapeHtml(ex.title)}</div>
+              <div class="full-exam-card-sub">${escapeHtml(ex.subtitle || '')}</div>
+            </button>
+          `;
+        }).join('') + `</div>`;
+        return;
+      }
+
+      clearBtn.style.display = 'inline-flex';
       const hasItems = cartIds.length > 0;
-      document.getElementById('btn-clear-cart').disabled = !hasItems;
-      document.getElementById('btn-export-pdf').disabled = !hasItems;
+      clearBtn.disabled = !hasItems;
+      exportBtn.disabled = !hasItems;
+      exportBtn.textContent = `📄 Xuất PDF (${cartIds.length} câu đã chọn)`;
 
       if (!hasItems) {
         body.innerHTML = `<div style="text-align:center; padding:32px 12px; color:var(--text-muted);">
-          <div style="font-size:32px; margin-bottom:8px;">📄</div>
-          <strong>Chưa có câu hỏi nào được chọn</strong>
-          <div style="font-size:13px; margin-top:4px;">Bấm <strong>+ Thêm vào đề</strong> ở các câu hỏi rồi bấm <strong>Xuất PDF</strong> để in đề thi!</div>
+          <div style="font-size:32px; margin-bottom:8px;">✂️</div>
+          <strong>Chưa chọn câu hỏi nào</strong>
+          <div style="font-size:13px; margin-top:4px;">Ở ngoài Ngân hàng, cô lọc theo <strong>Chương / Bài</strong> rồi bấm <strong>+ Thêm vào đề</strong> cho các câu muốn đưa vào đề PDF.</div>
         </div>`;
         return;
       }
@@ -1133,7 +1582,16 @@
     }
 
     async function exportPdf() {
-      if (cartIds.length === 0) return;
+      let targetUids = [];
+      if (exportModalTab === 'full') {
+        const ex = (bankData.exams || []).find(e => e.id === selectedFullExamId);
+        if (!ex || !ex.question_uids || ex.question_uids.length === 0) return;
+        targetUids = ex.question_uids;
+      } else {
+        if (cartIds.length === 0) return;
+        targetUids = cartIds;
+      }
+
       const btn = document.getElementById('btn-export-pdf');
       const title = (document.getElementById('pdf-title')?.value || 'Đề ôn tập Toán').trim();
       const gradeLabel = (document.getElementById('pdf-grade')?.value || 'Toán 12').trim();
@@ -1151,7 +1609,7 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              uids: cartIds,
+              uids: targetUids,
               title,
               subtitle: 'Biên soạn: Nguyễn Võ Diễm Thy',
               gradeLabel,
@@ -1184,19 +1642,17 @@
           return;
         }
 
-        // Fallback when opened on GitHub Pages without MO-XUAT-PDF.bat running:
-        // Open A4 Print-to-PDF sheet styled identically to mainnoc.tex
-        openBrowserPrintPdf(title, gradeLabel, mode);
+        openBrowserPrintPdf(targetUids, title, gradeLabel, mode);
       } catch (err) {
         alert('Không thể xuất PDF bằng mainnoc.tex:\n' + (err && err.message ? err.message : err));
       } finally {
-        btn.disabled = cartIds.length === 0;
+        btn.disabled = false;
         btn.textContent = oldText;
       }
     }
 
-    function openBrowserPrintPdf(title, gradeLabel, mode) {
-      const selected = cartIds.map(uid => questionMap.get(uid)).filter(Boolean);
+    function openBrowserPrintPdf(uids, title, gradeLabel, mode) {
+      const selected = uids.map(uid => questionMap.get(uid)).filter(Boolean);
       const mcQs = selected.filter(q => q.type === 'mc');
       const tfQs = selected.filter(q => q.type === 'tf');
       const saQs = selected.filter(q => q.type === 'sa');
@@ -1567,6 +2023,10 @@
       document.getElementById('bank-title').textContent = selectedFilter.label || 'Tất cả câu hỏi';
       document.getElementById('bank-subtitle').textContent =
         `Hiển thị ${filtered.length} câu hỏi • Tổng kho: ${bankData.total_exams} đề (${bankData.total_questions} câu)`;
+      const quickFullBtn = document.getElementById('btn-quick-full-pdf');
+      if (quickFullBtn) {
+        quickFullBtn.style.display = selectedFilter.kind === 'EXAM' ? 'inline-flex' : 'none';
+      }
 
       renderPagination(filtered.length, totalPages);
 
@@ -1652,27 +2112,36 @@
     }
 
     async function initBank() {
-      if (window.BANK_DATA) {
-        bankData = window.BANK_DATA;
+      if (window.BANK_ENCRYPTED) {
+        encryptedBundle = window.BANK_ENCRYPTED;
       } else {
         try {
-          const res = await fetch('data/bank.json?v=20270101193134');
-          if (res.ok) bankData = await res.json();
+          const res = await fetch('data/bank.json?v=20270101194123');
+          if (res.ok) encryptedBundle = await res.json();
         } catch (e) {}
       }
 
-      questionMap = new Map();
-      (bankData.questions || []).forEach(q => questionMap.set(q.uid, q));
-
-      const firstGrade = bankData.questions[0]?.meta?.grade;
-      if (firstGrade) expandedNodes.add(`G::${firstGrade}`);
-
-      loadCart();
-      renderSidebarTree();
-      renderBankQuestions();
-      if (new URLSearchParams(window.location.search).get('openCart') === '1') {
-        openCartModal();
+      if (encryptedBundle && window.crypto && window.crypto.subtle) {
+        const saved = loadSavedAuthKeys();
+        if (saved) {
+          try {
+            const decoded = await decryptBankWithKeys(encryptedBundle, saved.encRaw, saved.macRaw);
+            if (decoded) {
+              unlockBankApp(decoded);
+              return;
+            }
+          } catch (e) {}
+          try {
+            sessionStorage.removeItem(AUTH_KEY);
+            localStorage.removeItem(AUTH_KEY);
+          } catch (e) {}
+        }
       }
+
+      document.getElementById('login-gate').style.display = 'block';
+      document.getElementById('bank-app').style.display = 'none';
+      const idEl = document.getElementById('login-id');
+      if (idEl) idEl.focus();
     }
 
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCartModal(); });

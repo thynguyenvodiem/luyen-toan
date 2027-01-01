@@ -842,8 +842,8 @@
       </nav>
 
       <div class="header-right">
-        <a class="btn-cart" id="home-cart-btn" href="bank.html?openCart=1">
-          Xuất đề · <span id="home-cart-count">0</span>
+        <a class="btn-cart" id="home-cart-btn" href="bank.html">
+          🔒 Giáo viên
         </a>
       </div>
     </div>
@@ -862,7 +862,6 @@
         <p>Kho đề luyện thi Toán THPT trực tuyến • Tự động chấm điểm &amp; Xem lời giải chi tiết</p>
         <div class="hero-cta">
           <a class="btn-hero-primary" href="#kho-de">📝 Vào Phòng thi ngay →</a>
-          <a class="btn-hero-ghost" href="bank.html">📚 Ngân hàng theo Chương / Bài</a>
           <button class="btn-hero-ghost" onclick="openHistoryModal()">🏆 Lịch sử làm bài</button>
         </div>
       </div>
@@ -928,7 +927,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101193134"></script>
+  <script src="data/catalog.js?v=20270101194123"></script>
   <script>
     const catalog = window.EXAM_CATALOG || [];
     const buildMeta = window.SITE_META || {};
@@ -1006,19 +1005,31 @@
       });
     }
 
+    function isTeacherLoggedIn() {
+      try {
+        return !!(sessionStorage.getItem('web_luyen_teacher_auth_v1') || localStorage.getItem('web_luyen_teacher_auth_v1'));
+      } catch (e) {
+        return false;
+      }
+    }
+
     function updateHomeCartBadge() {
+      const btnEl = document.getElementById('home-cart-btn');
+      if (!btnEl) return;
+      if (!isTeacherLoggedIn()) {
+        btnEl.classList.remove('has-items');
+        btnEl.href = 'bank.html';
+        btnEl.textContent = '🔒 Giáo viên';
+        return;
+      }
       let count = 0;
       try {
         const raw = JSON.parse(localStorage.getItem('web_luyen_custom_cart_v1') || '[]');
         if (Array.isArray(raw)) count = raw.length;
       } catch (e) {}
-      const cntEl = document.getElementById('home-cart-count');
-      const btnEl = document.getElementById('home-cart-btn');
-      if (cntEl) cntEl.textContent = count;
-      if (btnEl) {
-        btnEl.classList.toggle('has-items', count > 0);
-        btnEl.href = count > 0 ? 'bank.html?openCart=1' : 'bank.html';
-      }
+      btnEl.classList.toggle('has-items', count > 0);
+      btnEl.href = 'bank.html?openCart=1';
+      btnEl.innerHTML = `Xuất đề · <span>${count}</span>`;
     }
 
     function resetToAll(e) {
@@ -1241,7 +1252,7 @@
     });
 
     window.addEventListener('storage', (e) => {
-      if (e.key === 'web_luyen_custom_cart_v1') updateHomeCartBadge();
+      if (e.key === 'web_luyen_custom_cart_v1' || e.key === 'web_luyen_teacher_auth_v1') updateHomeCartBadge();
     });
 
     window.addEventListener('DOMContentLoaded', () => {
