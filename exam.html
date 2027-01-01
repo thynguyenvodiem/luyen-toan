@@ -41,7 +41,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
 
     body {
       margin: 0;
@@ -51,6 +51,7 @@
       line-height: 1.65;
       padding-top: var(--total-nav-h);
       padding-bottom: 88px;
+      overflow-x: clip;
     }
 
     /* Primary Top Navigation Bar */
@@ -737,7 +738,7 @@
     .choice-item.correct .choice-letter { background: var(--green); color: #fff; border-color: var(--green); }
     .choice-item.wrong .choice-letter { background: var(--red); color: #fff; border-color: var(--red); }
 
-    .choice-content { padding: 2px 0; min-width: 0; flex: 1; line-height: 1.7; }
+    .choice-content { padding: 2px 0; min-width: 0; flex: 1; line-height: 1.7; overflow-x: auto; overflow-y: hidden; }
 
     .tf-list { display: flex; flex-direction: column; gap: 10px; }
     .tf-row {
@@ -1203,7 +1204,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101170213"></script>
+  <script src="data/catalog.js?v=20270101171022"></script>
   <script>
     const GOOGLE_SHEET_URL = "";
     let currentExam = null;
@@ -1933,7 +1934,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = `data/${safeId}.js?v=20270101170213`;
+      script.src = `data/${safeId}.js?v=20270101171022`;
       script.onload = () => {
         if (!window.EXAM_DATA) {
           showLoadError('File dữ liệu đề thi không hợp lệ.');
