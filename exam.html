@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Làm bài luyện tập Toán - Nguyễn Võ Diễm Thy</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b0f26'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%93%90%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="assets/logo-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1285,7 +1285,10 @@
   <!-- Start Gate Screen (Cách 1: Nhập Họ tên & Lớp trước khi bấm Bắt đầu làm bài) -->
   <section class="start-gate" id="start-gate">
     <div class="start-card">
-      <div class="start-brand-badge" onclick="handleGateLogoTap()" title="Lớp Toán Cô Nguyễn Võ Diễm Thy"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6H6l6 6-6 6h12"/></svg> Lớp Toán Cô Nguyễn Võ Diễm Thy</div>
+      <div onclick="handleGateLogoTap()" style="cursor:pointer; margin-bottom:10px;" title="Lớp Toán Cô Nguyễn Võ Diễm Thy">
+        <img src="assets/logo-full.png" alt="THYOREM Mathematics" style="height:74px; width:auto; margin:0 auto 6px; display:block;" />
+      </div>
+      <div class="start-brand-badge" onclick="handleGateLogoTap()" title="Lớp Toán Cô Nguyễn Võ Diễm Thy">Lớp Toán Cô Nguyễn Võ Diễm Thy</div>
       <h1 id="gate-title">Đang tải đề...</h1>
       <p class="start-sub" id="gate-subtitle"></p>
       <div class="start-meta-row" id="gate-meta"></div>
@@ -2513,7 +2516,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = `data/${safeId}.js?v=20270101222035`;
+      script.src = `data/${safeId}.js?v=20270101224009`;
       script.onload = () => {
         if (!window.EXAM_DATA) {
           showLoadError('File dữ liệu đề thi không hợp lệ.');

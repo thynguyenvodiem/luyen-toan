@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ngân hàng câu hỏi — Lớp Toán Cô Nguyễn Võ Diễm Thy</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236b0f26'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%93%90%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="assets/logo-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -87,17 +87,23 @@
     }
 
     .brand-mark {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #6b0f26 0%, #8c1d35 100%);
-      color: #fff;
+      background: #fff;
+      border: 1px solid var(--primary-border);
+      padding: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
-      font-weight: 800;
       flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(107, 15, 38, 0.08);
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .brand-name {
@@ -971,6 +977,30 @@
       font-weight: 700;
       color: var(--primary);
     }
+    .tex-scope-tabs {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .tex-scope-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .tex-scope-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+    }
     .tex-output-code {
       width: 100%;
       height: 170px;
@@ -1074,8 +1104,14 @@
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 
     /* ID6 Editor Modal & Badges */
-    .badge-click { cursor: pointer; transition: filter 0.12s ease, transform 0.12s ease; }
-    .badge-click:hover { filter: brightness(0.95); }
+    .badge-click {
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    .badge-click:hover {
+      box-shadow: 0 0 0 1.5px var(--primary);
+      filter: brightness(0.97);
+    }
     .btn-edit-id {
       border: 1px dashed var(--primary-border);
       background: var(--primary-soft);
@@ -1250,8 +1286,8 @@
   <header class="header">
     <div class="header-inner">
       <a class="brand" href="index.html">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6H6l6 6-6 6h12"/></svg>
+        <div class="brand-mark">
+          <img src="assets/logo-mark.png" alt="THYOREM Mathematics" />
         </div>
         <div>
           <span class="brand-name">Lớp Toán Cô Thy</span>
@@ -1279,7 +1315,7 @@
   <!-- Màn hình đăng nhập dành riêng cho Giáo viên -->
   <section class="login-gate" id="login-gate">
     <div class="login-card">
-      <div class="login-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+      <img src="assets/logo-full.png" alt="THYOREM Mathematics" style="height:82px; width:auto; margin:0 auto 12px; display:block;" />
       <h1>Đăng nhập Ngân hàng đề</h1>
       <p class="login-sub">Khu vực quản lý câu hỏi &amp; xuất đề in dành riêng cho <strong>Cô Nguyễn Võ Diễm Thy</strong>.<br>Học sinh không cần đăng nhập — vào mục <strong>Phòng thi</strong> để làm bài.</p>
       <form class="login-form" onsubmit="handleTeacherLogin(event)">
@@ -1406,7 +1442,13 @@
       <div class="modal-body" id="cart-modal-body"></div>
       <div class="tex-output-box" id="tex-output-box">
         <div class="tex-output-head">
-          <span id="tex-output-title">Code LaTeX sẵn sàng dán vào TeXstudio</span>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div class="tex-scope-tabs" role="tablist">
+              <button type="button" class="tex-scope-btn" id="tex-tab-ex" onclick="setTexScope('ex_only')">Chỉ code \begin{ex} (Đề)</button>
+              <button type="button" class="tex-scope-btn active" id="tex-tab-full" onclick="setTexScope('full_main')">Đầy đủ (Main + Đề)</button>
+            </div>
+            <span id="tex-output-title" style="font-size:12px; color:var(--text-muted); font-weight:600;"></span>
+          </div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" style="padding:5px 10px; font-size:12px;" onclick="copyExportedTex()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy toàn bộ</button>
             <button type="button" class="btn" style="padding:5px 10px; font-size:12px;" onclick="downloadExportedTex()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Tải file .tex</button>
@@ -1636,7 +1678,7 @@
       }
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/bank.json?v=20270101222035');
+          const res = await fetch('data/bank.json?v=20270101224009');
           if (res.ok) {
             encryptedBundle = await res.json();
             return encryptedBundle;
@@ -1645,7 +1687,7 @@
       }
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/bank.js?v=20270101222035';
+        s.src = 'data/bank.js?v=20270101224009';
         s.onload = () => {
           encryptedBundle = window.BANK_ENCRYPTED || null;
           resolve(encryptedBundle);
@@ -1854,8 +1896,51 @@
 
     let localPdfServerUrl = '';
     let availableTemplates = [];
-    let lastExportedTex = { filename: 'de-toan.tex', tex: '' };
+    let lastExportedTex = {
+      template: 'mainnoc.tex',
+      filenameFull: 'de-toan.tex',
+      texFull: '',
+      filenameExOnly: 'de-toan-ex.tex',
+      texExOnly: '',
+      scope: 'full_main'
+    };
     const TPL_STORAGE_KEY = 'coThy_selectedMainTemplate_v1';
+    const TEX_SCOPE_STORAGE_KEY = 'coThy_texScope_v1';
+    try {
+      const savedScope = localStorage.getItem(TEX_SCOPE_STORAGE_KEY);
+      if (savedScope === 'ex_only' || savedScope === 'full_main') lastExportedTex.scope = savedScope;
+    } catch (e) {}
+
+    function getActiveTexPayload() {
+      if (lastExportedTex.scope === 'ex_only') {
+        return { filename: lastExportedTex.filenameExOnly, tex: lastExportedTex.texExOnly };
+      }
+      return { filename: lastExportedTex.filenameFull, tex: lastExportedTex.texFull };
+    }
+
+    function renderTexOutputView() {
+      const isEx = lastExportedTex.scope === 'ex_only';
+      const tabEx = document.getElementById('tex-tab-ex');
+      const tabFull = document.getElementById('tex-tab-full');
+      if (tabEx) tabEx.classList.toggle('active', isEx);
+      if (tabFull) tabFull.classList.toggle('active', !isEx);
+
+      const active = getActiveTexPayload();
+      const codeEl = document.getElementById('tex-output-code');
+      const titleEl = document.getElementById('tex-output-title');
+      if (codeEl) codeEl.value = active.tex || '';
+      if (titleEl) {
+        titleEl.textContent = isEx
+          ? `${active.filename} · Chỉ các khối \\begin{ex}...\\end{ex}`
+          : `${active.filename} · Đầy đủ (${lastExportedTex.template} + Đề)`;
+      }
+    }
+
+    function setTexScope(scope) {
+      lastExportedTex.scope = scope === 'ex_only' ? 'ex_only' : 'full_main';
+      try { localStorage.setItem(TEX_SCOPE_STORAGE_KEY, lastExportedTex.scope); } catch (e) {}
+      renderTexOutputView();
+    }
 
     function onTemplateSelectChange() {
       const sel = document.getElementById('pdf-template');
@@ -2280,7 +2365,8 @@
             subtitle: 'Biên soạn: Nguyễn Võ Diễm Thy',
             gradeLabel,
             mode,
-            template
+            template,
+            scope: lastExportedTex.scope
           })
         });
         const data = await res.json();
@@ -2288,31 +2374,30 @@
           throw new Error((data && data.error) ? data.error : 'Lỗi tạo code LaTeX.');
         }
 
-        lastExportedTex = {
-          filename: data.filename || 'de-toan.tex',
-          tex: data.tex || ''
-        };
+        lastExportedTex.template = data.template || template;
+        lastExportedTex.filenameFull = data.filename || 'de-toan.tex';
+        lastExportedTex.texFull = data.tex || '';
+        lastExportedTex.filenameExOnly = data.filenameExOnly || 'de-toan-ex.tex';
+        lastExportedTex.texExOnly = data.texExOnly || '';
 
+        renderTexOutputView();
         const box = document.getElementById('tex-output-box');
-        const codeEl = document.getElementById('tex-output-code');
-        const titleEl = document.getElementById('tex-output-title');
-        if (titleEl) titleEl.textContent = `${lastExportedTex.filename} (mẫu ${data.template || template} · đã lưu vào tex_xuat/)`;
-        if (codeEl) codeEl.value = lastExportedTex.tex;
         if (box) {
           box.classList.add('open');
           box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
+        const active = getActiveTexPayload();
         let copied = false;
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(lastExportedTex.tex);
+            await navigator.clipboard.writeText(active.tex);
             copied = true;
           }
         } catch (e) {}
         showToast(copied
-          ? `Đã tạo & Copy sẵn code LaTeX (${lastExportedTex.filename}).`
-          : `Đã tạo code LaTeX (${lastExportedTex.filename}) — bấm Copy hoặc Tải file .tex.`);
+          ? `Đã tạo & Copy sẵn code LaTeX (${active.filename}).`
+          : `Đã tạo code LaTeX (${active.filename}) — chọn chế độ rồi Copy hoặc Tải file .tex.`);
       } catch (err) {
         alert('Không thể xuất code LaTeX:\n' + (err && err.message ? err.message : err));
       } finally {
@@ -2322,10 +2407,11 @@
     }
 
     async function copyExportedTex() {
-      if (!lastExportedTex.tex) return;
+      const active = getActiveTexPayload();
+      if (!active.tex) return;
       try {
-        await navigator.clipboard.writeText(lastExportedTex.tex);
-        showToast('Đã copy toàn bộ code LaTeX vào bộ nhớ tạm.');
+        await navigator.clipboard.writeText(active.tex);
+        showToast(`Đã copy code LaTeX (${lastExportedTex.scope === 'ex_only' ? 'chỉ đề \\begin{ex}' : 'đầy đủ Main + Đề'}) vào bộ nhớ tạm.`);
       } catch (e) {
         const el = document.getElementById('tex-output-code');
         if (el) {
@@ -2337,17 +2423,18 @@
     }
 
     function downloadExportedTex() {
-      if (!lastExportedTex.tex) return;
-      const blob = new Blob([lastExportedTex.tex], { type: 'application/x-tex;charset=utf-8' });
+      const active = getActiveTexPayload();
+      if (!active.tex) return;
+      const blob = new Blob([active.tex], { type: 'application/x-tex;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = lastExportedTex.filename || 'de-toan.tex';
+      a.download = active.filename || 'de-toan.tex';
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
-      showToast(`⬇ Đã tải file ${lastExportedTex.filename}!`);
+      showToast(`Đã tải file ${active.filename}.`);
     }
 
     function openBrowserPrintPdf(uids, title, gradeLabel, mode) {
@@ -2509,6 +2596,7 @@
     </div>
     <div class="noc-box">
       <div class="noc-box-l">
+        <img src="assets/logo-full.png" alt="THYOREM" style="height:46px; width:auto; margin:0 auto 3px; display:block;" />
         <div class="sode">ĐỀ SỐ 1</div>
         <div class="gv">Biên soạn: Nguyễn Võ Diễm Thy</div>
       </div>
@@ -3117,7 +3205,7 @@
               <div class="q-classify-path">${ICO.folderSm}<span>${escapeHtml(q.meta.chapter)} &rsaquo; ${escapeHtml(q.meta.lesson)}</span></div>
               <div class="q-classify-topic">${ICO.tagSm}<span>${escapeHtml(topicDisplay || 'Tổng hợp')}</span></div>
             </div>`
-          : `<div class="q-classify-empty">${ICO.alertSm} Chưa phân loại dạng bài — bấm <strong>Sửa ID</strong> để chọn Chương, Bài, Dạng.</div>`;
+          : `<div class="q-classify-empty" style="cursor:pointer;" onclick="openId6Modal('${q.uid}')" title="Bấm để gắn mã ID6 & phân loại dạng bài">${ICO.alertSm} Chưa phân loại dạng bài — <strong>bấm vào đây</strong> để chọn Chương, Bài, Dạng.</div>`;
 
         return `
           <article class="q-card ${inCart ? 'in-cart' : ''}">
@@ -3125,9 +3213,8 @@
               <div class="q-badges">
                 <span class="badge badge-primary">Câu ${start + idx + 1}</span>
                 <span class="badge badge-slate">${typeNames[q.type] || q.type}</span>
-                ${q.meta.level && q.meta.level !== 'Chưa rõ' ? `<span class="badge badge-amber badge-click" title="Bấm để chỉnh mức độ / ID6" onclick="openId6Modal('${q.uid}')">${escapeHtml(q.meta.level)}</span>` : ''}
-                ${q.meta.id6 ? `<span class="badge badge-slate badge-click" title="Bấm để chỉnh sửa ID6" onclick="openId6Modal('${q.uid}')">${escapeHtml(q.meta.id6)}</span>` : ''}
-                <button type="button" class="btn-edit-id" onclick="openId6Modal('${q.uid}')">${ICO.editSm} Sửa ID</button>
+                ${q.meta.level && q.meta.level !== 'Chưa rõ' ? `<span class="badge badge-amber badge-click" title="Bấm để chỉnh mức độ / mã ID6" onclick="openId6Modal('${q.uid}')">${escapeHtml(q.meta.level)}</span>` : ''}
+                ${q.meta.id6 ? `<span class="badge badge-slate badge-click" title="Bấm để chỉnh sửa mã ID6" onclick="openId6Modal('${q.uid}')">${escapeHtml(q.meta.id6)}</span>` : ''}
               </div>
               <span style="font-size:12px; color:var(--text-light);">${escapeHtml(q.meta.grade)} • ${escapeHtml(q.exam_title)}</span>
             </div>
