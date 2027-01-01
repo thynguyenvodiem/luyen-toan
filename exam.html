@@ -12,17 +12,17 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <style>
     :root {
-      --bg: #faf7f5;
+      --bg: #faf6f7;
       --surface: #ffffff;
-      --surface-soft: #fdf9f7;
-      --primary: #c25934;
-      --primary-dark: #9a3e1f;
-      --primary-deeper: #7c2d12;
-      --primary-light: #fdf2ed;
-      --primary-border: #edc3b0;
+      --surface-soft: #fcf9fa;
+      --primary: #8c1d35;
+      --primary-dark: #6b1227;
+      --primary-deeper: #4f0b1c;
+      --primary-light: #fdf2f4;
+      --primary-border: #e8b8c3;
       --text: #1c1917;
       --text-muted: #57534e;
-      --border: #eadfd9;
+      --border: #e9dde0;
       --green: #16a34a;
       --green-bg: #dcfce7;
       --green-border: #86efac;
@@ -34,7 +34,7 @@
       --amber-border: #fde047;
       --blue-info: #0284c7;
       --radius: 14px;
-      --shadow: 0 1px 3px rgba(67, 20, 7, 0.06), 0 4px 14px rgba(67, 20, 7, 0.04);
+      --shadow: 0 1px 3px rgba(79, 11, 28, 0.06), 0 4px 14px rgba(79, 11, 28, 0.04);
       --header-h: 64px;
       --subnav-h: 48px;
       --total-nav-h: 112px;
@@ -109,7 +109,7 @@
     .btn-switcher {
       background: var(--surface-soft);
       color: var(--text);
-      border: 1px solid #d6ccc6;
+      border: 1px solid #d5c7cb;
       border-radius: 10px;
       padding: 7px 12px;
       font-family: inherit;
@@ -139,7 +139,7 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 14px;
-      box-shadow: 0 14px 36px rgba(67, 20, 7, 0.18);
+      box-shadow: 0 14px 36px rgba(79, 11, 28, 0.18);
       padding: 8px;
       z-index: 1100;
     }
@@ -241,7 +241,7 @@
     .btn-primary {
       background: var(--primary);
       color: #fff;
-      box-shadow: 0 2px 8px rgba(194, 89, 52, 0.28);
+      box-shadow: 0 2px 8px rgba(140, 29, 53, 0.28);
     }
     .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
     .btn-primary:disabled { opacity: 0.52; cursor: not-allowed; transform: none; }
@@ -249,7 +249,7 @@
     .btn-outline {
       background: #fff;
       color: var(--text);
-      border: 1px solid #d6ccc6;
+      border: 1px solid #d5c7cb;
     }
     .btn-outline:hover { border-color: var(--primary); color: var(--primary-dark); background: var(--primary-light); }
 
@@ -260,7 +260,7 @@
       left: 0;
       right: 0;
       height: var(--subnav-h);
-      background: #fdf9f7;
+      background: #fcf9fa;
       border-bottom: 1px solid var(--border);
       z-index: 1001;
       display: flex;
@@ -308,7 +308,7 @@
     .sec-nav-btn.active {
       background: var(--primary);
       color: #fff;
-      box-shadow: 0 2px 6px rgba(194, 89, 52, 0.24);
+      box-shadow: 0 2px 6px rgba(140, 29, 53, 0.24);
     }
     .sec-short { display: none; }
 
@@ -344,14 +344,14 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: #eadfd9;
+      background: #e9dde0;
       z-index: 1000;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #df7a50, #b44b27);
+      background: linear-gradient(90deg, #b83350, #7d172e);
       transition: width 0.25s ease;
     }
 
@@ -445,7 +445,7 @@
     .field-input {
       width: 100%;
       padding: 9px 12px;
-      border: 1.5px solid #d6ccc6;
+      border: 1.5px solid #d5c7cb;
       border-radius: 9px;
       font-family: inherit;
       font-size: 14px;
@@ -456,7 +456,7 @@
     }
     .field-input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(194, 89, 52, 0.14);
+      box-shadow: 0 0 0 3px rgba(140, 29, 53, 0.14);
     }
     .field-input:disabled {
       background: var(--surface-soft);
@@ -556,12 +556,12 @@
 
     .result-banner {
       display: none;
-      background: linear-gradient(135deg, #7c2d12 0%, #b44b27 55%, #d66f42 100%);
+      background: linear-gradient(135deg, #4f0b1c 0%, #7d172e 55%, #a82844 100%);
       color: #fff;
       border-radius: var(--radius);
       padding: 22px 24px;
       margin-bottom: 22px;
-      box-shadow: 0 8px 24px rgba(154, 62, 31, 0.24);
+      box-shadow: 0 8px 24px rgba(107, 18, 39, 0.24);
     }
     .result-banner.show { display: block; }
 
@@ -718,7 +718,7 @@
       background: #fff;
     }
     .math-table th, .math-table td {
-      border: 1px solid #d6ccc6;
+      border: 1px solid #d5c7cb;
       padding: 8px 12px;
       text-align: center;
     }
@@ -754,7 +754,7 @@
       height: 28px;
       border-radius: 8px;
       background: #fff;
-      border: 1px solid #d6ccc6;
+      border: 1px solid #d5c7cb;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -795,7 +795,7 @@
     .tf-btn {
       padding: 7px 14px;
       border-radius: 8px;
-      border: 1.5px solid #d6ccc6;
+      border: 1.5px solid #d5c7cb;
       background: #fff;
       font-family: inherit;
       font-size: 13px;
@@ -812,14 +812,14 @@
       width: 240px;
       max-width: 100%;
       padding: 10px 14px;
-      border: 1.5px solid #d6ccc6;
+      border: 1.5px solid #d5c7cb;
       border-radius: 10px;
       font-family: inherit;
       font-size: 15.5px;
       font-weight: 700;
       outline: none;
     }
-    .sa-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(194, 89, 52, 0.16); }
+    .sa-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(140, 29, 53, 0.16); }
     .sa-input.correct { border-color: var(--green); background: var(--green-bg); color: #14532d; }
     .sa-input.wrong { border-color: var(--red); background: var(--red-bg); color: #7f1d1d; }
     .sa-feedback { font-size: 14px; font-weight: 700; color: var(--green); }
@@ -828,14 +828,14 @@
       width: 100%;
       min-height: 92px;
       padding: 11px 14px;
-      border: 1.5px solid #d6ccc6;
+      border: 1.5px solid #d5c7cb;
       border-radius: 10px;
       font-family: inherit;
       font-size: 14px;
       resize: vertical;
       outline: none;
     }
-    .tl-textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(194, 89, 52, 0.14); }
+    .tl-textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(140, 29, 53, 0.14); }
 
     .sol-actions {
       margin-top: 14px;
@@ -853,13 +853,13 @@
       cursor: pointer;
       font-family: inherit;
     }
-    .btn-sol:hover { background: #fae1d5; }
+    .btn-sol:hover { background: #f7dce2; }
 
     .solution-box {
       display: none;
       margin-top: 12px;
       padding: 16px 18px;
-      background: #fdf9f7;
+      background: #fcf9fa;
       border: 1px solid var(--border);
       border-left: 4px solid var(--green);
       border-radius: 10px;
@@ -985,7 +985,7 @@
       font-size: 18px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(154, 62, 31, 0.32);
+      box-shadow: 0 6px 18px rgba(107, 18, 39, 0.32);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1008,7 +1008,7 @@
       gap: 8px;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 -4px 14px rgba(67, 20, 7, 0.08);
+      box-shadow: 0 -4px 14px rgba(79, 11, 28, 0.08);
     }
     .mobile-bar .btn {
       white-space: nowrap;
@@ -1179,7 +1179,7 @@
       </div>
       <div id="sidebar-nav"></div>
       <div class="legend" id="sidebar-legend">
-        <span class="legend-item"><span class="dot" style="background:#fdf9f7;border:1px solid #d6ccc6;"></span>Chưa làm</span>
+        <span class="legend-item"><span class="dot" style="background:#fcf9fa;border:1px solid #d5c7cb;"></span>Chưa làm</span>
         <span class="legend-item"><span class="dot" style="background:var(--primary);"></span>Đã chọn</span>
         <span class="legend-item"><span class="dot" style="background:var(--green);"></span>Đúng</span>
         <span class="legend-item"><span class="dot" style="background:var(--amber);"></span>Đúng 1 phần</span>
@@ -1237,7 +1237,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101174232"></script>
+  <script src="data/catalog.js?v=20270101175023"></script>
   <script>
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyayBmsOYyLdaCYwOvwyJDlpnAQSRy88Ldq8e18UFK-UXefYi9NTT0YyQtYNNFCKcYD/exec";
     let currentExam = null;
@@ -2042,7 +2042,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = `data/${safeId}.js?v=20270101174232`;
+      script.src = `data/${safeId}.js?v=20270101175023`;
       script.onload = () => {
         if (!window.EXAM_DATA) {
           showLoadError('File dữ liệu đề thi không hợp lệ.');

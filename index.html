@@ -9,25 +9,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf7f5;
+      --bg: #faf6f7;
       --surface: #ffffff;
-      --surface-soft: #fdf9f7;
-      --primary: #c25934;
-      --primary-dark: #9a3e1f;
-      --primary-deeper: #7c2d12;
-      --primary-light: #fdf2ed;
-      --primary-border: #edc3b0;
+      --surface-soft: #fcf9fa;
+      --primary: #8c1d35;
+      --primary-dark: #6b1227;
+      --primary-deeper: #4f0b1c;
+      --primary-light: #fdf2f4;
+      --primary-border: #e8b8c3;
       --text: #1c1917;
       --text-muted: #57534e;
-      --border: #eadfd9;
+      --border: #e9dde0;
       --green: #16a34a;
       --green-bg: #dcfce7;
       --amber: #ca8a04;
       --amber-bg: #fef9c3;
       --radius: 16px;
-      --shadow-sm: 0 1px 2px rgba(67, 20, 7, 0.05);
-      --shadow: 0 2px 6px rgba(67, 20, 7, 0.05), 0 8px 24px rgba(67, 20, 7, 0.04);
-      --shadow-lg: 0 12px 32px rgba(154, 62, 31, 0.14);
+      --shadow-sm: 0 1px 2px rgba(79, 11, 28, 0.05);
+      --shadow: 0 2px 6px rgba(79, 11, 28, 0.05), 0 8px 24px rgba(79, 11, 28, 0.04);
+      --shadow-lg: 0 12px 32px rgba(107, 18, 39, 0.14);
       --nav-h: 66px;
     }
 
@@ -83,14 +83,14 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: linear-gradient(135deg, #9a3e1f 0%, #c25934 100%);
+      background: linear-gradient(135deg, #6b1227 0%, #8c1d35 100%);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 18px;
       font-weight: 800;
-      box-shadow: 0 3px 10px rgba(194, 89, 52, 0.28);
+      box-shadow: 0 3px 10px rgba(140, 29, 53, 0.28);
       flex-shrink: 0;
     }
 
@@ -169,7 +169,7 @@
       border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 2px 8px rgba(194, 89, 52, 0.25);
+      box-shadow: 0 2px 8px rgba(140, 29, 53, 0.25);
       transition: all 0.16s ease;
       white-space: nowrap;
     }
@@ -203,7 +203,7 @@
       border-bottom: 1px solid var(--border);
       padding: 12px 16px 16px;
       z-index: 998;
-      box-shadow: 0 10px 28px rgba(67, 20, 7, 0.12);
+      box-shadow: 0 10px 28px rgba(79, 11, 28, 0.12);
       flex-direction: column;
       gap: 6px;
     }
@@ -214,9 +214,9 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(circle at 85% 20%, rgba(255, 224, 200, 0.2) 0%, transparent 45%),
-        radial-gradient(circle at 12% 85%, rgba(124, 45, 18, 0.35) 0%, transparent 50%),
-        linear-gradient(135deg, #7c2d12 0%, #b44b27 52%, #d66f42 100%);
+        radial-gradient(circle at 85% 20%, rgba(255, 210, 220, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(79, 11, 28, 0.35) 0%, transparent 50%),
+        linear-gradient(135deg, #4f0b1c 0%, #7d172e 52%, #a82844 100%);
       color: #fff;
       padding: 46px 20px 68px;
     }
@@ -459,7 +459,7 @@
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
-      box-shadow: 0 2px 8px rgba(194, 89, 52, 0.25);
+      box-shadow: 0 2px 8px rgba(140, 29, 53, 0.25);
     }
 
     .search-box {
@@ -472,7 +472,7 @@
     .search-box input {
       width: 100%;
       padding: 9px 14px 9px 38px;
-      border: 1.5px solid #d6ccc6;
+      border: 1.5px solid #d5c7cb;
       border-radius: 10px;
       font-family: inherit;
       font-size: 14px;
@@ -483,7 +483,7 @@
 
     .search-box input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(194, 89, 52, 0.16);
+      box-shadow: 0 0 0 3px rgba(140, 29, 53, 0.16);
     }
 
     .search-icon {
@@ -507,7 +507,7 @@
       justify-content: space-between;
       margin: 0 0 16px;
       padding-bottom: 10px;
-      border-bottom: 2px solid #f3d2c3;
+      border-bottom: 2px solid #ecc8d1;
     }
 
     .category-heading h2 {
@@ -581,7 +581,7 @@
     }
 
     .tag-sub {
-      background: #f5f0ec;
+      background: #f4ecef;
       color: var(--text-muted);
     }
 
@@ -657,7 +657,7 @@
       padding: 9px 18px;
       border-radius: 10px;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(194, 89, 52, 0.24);
+      box-shadow: 0 2px 8px rgba(140, 29, 53, 0.24);
       transition: all 0.16s ease;
     }
 
@@ -669,7 +669,7 @@
     .empty-state {
       text-align: center;
       background: #fff;
-      border: 1.5px dashed #d6ccc6;
+      border: 1.5px dashed #d5c7cb;
       border-radius: var(--radius);
       padding: 48px 20px;
       color: var(--text-muted);
@@ -768,7 +768,7 @@
       font-size: 18px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(154, 62, 31, 0.32);
+      box-shadow: 0 6px 18px rgba(107, 18, 39, 0.32);
       display: none;
       align-items: center;
       justify-content: center;
@@ -893,7 +893,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101174232"></script>
+  <script src="data/catalog.js?v=20270101175023"></script>
   <script>
     const catalog = window.EXAM_CATALOG || [];
     const buildMeta = window.SITE_META || {};
