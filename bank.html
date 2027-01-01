@@ -1336,7 +1336,7 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="data/bank.js?v=20270101203335"></script>
+  <script src="data/bank.js?v=20270101204543"></script>
   <script>
     const CART_KEY = 'web_luyen_custom_cart_v1';
     const AUTH_KEY = 'web_luyen_teacher_auth_v1';
@@ -2715,7 +2715,7 @@
         encryptedBundle = window.BANK_ENCRYPTED;
       } else {
         try {
-          const res = await fetch('data/bank.json?v=20270101203335');
+          const res = await fetch('data/bank.json?v=20270101204543');
           if (res.ok) encryptedBundle = await res.json();
         } catch (e) {}
       }

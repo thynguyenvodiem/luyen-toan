@@ -9,25 +9,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf6f7;
+      --bg: #f8f9fa;
       --surface: #ffffff;
-      --surface-soft: #fcf9fa;
-      --primary: #8c1d35;
-      --primary-dark: #6b1227;
-      --primary-deeper: #4f0b1c;
-      --primary-light: #fdf2f4;
-      --primary-border: #e8b8c3;
-      --text: #1c1917;
-      --text-muted: #57534e;
-      --border: #e9dde0;
-      --green: #16a34a;
+      --primary: #6b0f26;
+      --primary-hover: #520a1c;
+      --primary-soft: #fdf2f4;
+      --primary-border: #d9a0ae;
+      --ink: #111827;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --green: #15803d;
       --green-bg: #dcfce7;
-      --amber: #ca8a04;
+      --amber: #a16207;
       --amber-bg: #fef9c3;
-      --radius: 16px;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow: 0 2px 6px rgba(79, 11, 28, 0.05), 0 8px 24px rgba(79, 11, 28, 0.04);
-      --shadow-lg: 0 12px 32px rgba(107, 18, 39, 0.14);
       --nav-h: 64px;
     }
 
@@ -39,7 +39,7 @@
       font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
       min-height: 100vh;
       padding-top: var(--nav-h);
       overflow-x: clip;
@@ -54,7 +54,7 @@
       height: var(--nav-h);
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--border);
       z-index: 1000;
       box-shadow: var(--shadow-sm);
     }
@@ -76,7 +76,7 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: #0f172a;
+      color: var(--text);
       flex-shrink: 0;
     }
 
@@ -97,7 +97,7 @@
     .brand-name {
       font-size: 14.5px;
       font-weight: 800;
-      color: #6b0f26;
+      color: var(--primary);
       display: block;
       line-height: 1.2;
       white-space: nowrap;
@@ -106,7 +106,7 @@
     .brand-sub {
       font-size: 11px;
       font-weight: 600;
-      color: #64748b;
+      color: var(--text-light);
       display: block;
       line-height: 1.3;
       white-space: nowrap;
@@ -118,7 +118,7 @@
       align-items: center;
       gap: 4px;
       background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 3px;
     }
@@ -127,7 +127,7 @@
       text-decoration: none;
       border: none;
       background: transparent;
-      color: #475569;
+      color: var(--text-muted);
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 700;
@@ -143,9 +143,9 @@
       transition: all 0.15s ease;
     }
 
-    .nav-tab:hover:not(.active) { color: #6b0f26; }
+    .nav-tab:hover:not(.active) { color: var(--primary); }
     .nav-tab.active {
-      background: #6b0f26;
+      background: var(--primary);
       color: #fff;
       box-shadow: var(--shadow-sm);
     }
@@ -164,9 +164,9 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      border: 1.5px solid #6b0f26;
+      border: 1.5px solid var(--primary);
       background: #fff;
-      color: #6b0f26;
+      color: var(--primary);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
@@ -179,593 +179,10 @@
       transition: all 0.15s ease;
     }
 
-    .btn-cart.has-items { background: #6b0f26; color: #fff; }
-    .btn-cart:hover { background: #520a1c; border-color: #520a1c; color: #fff; }
+    .btn-cart.has-items { background: var(--primary); color: #fff; }
+    .btn-cart:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; }
 
-    .modal-close-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .modal-close-btn:hover { background: var(--primary-light); color: var(--primary-dark); }
-
-    /* Hero Section */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 85% 20%, rgba(255, 210, 220, 0.2) 0%, transparent 45%),
-        radial-gradient(circle at 12% 85%, rgba(79, 11, 28, 0.35) 0%, transparent 50%),
-        linear-gradient(135deg, #4f0b1c 0%, #7d172e 52%, #a82844 100%);
-      color: #fff;
-      padding: 46px 20px 68px;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
-      background-size: 24px 24px;
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      max-width: 1160px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 28px;
-    }
-
-    .hero-content {
-      max-width: 680px;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 999px;
-      padding: 5px 14px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(26px, 4vw, 38px);
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      line-height: 1.2;
-    }
-
-    .hero p {
-      margin: 10px 0 0;
-      font-size: 15.5px;
-      opacity: 0.93;
-      max-width: 620px;
-    }
-
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-
-    .btn-hero-primary {
-      background: #fff;
-      color: var(--primary-deeper);
-      border: none;
-      border-radius: 11px;
-      padding: 11px 20px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-    .btn-hero-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-    }
-
-    .btn-hero-ghost {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 11px;
-      padding: 11px 18px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: background 0.16s ease;
-    }
-    .btn-hero-ghost:hover { background: rgba(255, 255, 255, 0.26); }
-
-    .hero-card {
-      background: rgba(255, 255, 255, 0.13);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 16px;
-      padding: 18px 22px;
-      min-width: 260px;
-    }
-
-    .hero-card-title {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      opacity: 0.85;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .hero-card-name {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .hero-card-phone {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      margin-top: 6px;
-      padding: 5px 11px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.16);
-    }
-    .hero-card-phone:hover { background: rgba(255, 255, 255, 0.28); }
-
-    /* KPI Stats Row */
-    .stats-row {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      max-width: 1160px;
-      margin: -34px auto 26px;
-      padding: 0 20px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .stat-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    .stat-val {
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.15;
-      color: var(--text);
-    }
-
-    .stat-lbl {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* Main Content */
-    .main {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 20px 64px;
-      scroll-margin-top: 84px;
-    }
-
-    .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill {
-      border: 1.5px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text-muted);
-      padding: 7px 15px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .pill:hover:not(.active) {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-light);
-    }
-
-    .pill.active,
-    .pill.active:hover,
-    .pill.active:focus {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(140, 29, 53, 0.25);
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 240px;
-      max-width: 360px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 9px 14px 9px 38px;
-      border: 1.5px solid #d5c7cb;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 14px;
-      background: #fff;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    .search-box input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(140, 29, 53, 0.16);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #a8a29e;
-      font-size: 15px;
-      pointer-events: none;
-    }
-
-    .category-section {
-      margin-bottom: 32px;
-      scroll-margin-top: 84px;
-    }
-
-    .category-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 0 0 16px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #ecc8d1;
-    }
-
-    .category-heading h2 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .category-count {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      background: var(--primary-light);
-      border: 1px solid var(--primary-border);
-      padding: 3px 12px;
-      border-radius: 999px;
-    }
-
-    .exam-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 18px;
-    }
-
-    .exam-grid.two-col {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .exam-card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .exam-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--primary-border);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .tag-cat {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border: 1px solid var(--primary-border);
-    }
-
-    .tag-sub {
-      background: #f4ecef;
-      color: var(--text-muted);
-    }
-
-    .tag-done {
-      background: var(--green-bg);
-      color: #15803d;
-      margin-left: auto;
-    }
-
-    .tag-draft {
-      background: var(--amber-bg);
-      color: #a16207;
-      border: 1px solid #fde047;
-      margin-left: auto;
-    }
-
-    .exam-title {
-      margin: 0;
-      font-size: 16.5px;
-      font-weight: 800;
-      color: var(--text);
-      line-height: 1.4;
-    }
-
-    .exam-sub {
-      margin: 6px 0 0;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .meta-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 14px;
-    }
-
-    .chip {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .card-total {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .btn-go {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 9px 18px;
-      border-radius: 10px;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(140, 29, 53, 0.24);
-      transition: all 0.16s ease;
-    }
-
-    .btn-go:hover {
-      background: var(--primary-dark);
-      transform: translateX(2px);
-    }
-
-    .empty-state {
-      text-align: center;
-      background: #fff;
-      border: 1.5px dashed #d5c7cb;
-      border-radius: var(--radius);
-      padding: 48px 20px;
-      color: var(--text-muted);
-    }
-
-    /* History Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(28, 25, 23, 0.55);
-      backdrop-filter: blur(3px);
-      z-index: 1200;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      background: #fff;
-      width: 100%;
-      max-width: 560px;
-      max-height: 80vh;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .modal-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface-soft);
-    }
-    .modal-header h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--primary-dark); }
-
-    .modal-body {
-      padding: 16px 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .history-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-soft);
-    }
-
-    .history-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .history-score {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--green);
-      white-space: nowrap;
-    }
-
-    /* Footer */
-    footer {
-      background: #fff;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 13px;
-      padding: 24px 20px 40px;
-    }
-
-    /* Scroll to top button */
-    .btn-top-float {
-      position: fixed;
-      right: 22px;
-      bottom: 24px;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(107, 18, 39, 0.32);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 900;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .btn-top-float.show { display: flex; }
-    .btn-top-float:hover { background: var(--primary-dark); transform: translateY(-2px); }
-
+    /* Teacher Test Mode Banner */
     .teacher-mode-bar {
       display: none;
       background: #fef3c7;
@@ -792,35 +209,610 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .teacher-mode-btn:hover { background: #fde68a; }
 
-    @media (max-width: 900px) {
-      .hero-card { width: 100%; }
+    /* Main Container */
+    .page-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    /* Editorial Header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .page-head-text h1 {
+      margin: 0;
+      font-size: clamp(24px, 3.6vw, 36px);
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .page-head-text p {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .page-head-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .head-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .head-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* 2-Row Filter Bar (Matches clean editorial reference) */
+    .filter-panel {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      padding: 18px 0;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-row-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .filter-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      min-width: 66px;
+      flex-shrink: 0;
+    }
+
+    /* Row 1: Grade Tabs (Black active, joined crisp borders) */
+    .grade-tabs {
+      display: inline-flex;
+      align-items: stretch;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .grade-tab {
+      border: none;
+      border-right: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .grade-tab:last-child { border-right: none; }
+    .grade-tab:hover:not(.active) { background: #f1f5f9; }
+    .grade-tab .tab-cnt {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grade-tab.active {
+      background: var(--ink);
+      color: #fff;
+    }
+    .grade-tab.active .tab-cnt {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Search Input */
+    .search-wrap {
+      flex-shrink: 0;
+      width: 280px;
+      max-width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .search-input::placeholder { color: #94a3b8; }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(107, 15, 38, 0.1);
+    }
+
+    /* Row 2: Exam Type Tabs (Burgundy active, auto-disabled when count=0) */
+    .type-tabs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .type-tab {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .type-tab .tab-cnt {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .type-tab:hover:not(.active):not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .type-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }
+    .type-tab.active .tab-cnt {
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .type-tab:disabled {
+      background: #f9fafb;
+      border-color: #eaedf0;
+      color: #9ca3af;
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+    .type-tab:disabled .tab-cnt {
+      color: #cbd5e1;
+    }
+
+    /* Results Meta Bar */
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .results-bar strong { color: var(--primary); }
+
+    /* Exam Card List */
+    .exam-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .exam-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 18px 22px;
+      transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .exam-card:hover,
+    .exam-card:focus-within {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      box-shadow: 0 4px 14px rgba(107, 15, 38, 0.06);
+    }
+
+    .card-row-1 {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .exam-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.42;
+    }
+
+    .card-row-2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .card-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-type {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .tag-source {
+      display: inline-flex;
+      align-items: center;
+      background: #f8fafc;
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3.5px 10px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .tag-meta {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .tag-done {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .tag-draft {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid #fde047;
+      white-space: nowrap;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-open-exam {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .btn-open-exam:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-edit-exam {
+      border: 1px dashed var(--primary-border);
+      background: #fff;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .btn-edit-exam:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .empty-state {
+      text-align: center;
+      background: #fff;
+      border: 1px dashed var(--border-strong);
+      border-radius: 6px;
+      padding: 44px 20px;
+      color: var(--text-muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 1200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+    }
+    .modal-header h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--primary); }
+
+    .modal-close-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .modal-close-btn:hover { background: var(--primary-soft); color: var(--primary); }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-group label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+    }
+    .field-group input, .field-group select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    .field-group input:focus, .field-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(107, 15, 38, 0.12);
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-modal {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-modal-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-modal-primary:hover { background: var(--primary-hover); }
+
+    .history-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .history-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .history-score { font-size: 15px; font-weight: 800; color: var(--green); white-space: nowrap; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 2000;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 22px 20px 36px;
+    }
+
+    .btn-top-float {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(107, 15, 38, 0.28);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 900;
+    }
+    .btn-top-float.show { display: flex; }
+
+    @media (max-width: 820px) {
+      .search-wrap { width: 100%; }
+      .filter-row { align-items: stretch; }
+      .filter-row-left { width: 100%; gap: 10px; }
+      .filter-label { min-width: 100%; }
     }
 
     @media (max-width: 640px) {
-      .header-inner {
-        display: flex;
-        justify-content: space-between;
-        padding: 0 10px;
-        gap: 6px;
-      }
+      .header-inner { display: flex; justify-content: space-between; padding: 0 10px; gap: 6px; }
       .brand > div:not(.brand-mark) { display: none; }
       .brand-mark { width: 34px; height: 34px; font-size: 16px; }
       .nav-tab { padding: 0 11px; height: 32px; font-size: 12.5px; }
       .btn-cart { padding: 0 10px; height: 34px; font-size: 12px; }
-    }
-
-    @media (max-width: 720px) {
-      .stats-row { grid-template-columns: 1fr; margin-top: -22px; }
-      .exam-grid, .exam-grid.two-col { grid-template-columns: 1fr; }
-      .search-box { max-width: none; width: 100%; }
-      .hero { padding: 34px 16px 54px; }
-      .filter-pills { gap: 6px; }
-      .pill { font-size: 12.5px; padding: 6px 11px; }
-      .history-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .page-container { padding: 20px 14px 54px; }
+      .grade-tabs { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+      .grade-tab { justify-content: center; padding: 9px 8px; font-size: 13px; gap: 5px; }
+      .type-tab { font-size: 12.5px; padding: 7px 11px; }
+      .exam-card { padding: 15px 15px; }
+      .exam-title { font-size: 15px; }
+      .card-row-2 { flex-direction: column; align-items: flex-start; }
+      .card-actions { width: 100%; justify-content: flex-end; padding-top: 6px; border-top: 1px dashed var(--border); }
+      .field-row-2 { grid-template-columns: 1fr; }
+      .history-row { flex-direction: column; align-items: stretch; }
       .history-actions { justify-content: space-between; padding-top: 8px; border-top: 1px dashed var(--border); }
-      .btn-top-float { width: 38px; height: 38px; font-size: 16px; right: 12px; bottom: 16px; opacity: 0.92; }
     }
   </style>
 </head>
@@ -828,7 +820,7 @@
 
   <header class="header">
     <div class="header-inner">
-      <a class="brand" href="index.html" onclick="handleBrandTap(event)" title="Bấm 3 lần liên tiếp để bật/tắt chế độ Giáo viên (Test đề)">
+      <a class="brand" href="index.html" onclick="handleBrandTap(event)" title="Bấm 3 lần liên tiếp để bật/tắt chế độ Giáo viên">
         <div class="brand-mark">📐</div>
         <div>
           <span class="brand-name">Lớp Toán Cô Thy</span>
@@ -837,86 +829,78 @@
       </a>
 
       <nav class="main-nav" aria-label="Điều hướng chính">
-        <a class="nav-tab active" href="index.html" onclick="resetToAll(event)">Phòng thi</a>
+        <a class="nav-tab active" href="index.html" onclick="resetFilters(event)">Phòng thi</a>
         <a class="nav-tab" href="bank.html">Ngân hàng</a>
       </nav>
 
       <div class="header-right">
-        <a class="btn-cart" id="home-cart-btn" href="bank.html">
-          🔒 Giáo viên
-        </a>
+        <a class="btn-cart" id="home-cart-btn" href="bank.html">🔒 Giáo viên</a>
       </div>
     </div>
   </header>
 
   <div class="teacher-mode-bar" id="home-teacher-bar">
-    <span>🔧 CHẾ ĐỘ GIÁO VIÊN (TEST ĐỀ) — Xem nhanh đáp án &amp; KHÔNG gửi kết quả về Google Sheets</span>
+    <span>🔧 CHẾ ĐỘ GIÁO VIÊN — Sửa thông tin đề trực tiếp &amp; Test đề không gửi về Google Sheets</span>
     <button class="teacher-mode-btn" onclick="disableTeacherModeHome()">Tắt chế độ Test</button>
   </div>
 
-  <header class="hero" id="top">
-    <div class="hero-inner">
-      <div class="hero-content">
-        <div class="hero-eyebrow">✨ Hệ thống luyện thi trắc nghiệm Toán THPT</div>
-        <h1>Lớp Toán Cô Nguyễn Võ Diễm Thy</h1>
-        <p>Kho đề luyện thi Toán THPT trực tuyến • Tự động chấm điểm &amp; Xem lời giải chi tiết</p>
-        <div class="hero-cta">
-          <a class="btn-hero-primary" href="#kho-de">📝 Vào Phòng thi ngay →</a>
-          <button class="btn-hero-ghost" onclick="openHistoryModal()">🏆 Lịch sử làm bài</button>
+  <main class="page-container" id="kho-de">
+    <section class="page-head">
+      <div class="page-head-text">
+        <h1>Đề thi luyện tập Toán THPT, kèm lời giải chi tiết</h1>
+        <p>Đề Toán các trường, các Sở do <strong>Cô Nguyễn Võ Diễm Thy</strong> tuyển chọn — Tự động chấm điểm &amp; giải chi tiết từng câu.</p>
+      </div>
+      <div class="page-head-actions">
+        <a class="head-pill" href="tel:0937251099">📞 0937 251 099</a>
+        <button class="head-pill" onclick="openHistoryModal()">🏆 Lịch sử (<span id="stat-done">0/0</span>)</button>
+      </div>
+    </section>
+
+    <section class="filter-panel" aria-label="Bộ lọc đề thi">
+      <div class="filter-row">
+        <div class="filter-row-left">
+          <span class="filter-label">LỚP</span>
+          <div class="grade-tabs" id="grade-tabs" role="tablist">
+            <button type="button" class="grade-tab" data-grade="12" onclick="selectGrade(12)">Lớp 12 <span class="tab-cnt" id="cnt-grade-12">0</span></button>
+            <button type="button" class="grade-tab" data-grade="11" onclick="selectGrade(11)">Lớp 11 <span class="tab-cnt" id="cnt-grade-11">0</span></button>
+            <button type="button" class="grade-tab" data-grade="10" onclick="selectGrade(10)">Lớp 10 <span class="tab-cnt" id="cnt-grade-10">0</span></button>
+          </div>
+        </div>
+        <div class="search-wrap">
+          <input type="text" id="search-input" class="search-input" placeholder="Tìm trường, tỉnh" oninput="onSearchInput()" />
         </div>
       </div>
 
-      <div class="hero-card">
-        <div class="hero-card-title">Giáo viên phụ trách</div>
-        <div class="hero-card-name">Cô Nguyễn Võ Diễm Thy</div>
-        <div style="font-size:13px; opacity:0.9;">Hỗ trợ giải đáp &amp; tư vấn học tập</div>
-        <a class="hero-card-phone" href="tel:0937251099">📞 ĐT / Zalo: 0937 251 099</a>
+      <div class="filter-row">
+        <div class="filter-row-left">
+          <span class="filter-label">KÌ THI</span>
+          <div class="type-tabs" id="type-tabs" role="tablist">
+            <button type="button" class="type-tab" data-type="thi-thu" onclick="selectExamType('thi-thu')">Thi thử tốt nghiệp <span class="tab-cnt" id="cnt-type-thi-thu">0</span></button>
+            <button type="button" class="type-tab" data-type="kscl" onclick="selectExamType('kscl')">Khảo sát chất lượng <span class="tab-cnt" id="cnt-type-kscl">0</span></button>
+            <button type="button" class="type-tab" data-type="gk1" onclick="selectExamType('gk1')">Giữa kì I <span class="tab-cnt" id="cnt-type-gk1">0</span></button>
+            <button type="button" class="type-tab" data-type="ck1" onclick="selectExamType('ck1')">Cuối kì I <span class="tab-cnt" id="cnt-type-ck1">0</span></button>
+            <button type="button" class="type-tab" data-type="gk2" onclick="selectExamType('gk2')">Giữa kì II <span class="tab-cnt" id="cnt-type-gk2">0</span></button>
+            <button type="button" class="type-tab" data-type="ck2" onclick="selectExamType('ck2')">Cuối kì II <span class="tab-cnt" id="cnt-type-ck2">0</span></button>
+          </div>
+        </div>
       </div>
-    </div>
-  </header>
+    </section>
 
-  <section class="stats-row">
-    <div class="stat-card">
-      <div class="stat-icon">📚</div>
-      <div>
-        <div class="stat-val" id="stat-total">0</div>
-        <div class="stat-lbl">Tổng số đề luyện tập</div>
-      </div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon" style="background:#dcfce7;color:#15803d;">✅</div>
-      <div>
-        <div class="stat-val" id="stat-done">0</div>
-        <div class="stat-lbl">Số đề bạn đã hoàn thành</div>
-      </div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon" style="background:#fef9c3;color:#a16207;">🏆</div>
-      <div>
-        <div class="stat-val" id="stat-avg">—</div>
-        <div class="stat-lbl">Điểm trung bình cao nhất</div>
-      </div>
-    </div>
-  </section>
-
-  <main class="main" id="kho-de">
-    <div class="toolbar">
-      <div class="filter-pills" id="filter-pills"></div>
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="search-input" placeholder="Tìm theo tên đề, trường, lớp..." oninput="renderCatalog()" />
-      </div>
+    <div class="results-bar">
+      <div id="results-summary">Đang tải danh sách đề thi...</div>
+      <div id="teacher-edit-hint" style="display:none; font-size:12px; color:var(--primary); font-weight:700;">✏️ Đang ở quyền Giáo viên — Bấm "Sửa" trên thẻ đề để chỉnh Lớp / Kì thi / Tỉnh</div>
     </div>
 
-    <div id="catalog-root"></div>
+    <section class="exam-list" id="exam-list"></section>
   </main>
 
   <footer id="footer-info">
-    <strong>Lớp Toán Cô Nguyễn Võ Diễm Thy</strong> • Điện thoại / Zalo: <a href="tel:0937251099" style="color:var(--primary-dark);font-weight:700;text-decoration:none;">0937 251 099</a>
+    <strong>Lớp Toán Cô Nguyễn Võ Diễm Thy</strong> • Điện thoại / Zalo: <a href="tel:0937251099" style="color:var(--primary);font-weight:700;text-decoration:none;">0937 251 099</a>
   </footer>
 
   <button class="btn-top-float" id="btn-top-float" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Lên đầu trang">↑</button>
 
+  <!-- Modal Lịch sử làm bài -->
   <div class="modal-backdrop" id="history-modal" onclick="closeHistoryModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -927,51 +911,85 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101203335"></script>
+  <!-- Modal Giáo viên chỉnh sửa thông tin đề thi -->
+  <div class="modal-backdrop" id="edit-exam-modal" onclick="closeEditExamModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>✏️ Chỉnh sửa thông tin đề thi</h3>
+        <button class="modal-close-btn" onclick="closeEditExamModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="ee-title">Tên đề thi</label>
+          <input type="text" id="ee-title" placeholder="VD: Đề thi thử TN THPT 2026 trường THPT Bãi Cháy – Quảng Ninh" />
+        </div>
+        <div class="field-row-2">
+          <div class="field-group">
+            <label for="ee-grade">Lớp</label>
+            <select id="ee-grade">
+              <option value="12">Lớp 12</option>
+              <option value="11">Lớp 11</option>
+              <option value="10">Lớp 10</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="ee-type">Kì thi</label>
+            <select id="ee-type">
+              <option value="thi-thu">Thi thử tốt nghiệp</option>
+              <option value="kscl">Khảo sát chất lượng</option>
+              <option value="gk1">Giữa kì I</option>
+              <option value="ck1">Cuối kì I</option>
+              <option value="gk2">Giữa kì II</option>
+              <option value="ck2">Cuối kì II</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="field-group">
+            <label for="ee-school">Nguồn đề</label>
+            <input type="text" id="ee-school" list="school-presets" placeholder="VD: Đề Trường, Đề Sở..." />
+            <datalist id="school-presets">
+              <option value="Đề Trường"></option>
+              <option value="Đề Sở"></option>
+              <option value="Đề Cụm"></option>
+              <option value="Đề Ôn tập"></option>
+            </datalist>
+          </div>
+          <div class="field-group">
+            <label for="ee-province">Tỉnh / Thành phố</label>
+            <input type="text" id="ee-province" placeholder="VD: TP.HCM, Hà Nội, Quảng Ninh..." />
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn-modal" onclick="closeEditExamModal()">Hủy</button>
+        <button type="button" class="btn-modal btn-modal-primary" id="btn-save-exam-meta" onclick="saveExamMetaEdit()">💾 Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data/exams-index.js?v=20270101204543"></script>
   <script>
-    const catalog = window.EXAM_CATALOG || [];
-    const buildMeta = window.SITE_META || {};
-    let categoriesList = [];
-    let selectedCategory = 'ALL';
+    const EXAM_META_OVERRIDE_KEY = 'web_luyen_exam_meta_overrides_v1';
+    const EXAM_TYPES = [
+      { key: 'thi-thu', label: 'Thi thử tốt nghiệp' },
+      { key: 'kscl',    label: 'Khảo sát chất lượng' },
+      { key: 'gk1',     label: 'Giữa kì I' },
+      { key: 'ck1',     label: 'Cuối kì I' },
+      { key: 'gk2',     label: 'Giữa kì II' },
+      { key: 'ck2',     label: 'Cuối kì II' }
+    ];
+    const EXAM_TYPE_LABELS = Object.fromEntries(EXAM_TYPES.map(t => [t.key, t.label]));
+
+    let examsIndex = [];
+    let buildMeta = window.SITE_META || {};
+    let selectedGrade = 12;
+    let selectedExamType = '';
+    let editingExamId = '';
     let logoTapCount = 0;
     let logoTapTimer = null;
-
-    function isTeacherModeHome() {
-      const p = new URLSearchParams(window.location.search);
-      if (p.get('test') === '1') {
-        try { sessionStorage.setItem('web_luyen_teacher_mode', '1'); } catch (e) {}
-        return true;
-      }
-      if (window.location.protocol === 'file:' && sessionStorage.getItem('web_luyen_teacher_mode') !== '0') {
-        return true;
-      }
-      return sessionStorage.getItem('web_luyen_teacher_mode') === '1';
-    }
-
-    function updateHomeTeacherBar() {
-      const bar = document.getElementById('home-teacher-bar');
-      if (bar) bar.classList.toggle('show', isTeacherModeHome());
-    }
-
-    function disableTeacherModeHome() {
-      try { sessionStorage.setItem('web_luyen_teacher_mode', '0'); } catch (e) {}
-      updateHomeTeacherBar();
-    }
-
-    function handleBrandTap(e) {
-      if (e) e.preventDefault();
-      logoTapCount++;
-      clearTimeout(logoTapTimer);
-      if (logoTapCount >= 3) {
-        logoTapCount = 0;
-        const next = isTeacherModeHome() ? '0' : '1';
-        try { sessionStorage.setItem('web_luyen_teacher_mode', next); } catch (err) {}
-        updateHomeTeacherBar();
-        return;
-      }
-      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1200);
-      resetToAll(e);
-    }
 
     function removeAccents(str) {
       return String(str || '')
@@ -988,29 +1006,63 @@
         .replace(/"/g, '&quot;');
     }
 
-    function loadHistory() {
-      try {
-        return JSON.parse(localStorage.getItem('web_luyen_history_v1') || '{}');
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function initCategories() {
-      categoriesList = [];
-      catalog.forEach(item => {
-        if (!categoriesList.includes(item.category)) {
-          categoriesList.push(item.category);
-        }
-      });
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
     function isTeacherLoggedIn() {
       try {
         return !!(sessionStorage.getItem('web_luyen_teacher_auth_v1') || localStorage.getItem('web_luyen_teacher_auth_v1'));
-      } catch (e) {
-        return false;
+      } catch (e) { return false; }
+    }
+
+    function isTeacherModeHome() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('test') === '1') {
+        try { sessionStorage.setItem('web_luyen_teacher_mode', '1'); } catch (e) {}
+        return true;
       }
+      if (window.location.protocol === 'file:' && sessionStorage.getItem('web_luyen_teacher_mode') !== '0') {
+        return true;
+      }
+      return sessionStorage.getItem('web_luyen_teacher_mode') === '1';
+    }
+
+    function canEditExams() {
+      return isTeacherLoggedIn() || isTeacherModeHome();
+    }
+
+    function updateHomeTeacherBar() {
+      const bar = document.getElementById('home-teacher-bar');
+      if (bar) bar.classList.toggle('show', isTeacherModeHome());
+      const hint = document.getElementById('teacher-edit-hint');
+      if (hint) hint.style.display = canEditExams() ? 'block' : 'none';
+    }
+
+    function disableTeacherModeHome() {
+      try { sessionStorage.setItem('web_luyen_teacher_mode', '0'); } catch (e) {}
+      updateHomeTeacherBar();
+      renderExamList();
+    }
+
+    function handleBrandTap(e) {
+      if (e) e.preventDefault();
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 3) {
+        logoTapCount = 0;
+        const next = isTeacherModeHome() ? '0' : '1';
+        try { sessionStorage.setItem('web_luyen_teacher_mode', next); } catch (err) {}
+        updateHomeTeacherBar();
+        renderExamList();
+        return;
+      }
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1200);
+      resetFilters(e);
     }
 
     function updateHomeCartBadge() {
@@ -1032,68 +1084,9 @@
       btnEl.innerHTML = `Xuất đề · <span>${count}</span>`;
     }
 
-    function resetToAll(e) {
-      if (e) e.preventDefault();
-      selectedCategory = 'ALL';
-      document.getElementById('search-input').value = '';
-      renderFilters();
-      renderCatalog();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function navSelectCategory(cat, shouldScroll) {
-      selectedCategory = cat;
-      renderFilters();
-      renderCatalog();
-      if (shouldScroll) {
-        const target = document.getElementById('kho-de');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    function navSelectCategoryIdx(idx, shouldScroll) {
-      const cat = categoriesList[idx];
-      if (cat !== undefined) navSelectCategory(cat, shouldScroll);
-    }
-
-    function updateStats() {
-      const history = loadHistory();
-      document.getElementById('stat-total').textContent = catalog.length;
-
-      let doneCount = 0;
-      let scoreSum = 0;
-      let scoreCount = 0;
-      catalog.forEach(item => {
-        const h = history[item.id];
-        if (h) {
-          doneCount++;
-          if (typeof h.bestScore === 'number' && typeof h.maxScore === 'number' && h.maxScore > 0) {
-            scoreSum += (h.bestScore / h.maxScore) * 10;
-            scoreCount++;
-          }
-        }
-      });
-
-      document.getElementById('stat-done').textContent = `${doneCount}/${catalog.length}`;
-      document.getElementById('stat-avg').textContent = scoreCount
-        ? (scoreSum / scoreCount).toFixed(2).replace('.', ',') + '/10'
-        : '—';
-
-      if (buildMeta.updatedAt) {
-        document.getElementById('footer-info').innerHTML =
-          `<strong>Lớp Toán Cô Nguyễn Võ Diễm Thy</strong> • Điện thoại / Zalo: <a href="tel:0937251099" style="color:var(--primary-dark);font-weight:700;text-decoration:none;">0937 251 099</a><br><span style="font-size:12px;">Cập nhật lần cuối: ${escapeHtml(buildMeta.updatedAt)} • Tổng cộng ${catalog.length} đề luyện tập</span>`;
-      }
-    }
-
-    function renderFilters() {
-      const pillsEl = document.getElementById('filter-pills');
-      let html = `<button class="pill ${selectedCategory === 'ALL' ? 'active' : ''}" onclick="navSelectCategory('ALL', false)">Tất cả (${catalog.length})</button>`;
-      categoriesList.forEach((cat, idx) => {
-        const cnt = catalog.filter(x => x.category === cat).length;
-        const activeCls = selectedCategory === cat ? 'active' : '';
-        html += `<button class="pill ${activeCls}" onclick="navSelectCategoryIdx(${idx}, false)">${escapeHtml(cat)} (${cnt})</button>`;
-      });
-      pillsEl.innerHTML = html;
+    function loadHistory() {
+      try { return JSON.parse(localStorage.getItem('web_luyen_history_v1') || '{}'); }
+      catch (e) { return {}; }
     }
 
     function getExamDraft(examId) {
@@ -1110,108 +1103,312 @@
           if (typeof v === 'object') return Object.keys(v).length > 0;
           return false;
         }).length;
-        return count > 0 ? { count, elapsedSeconds: d.elapsedSeconds || 0 } : null;
-      } catch (e) {
-        return null;
+        return count > 0 ? { count } : null;
+      } catch (e) { return null; }
+    }
+
+    function loadExamOverrides() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(EXAM_META_OVERRIDE_KEY) || '{}');
+        return (raw && typeof raw === 'object') ? raw : {};
+      } catch (e) { return {}; }
+    }
+
+    function applyExamOverrides() {
+      const map = loadExamOverrides();
+      examsIndex.forEach(item => {
+        const ov = map[item.id];
+        if (!ov) return;
+        if (ov.title) item.title = ov.title;
+        if ([10, 11, 12].includes(Number(ov.grade))) item.grade = Number(ov.grade);
+        if (EXAM_TYPE_LABELS[ov.examType]) item.examType = ov.examType;
+        if (typeof ov.schoolOrUnit === 'string') item.schoolOrUnit = ov.schoolOrUnit;
+        if (typeof ov.province === 'string') item.province = ov.province;
+      });
+    }
+
+    /* Tự động cập nhật số đếm (count) trên từng nút Lớp và Kì thi mỗi khi dữ liệu thay đổi */
+    function updateFilterCounts() {
+      const gradeCounts = { 12: 0, 11: 0, 10: 0 };
+      examsIndex.forEach(ex => {
+        const g = Number(ex.grade);
+        if (gradeCounts[g] !== undefined) gradeCounts[g]++;
+      });
+
+      [12, 11, 10].forEach(g => {
+        const el = document.getElementById(`cnt-grade-${g}`);
+        if (el) el.textContent = gradeCounts[g];
+      });
+
+      // Ensure selectedGrade has exams if available
+      if (gradeCounts[selectedGrade] === 0) {
+        const firstNonEmpty = [12, 11, 10].find(g => gradeCounts[g] > 0);
+        if (firstNonEmpty) selectedGrade = firstNonEmpty;
+      }
+
+      document.querySelectorAll('#grade-tabs .grade-tab').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.grade) === selectedGrade);
+      });
+
+      // Compute examType counts for the currently selected grade
+      const typeCounts = {};
+      EXAM_TYPES.forEach(t => { typeCounts[t.key] = 0; });
+      examsIndex.forEach(ex => {
+        if (Number(ex.grade) === selectedGrade && typeCounts[ex.examType] !== undefined) {
+          typeCounts[ex.examType]++;
+        }
+      });
+
+      // Auto-pick first non-empty examType when current one is empty or unset
+      if (!selectedExamType || !typeCounts[selectedExamType]) {
+        const firstAvail = EXAM_TYPES.find(t => typeCounts[t.key] > 0);
+        selectedExamType = firstAvail ? firstAvail.key : '';
+      }
+
+      EXAM_TYPES.forEach(t => {
+        const cnt = typeCounts[t.key];
+        const cntEl = document.getElementById(`cnt-type-${t.key}`);
+        if (cntEl) cntEl.textContent = cnt;
+        const btn = document.querySelector(`#type-tabs .type-tab[data-type="${t.key}"]`);
+        if (btn) {
+          btn.disabled = cnt === 0;
+          btn.classList.toggle('active', cnt > 0 && selectedExamType === t.key);
+        }
+      });
+    }
+
+    function selectGrade(grade) {
+      selectedGrade = Number(grade);
+      selectedExamType = ''; // auto-select first available examType for this grade
+      updateFilterCounts();
+      renderExamList();
+    }
+
+    function selectExamType(typeKey) {
+      const btn = document.querySelector(`#type-tabs .type-tab[data-type="${typeKey}"]`);
+      if (btn && btn.disabled) return;
+      selectedExamType = typeKey;
+      updateFilterCounts();
+      renderExamList();
+    }
+
+    function onSearchInput() {
+      renderExamList();
+    }
+
+    function resetFilters(e) {
+      if (e) e.preventDefault();
+      document.getElementById('search-input').value = '';
+      selectedGrade = 12;
+      selectedExamType = '';
+      updateFilterCounts();
+      renderExamList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHeaderStats() {
+      const history = loadHistory();
+      let doneCount = 0;
+      examsIndex.forEach(item => { if (history[item.id]) doneCount++; });
+      const el = document.getElementById('stat-done');
+      if (el) el.textContent = `${doneCount}/${examsIndex.length}`;
+
+      if (buildMeta.updatedAt) {
+        document.getElementById('footer-info').innerHTML =
+          `<strong>Lớp Toán Cô Nguyễn Võ Diễm Thy</strong> • Điện thoại / Zalo: <a href="tel:0937251099" style="color:var(--primary);font-weight:700;text-decoration:none;">0937 251 099</a><br><span style="font-size:12px;">Cập nhật: ${escapeHtml(buildMeta.updatedAt)} • Tổng cộng ${examsIndex.length} đề luyện tập</span>`;
       }
     }
 
-    function renderCatalog() {
-      const root = document.getElementById('catalog-root');
+    function formatSourceTag(item) {
+      const unit = String(item.schoolOrUnit || '').trim();
+      const prov = String(item.province || '').trim();
+      if (unit && prov) return `${unit} · ${prov}`;
+      return unit || prov || 'Đề luyện tập';
+    }
+
+    function renderExamList() {
+      const root = document.getElementById('exam-list');
+      const summaryEl = document.getElementById('results-summary');
       const query = removeAccents(document.getElementById('search-input').value.trim());
       const history = loadHistory();
+      const editable = canEditExams();
 
-      const filtered = catalog.filter(item => {
-        if (selectedCategory !== 'ALL' && item.category !== selectedCategory) return false;
-        if (!query) return true;
-        const hay = removeAccents(`${item.title} ${item.subtitle} ${item.category} ${item.subtag || ''}`);
-        return hay.includes(query);
+      const filtered = examsIndex.filter(item => {
+        if (query) {
+          const hay = removeAccents(`${item.title} ${item.subtitle || ''} ${item.schoolOrUnit || ''} ${item.province || ''} lop ${item.grade} ${EXAM_TYPE_LABELS[item.examType] || ''}`);
+          return hay.includes(query);
+        }
+        if (Number(item.grade) !== selectedGrade) return false;
+        if (selectedExamType && item.examType !== selectedExamType) return false;
+        return true;
       });
+
+      if (query) {
+        summaryEl.innerHTML = `Tìm thấy <strong>${filtered.length}</strong> đề khớp với "<strong>${escapeHtml(document.getElementById('search-input').value.trim())}</strong>"`;
+      } else {
+        const typeLbl = EXAM_TYPE_LABELS[selectedExamType] || 'Tất cả kì thi';
+        summaryEl.innerHTML = `Đang hiển thị <strong>${filtered.length}</strong> đề — <strong>Lớp ${selectedGrade}</strong> · ${escapeHtml(typeLbl)}`;
+      }
 
       if (filtered.length === 0) {
         root.innerHTML = `
           <div class="empty-state">
-            <div style="font-size:36px; margin-bottom:8px;">🔎</div>
-            <strong>Không tìm thấy đề thi nào phù hợp.</strong>
-            <div style="margin-top:6px; font-size:13.5px;">Hãy thử tìm với từ khóa khác hoặc bấm <strong>Tất cả</strong> để xem đầy đủ danh sách đề.</div>
+            <div style="font-size:32px; margin-bottom:8px;">🔎</div>
+            <strong>Không có đề thi nào phù hợp.</strong>
+            <div style="margin-top:6px; font-size:13.5px;">Hãy thử chọn Lớp / Kì thi khác hoặc xóa từ khóa tìm kiếm.</div>
           </div>
         `;
         return;
       }
 
-      const groups = new Map();
-      filtered.forEach(item => {
-        if (!groups.has(item.category)) groups.set(item.category, []);
-        groups.get(item.category).push(item);
-      });
+      root.innerHTML = filtered.map(item => {
+        const h = history[item.id];
+        const draft = getExamDraft(item.id);
+        let statusHtml = '';
+        if (draft) {
+          statusHtml = `<span class="tag-draft">⏳ Đang làm dở (${draft.count}/${item.totalQuestions})</span>`;
+        } else if (h && typeof h.bestScore === 'number') {
+          const s1 = h.bestScore.toFixed(2).replace('.', ',');
+          const s2 = (h.maxScore || 10).toFixed(2).replace('.', ',');
+          statusHtml = `<span class="tag-done">✓ Cao nhất: ${s1}/${s2}đ</span>`;
+        }
 
-      let html = '';
-      groups.forEach((items, cat) => {
-        const gridCls = items.length <= 2 ? 'exam-grid two-col' : 'exam-grid';
-        const cards = items.map(item => {
-          const h = history[item.id];
-          const draft = getExamDraft(item.id);
-          let statusBadge = '';
-          if (draft) {
-            statusBadge = `<span class="tag tag-draft">⏳ Đang làm dở (${draft.count}/${item.totalQuestions})</span>`;
-          } else if (h && typeof h.bestScore === 'number') {
-            const s1 = h.bestScore.toFixed(2).replace('.', ',');
-            const s2 = (h.maxScore || 10).toFixed(2).replace('.', ',');
-            statusBadge = `<span class="tag tag-done">✓ Cao nhất: ${s1}/${s2}đ</span>`;
-          }
-          const ctaText = draft ? 'Tiếp tục làm →' : 'Vào làm bài →';
+        const typeLabel = EXAM_TYPE_LABELS[item.examType] || item.examType;
+        const sourceText = formatSourceTag(item);
+        const btnText = draft ? 'Tiếp tục' : 'Mở đề';
 
-          const chips = [];
-          chips.push(`<span class="chip">⏱ ${item.durationMinutes || 90} phút</span>`);
-          if (item.counts.mc) chips.push(`<span class="chip">${item.counts.mc} Trắc nghiệm</span>`);
-          if (item.counts.tf) chips.push(`<span class="chip">${item.counts.tf} Đúng / Sai</span>`);
-          if (item.counts.sa) chips.push(`<span class="chip">${item.counts.sa} Trả lời ngắn</span>`);
-          if (item.counts.tl) chips.push(`<span class="chip">${item.counts.tl} Tự luận</span>`);
-
-          return `
-            <article class="exam-card">
-              <div>
-                <div class="card-tags">
-                  <span class="tag tag-cat">${escapeHtml(item.category)}</span>
-                  ${item.subtag ? `<span class="tag tag-sub">${escapeHtml(item.subtag)}</span>` : ''}
-                  ${statusBadge}
-                </div>
-                <h3 class="exam-title">${escapeHtml(item.title)}</h3>
-                <div class="exam-sub">${escapeHtml(item.subtitle)}</div>
-                <div class="meta-chips">${chips.join('')}</div>
-              </div>
-              <div class="card-footer">
-                <span class="card-total">Tổng ${item.totalQuestions} câu</span>
-                <a class="btn-go" href="exam.html?id=${encodeURIComponent(item.id)}">${ctaText}</a>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        html += `
-          <section class="category-section">
-            <div class="category-heading">
-              <h2>📘 ${escapeHtml(cat)}</h2>
-              <span class="category-count">${items.length} đề</span>
+        return `
+          <article class="exam-card">
+            <div class="card-row-1">
+              <h2 class="exam-title">${escapeHtml(item.title)}</h2>
+              ${statusHtml}
             </div>
-            <div class="${gridCls}">${cards}</div>
-          </section>
+            <div class="card-row-2">
+              <div class="card-tags">
+                <span class="tag-type">${escapeHtml(typeLabel)}</span>
+                <span class="tag-source">${escapeHtml(sourceText)}</span>
+                ${query ? `<span class="tag-source">Lớp ${item.grade}</span>` : ''}
+                <span class="tag-meta">${item.totalQuestions || 0} câu · ${item.durationMinutes || 90} phút</span>
+              </div>
+              <div class="card-actions">
+                ${editable ? `<button type="button" class="btn-edit-exam" onclick="openEditExamModal('${escapeHtml(item.id)}')">✏️ Sửa</button>` : ''}
+                <a class="btn-open-exam" href="exam.html?id=${encodeURIComponent(item.id)}">${btnText}</a>
+              </div>
+            </div>
+          </article>
         `;
-      });
+      }).join('');
+    }
 
-      root.innerHTML = html;
+    /* ===== TEACHER EXAM METADATA EDITOR ===== */
+    function openEditExamModal(examId) {
+      const item = examsIndex.find(x => x.id === examId);
+      if (!item) return;
+      editingExamId = examId;
+      document.getElementById('ee-title').value = item.title || '';
+      document.getElementById('ee-grade').value = String(item.grade || 12);
+      document.getElementById('ee-type').value = item.examType || 'thi-thu';
+      document.getElementById('ee-school').value = item.schoolOrUnit || '';
+      document.getElementById('ee-province').value = item.province || '';
+      document.getElementById('edit-exam-modal').classList.add('open');
+    }
+
+    function closeEditExamModal() {
+      document.getElementById('edit-exam-modal').classList.remove('open');
+      editingExamId = '';
+    }
+
+    async function saveExamMetaEdit() {
+      const item = examsIndex.find(x => x.id === editingExamId);
+      if (!item) return;
+
+      const newTitle = document.getElementById('ee-title').value.trim();
+      const newGrade = Number(document.getElementById('ee-grade').value);
+      const newType = document.getElementById('ee-type').value;
+      const newSchool = document.getElementById('ee-school').value.trim();
+      const newProv = document.getElementById('ee-province').value.trim();
+
+      if (!newTitle) {
+        alert('Tên đề thi không được để trống!');
+        return;
+      }
+
+      const btn = document.getElementById('btn-save-exam-meta');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang lưu...';
+
+      // 1. Update in memory + localStorage immediately
+      item.title = newTitle;
+      item.grade = newGrade;
+      item.examType = newType;
+      item.schoolOrUnit = newSchool;
+      item.province = newProv;
+
+      try {
+        const map = loadExamOverrides();
+        map[item.id] = { title: newTitle, grade: newGrade, examType: newType, schoolOrUnit: newSchool, province: newProv };
+        localStorage.setItem(EXAM_META_OVERRIDE_KEY, JSON.stringify(map));
+      } catch (e) {}
+
+      // 2. Sync to local background server (saves permanently into exams_meta_overrides.json + rebuilds exams-index.json)
+      let savedToDisk = false;
+      const candidates = [];
+      if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
+        candidates.push(window.location.origin);
+      }
+      if (!candidates.includes('http://127.0.0.1:8765')) {
+        candidates.push('http://127.0.0.1:8765');
+      }
+      for (const base of candidates) {
+        try {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), 8000);
+          const res = await fetch(`${base}/api/update-exam-meta`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              id: item.id,
+              title: newTitle,
+              grade: newGrade,
+              examType: newType,
+              schoolOrUnit: newSchool,
+              province: newProv
+            }),
+            signal: ctrl.signal
+          });
+          clearTimeout(tid);
+          if (res.ok) {
+            const d = await res.json();
+            if (d && d.ok) { savedToDisk = true; break; }
+          }
+        } catch (e) {}
+      }
+
+      btn.disabled = false;
+      btn.textContent = '💾 Lưu thay đổi';
+      closeEditExamModal();
+
+      // Switch filter to the updated exam's grade & type so user sees it right away
+      selectedGrade = newGrade;
+      selectedExamType = newType;
+      updateFilterCounts();
+      renderExamList();
+
+      showToast(savedToDisk
+        ? '✅ Đã lưu thông tin đề thi vào exams-index.json trên máy!'
+        : '✅ Đã cập nhật thông tin đề thi trên trình duyệt này!');
     }
 
     function openHistoryModal() {
       const history = loadHistory();
       const body = document.getElementById('history-modal-body');
-      const doneItems = catalog.filter(item => history[item.id]);
+      const doneItems = examsIndex.filter(item => history[item.id]);
 
       if (doneItems.length === 0) {
         body.innerHTML = `
           <div style="text-align:center; padding:26px 12px; color:var(--text-muted);">
             <div style="font-size:32px; margin-bottom:8px;">📝</div>
-            Bạn chưa hoàn thành đề nào trên trình duyệt này.<br>Hãy chọn một đề ở trang chủ và bấm <strong>Nộp bài</strong> để lưu kết quả!
+            Bạn chưa hoàn thành đề nào trên trình duyệt này.<br>Hãy chọn một đề và bấm <strong>Nộp bài</strong> để lưu kết quả!
           </div>
         `;
       } else {
@@ -1223,11 +1420,11 @@
             <div class="history-row">
               <div style="min-width:0;">
                 <div style="font-weight:700; font-size:14px;">${escapeHtml(item.title)}</div>
-                <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(item.category)} • ${escapeHtml(item.subtitle)}</div>
+                <div style="font-size:12px; color:var(--text-muted);">Lớp ${item.grade} • ${escapeHtml(EXAM_TYPE_LABELS[item.examType] || '')}</div>
               </div>
               <div class="history-actions">
                 <span class="history-score">${s1}/${s2}đ</span>
-                <a class="btn-go" style="padding:6px 12px; font-size:12.5px;" href="exam.html?id=${encodeURIComponent(item.id)}">Làm lại</a>
+                <a class="btn-open-exam" style="padding:5px 11px; font-size:12.5px;" href="exam.html?id=${encodeURIComponent(item.id)}">Làm lại</a>
               </div>
             </div>
           `;
@@ -1240,9 +1437,33 @@
       document.getElementById('history-modal').classList.remove('open');
     }
 
+    async function initIndexPage() {
+      // Prefer fresh exams-index.json over HTTP; fall back to window.EXAMS_INDEX on file://
+      if (window.location.protocol !== 'file:') {
+        try {
+          const res = await fetch('data/exams-index.json?v=20270101204543');
+          if (res.ok) {
+            const arr = await res.json();
+            if (Array.isArray(arr)) examsIndex = arr;
+          }
+        } catch (e) {}
+      }
+      if (examsIndex.length === 0 && Array.isArray(window.EXAMS_INDEX)) {
+        examsIndex = window.EXAMS_INDEX;
+      }
+
+      applyExamOverrides();
+      updateHomeTeacherBar();
+      updateHomeCartBadge();
+      updateHeaderStats();
+      updateFilterCounts();
+      renderExamList();
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeHistoryModal();
+        closeEditExamModal();
       }
     });
 
@@ -1252,17 +1473,14 @@
     });
 
     window.addEventListener('storage', (e) => {
-      if (e.key === 'web_luyen_custom_cart_v1' || e.key === 'web_luyen_teacher_auth_v1') updateHomeCartBadge();
+      if (e.key === 'web_luyen_custom_cart_v1' || e.key === 'web_luyen_teacher_auth_v1') {
+        updateHomeCartBadge();
+        updateHomeTeacherBar();
+        renderExamList();
+      }
     });
 
-    window.addEventListener('DOMContentLoaded', () => {
-      initCategories();
-      updateHomeTeacherBar();
-      updateHomeCartBadge();
-      updateStats();
-      renderFilters();
-      renderCatalog();
-    });
+    window.addEventListener('DOMContentLoaded', initIndexPage);
   </script>
 </body>
 </html>
