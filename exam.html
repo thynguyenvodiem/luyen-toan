@@ -301,11 +301,13 @@
       white-space: nowrap;
       transition: all 0.15s ease;
     }
-    .sec-nav-btn:hover {
+    .sec-nav-btn:hover:not(.active) {
       background: var(--primary-light);
       color: var(--primary-dark);
     }
-    .sec-nav-btn.active {
+    .sec-nav-btn.active,
+    .sec-nav-btn.active:hover,
+    .sec-nav-btn.active:focus {
       background: var(--primary);
       color: #fff;
       box-shadow: 0 2px 6px rgba(140, 29, 53, 0.24);
@@ -696,6 +698,82 @@
       vertical-align: middle;
     }
 
+    /* Interactive Figure Zoom Controls (+ / - / Reset) */
+    .fig-wrapper {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 14px 0;
+      max-width: 100%;
+    }
+    .fig-viewport {
+      flex: 1;
+      min-width: 0;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+      overflow: auto;
+      max-height: 72vh;
+    }
+    .fig-viewport img {
+      max-width: 100%;
+      height: auto;
+      display: inline-block;
+      vertical-align: middle;
+      transition: width 0.16s ease;
+    }
+    .fig-viewport.zoomed img {
+      max-width: none;
+    }
+    .fig-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(79, 11, 28, 0.06);
+    }
+    .fig-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.1s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fig-btn:active:not(:disabled) { transform: scale(0.94); }
+    .fig-btn:disabled {
+      background: #e9dde0;
+      color: #9e8d92;
+      cursor: not-allowed;
+    }
+    .fig-zoom-pct {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1;
+      margin-top: 2px;
+    }
+    @media (hover: hover) {
+      .fig-btn:hover:not(:disabled) { background: var(--primary-dark); }
+    }
+
     .figure-placeholder {
       margin: 12px 0;
       padding: 10px 14px;
@@ -802,9 +880,23 @@
       font-weight: 700;
       cursor: pointer;
       color: var(--text-muted);
+      -webkit-tap-highlight-color: transparent;
     }
-    .tf-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
-    .tf-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    @media (hover: hover) {
+      .tf-btn:hover:not(:disabled):not(.active) {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: var(--primary-light);
+      }
+    }
+    .tf-btn.active,
+    .tf-btn.active:hover,
+    .tf-btn.active:focus,
+    .tf-btn.active:active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
     .tf-btn:disabled { cursor: default; }
 
     .sa-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
@@ -928,14 +1020,21 @@
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
+      color: var(--text);
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
-    .nav-pill:hover { border-color: var(--primary); color: var(--primary); }
-    .nav-pill.answered { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .nav-pill.correct { background: var(--green); border-color: var(--green); color: #fff; }
-    .nav-pill.wrong { background: var(--red); border-color: var(--red); color: #fff; }
-    .nav-pill.partial { background: var(--amber); border-color: var(--amber); color: #fff; }
-    .nav-pill.info { background: var(--blue-info); border-color: var(--blue-info); color: #fff; }
+    @media (hover: hover) {
+      .nav-pill:hover:not(.answered):not(.correct):not(.wrong):not(.partial):not(.info) {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+    }
+    .nav-pill.answered, .nav-pill.answered:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .nav-pill.correct, .nav-pill.correct:hover { background: var(--green); border-color: var(--green); color: #fff; }
+    .nav-pill.wrong, .nav-pill.wrong:hover { background: var(--red); border-color: var(--red); color: #fff; }
+    .nav-pill.partial, .nav-pill.partial:hover { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .nav-pill.info, .nav-pill.info:hover { background: var(--blue-info); border-color: var(--blue-info); color: #fff; }
 
     .legend {
       display: flex;
@@ -1078,6 +1177,10 @@
       .tf-row { flex-direction: column; align-items: stretch; gap: 10px; }
       .tf-btns { justify-content: flex-end; }
       .question-card { padding: 15px; }
+      .fig-wrapper { gap: 6px; }
+      .fig-viewport { padding: 10px; }
+      .fig-controls { padding: 4px; gap: 5px; }
+      .fig-btn { width: 32px; height: 32px; font-size: 16px; }
       .result-banner { padding: 18px 16px; }
       .score-big { font-size: 26px; }
       .sa-input { width: 100%; }
@@ -1237,7 +1340,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101175023"></script>
+  <script src="data/catalog.js?v=20270101181315"></script>
   <script>
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyayBmsOYyLdaCYwOvwyJDlpnAQSRy88Ldq8e18UFK-UXefYi9NTT0YyQtYNNFCKcYD/exec";
     let currentExam = null;
@@ -1555,6 +1658,107 @@
       }
     }
 
+    function enhanceFigures(container) {
+      if (!container) return;
+      container.querySelectorAll('figure.tikz-figure').forEach(fig => {
+        if (fig.dataset.enhanced === '1') return;
+        const img = fig.querySelector('img');
+        if (!img) return;
+        fig.dataset.enhanced = '1';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'fig-wrapper';
+
+        const viewport = document.createElement('div');
+        viewport.className = 'fig-viewport';
+        viewport.appendChild(img);
+
+        const controls = document.createElement('div');
+        controls.className = 'fig-controls';
+
+        const btnPlus = document.createElement('button');
+        btnPlus.type = 'button';
+        btnPlus.className = 'fig-btn';
+        btnPlus.title = 'Phóng to hình';
+        btnPlus.setAttribute('aria-label', 'Phóng to hình');
+        btnPlus.textContent = '+';
+
+        const btnMinus = document.createElement('button');
+        btnMinus.type = 'button';
+        btnMinus.className = 'fig-btn';
+        btnMinus.title = 'Thu nhỏ hình';
+        btnMinus.setAttribute('aria-label', 'Thu nhỏ hình');
+        btnMinus.textContent = '−';
+
+        const btnReset = document.createElement('button');
+        btnReset.type = 'button';
+        btnReset.className = 'fig-btn';
+        btnReset.title = 'Kích thước gốc';
+        btnReset.setAttribute('aria-label', 'Kích thước gốc');
+        btnReset.textContent = '↺';
+
+        const pctLabel = document.createElement('span');
+        pctLabel.className = 'fig-zoom-pct';
+        pctLabel.textContent = '100%';
+
+        let scale = 1.0;
+        let baseWidth = 0;
+
+        function getBaseWidth() {
+          if (baseWidth > 0) return baseWidth;
+          const rectW = img.getBoundingClientRect().width;
+          if (rectW > 20) {
+            baseWidth = rectW;
+            return baseWidth;
+          }
+          if (img.naturalWidth > 20) {
+            baseWidth = Math.min(img.naturalWidth, viewport.clientWidth - 28 || img.naturalWidth);
+            return baseWidth;
+          }
+          return 260;
+        }
+
+        function applyZoom() {
+          const pct = Math.round(scale * 100);
+          pctLabel.textContent = pct + '%';
+          if (Math.abs(scale - 1.0) < 0.01) {
+            viewport.classList.remove('zoomed');
+            img.style.width = '';
+          } else {
+            const bw = getBaseWidth();
+            viewport.classList.add('zoomed');
+            img.style.width = Math.round(bw * scale) + 'px';
+          }
+          btnPlus.disabled = scale >= 2.2;
+          btnMinus.disabled = scale <= 0.6;
+          btnReset.disabled = Math.abs(scale - 1.0) < 0.01;
+        }
+
+        btnPlus.addEventListener('click', () => {
+          scale = Math.min(2.2, Math.round((scale + 0.2) * 10) / 10);
+          applyZoom();
+        });
+        btnMinus.addEventListener('click', () => {
+          scale = Math.max(0.6, Math.round((scale - 0.2) * 10) / 10);
+          applyZoom();
+        });
+        btnReset.addEventListener('click', () => {
+          scale = 1.0;
+          applyZoom();
+        });
+
+        applyZoom();
+        controls.appendChild(btnPlus);
+        controls.appendChild(btnMinus);
+        controls.appendChild(btnReset);
+        controls.appendChild(pctLabel);
+
+        wrapper.appendChild(viewport);
+        wrapper.appendChild(controls);
+        fig.replaceWith(wrapper);
+      });
+    }
+
     function renderQuiz() {
       const container = document.getElementById('quiz-container');
       let htmlParts = [];
@@ -1681,6 +1885,7 @@
       });
 
       container.innerHTML = htmlParts.join('');
+      enhanceFigures(container);
       renderKaTeX(container);
       renderSectionBar();
       renderNavigation();
@@ -2042,7 +2247,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = `data/${safeId}.js?v=20270101175023`;
+      script.src = `data/${safeId}.js?v=20270101181315`;
       script.onload = () => {
         if (!window.EXAM_DATA) {
           showLoadError('File dữ liệu đề thi không hợp lệ.');

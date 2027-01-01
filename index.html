@@ -449,13 +449,15 @@
       transition: all 0.16s ease;
     }
 
-    .pill:hover {
+    .pill:hover:not(.active) {
       border-color: var(--primary);
       color: var(--primary);
       background: var(--primary-light);
     }
 
-    .pill.active {
+    .pill.active,
+    .pill.active:hover,
+    .pill.active:focus {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
@@ -893,7 +895,7 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101175023"></script>
+  <script src="data/catalog.js?v=20270101181315"></script>
   <script>
     const catalog = window.EXAM_CATALOG || [];
     const buildMeta = window.SITE_META || {};
