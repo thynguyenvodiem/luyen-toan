@@ -309,6 +309,7 @@
       color: #fff;
       box-shadow: 0 2px 6px rgba(194, 89, 52, 0.24);
     }
+    .sec-short { display: none; }
 
     .sec-nav-tools {
       display: flex;
@@ -362,6 +363,166 @@
       grid-template-columns: minmax(0, 1fr) 296px;
       gap: 24px;
       align-items: start;
+    }
+
+    .main-col {
+      min-width: 0;
+      width: 100%;
+    }
+
+    /* Mobile-only clear exam title banner (replaces cramped topbar brand on phones) */
+    .exam-mobile-header {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .exam-mobile-header h1 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--primary-deeper);
+      line-height: 1.35;
+    }
+    .exam-mobile-header p {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Student Info Card */
+    .student-card {
+      background: var(--surface);
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      max-width: 100%;
+    }
+    .student-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .student-card-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .student-card-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .student-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr 1.2fr;
+      gap: 10px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .field-group label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .field-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #d6ccc6;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(194, 89, 52, 0.14);
+    }
+    .field-input:disabled {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Submit Info Modal */
+    .submit-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.58);
+      backdrop-filter: blur(3px);
+      z-index: 1300;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .submit-modal-backdrop.open { display: flex; }
+    .submit-modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.24);
+    }
+    .submit-modal-card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .submit-modal-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .submit-modal-err {
+      display: none;
+      color: var(--red);
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .submit-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
     }
 
     .result-banner {
@@ -438,6 +599,8 @@
       margin-bottom: 16px;
       box-shadow: var(--shadow);
       scroll-margin-top: calc(var(--total-nav-h) + 18px);
+      min-width: 0;
+      max-width: 100%;
     }
     .question-card.status-correct { border-color: var(--green-border); }
     .question-card.status-wrong { border-color: var(--red-border); }
@@ -811,12 +974,17 @@
       right: 0;
       background: rgba(255, 255, 255, 0.98);
       border-top: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
       z-index: 1000;
       gap: 8px;
       align-items: center;
       justify-content: space-between;
       box-shadow: 0 -4px 14px rgba(67, 20, 7, 0.08);
+    }
+    .mobile-bar .btn {
+      white-space: nowrap;
+      font-size: 13px;
+      padding: 9px 10px;
     }
 
     .drawer-backdrop {
@@ -853,20 +1021,37 @@
     .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 
     @media (max-width: 960px) {
-      .layout { grid-template-columns: 1fr; padding: 0 14px; }
+      .layout { grid-template-columns: minmax(0, 1fr); padding: 0 12px; }
       .sidebar { display: none; }
       .mobile-bar { display: flex; }
       .topbar { padding: 0 12px; }
       .topbar .desktop-only { display: none; }
-      .btn-top-float { bottom: 72px; right: 14px; }
+      .btn-top-float { bottom: 72px; right: 12px; width: 40px; height: 40px; font-size: 16px; }
     }
     @media (max-width: 640px) {
+      .topbar .brand { display: none; }
+      .exam-mobile-header { display: block; }
+      .student-grid { grid-template-columns: 1fr; }
+      .switcher-menu {
+        position: fixed;
+        top: calc(var(--header-h) + 6px);
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: none;
+      }
+      .section-navbar-inner { padding: 0 12px; }
+      .sec-full { display: none; }
+      .sec-short { display: inline; }
+      .sec-nav-btn { font-size: 12px; padding: 5px 10px; }
+      .sec-nav-tools { display: none; }
       .mc-grid { grid-template-columns: 1fr; }
-      .tf-row { flex-direction: column; align-items: stretch; }
+      .tf-row { flex-direction: column; align-items: stretch; gap: 10px; }
       .tf-btns { justify-content: flex-end; }
-      .question-card { padding: 16px; }
+      .question-card { padding: 15px; }
+      .result-banner { padding: 18px 16px; }
+      .score-big { font-size: 26px; }
       .sa-input { width: 100%; }
-      .sec-nav-tools .desktop-only { display: none; }
     }
   </style>
 </head>
@@ -906,11 +1091,38 @@
 
   <main class="layout" id="main-layout">
     <section class="main-col">
+      <div class="exam-mobile-header" id="exam-mobile-header">
+        <h1 id="mob-exam-title">Đang tải đề...</h1>
+        <p id="mob-exam-subtitle"></p>
+      </div>
+
+      <div class="student-card" id="student-card">
+        <div class="student-card-head">
+          <div class="student-card-title">👤 Thông tin học sinh</div>
+          <span class="student-card-hint">Tự động lưu cho các lần làm bài sau</span>
+        </div>
+        <div class="student-grid">
+          <div class="field-group">
+            <label for="stu-name">Họ và tên <span style="color:var(--red);">*</span></label>
+            <input id="stu-name" type="text" class="field-input" placeholder="Ví dụ: Nguyễn Văn An" oninput="saveStudentField()" />
+          </div>
+          <div class="field-group">
+            <label for="stu-class">Lớp <span style="color:var(--red);">*</span></label>
+            <input id="stu-class" type="text" class="field-input" placeholder="Ví dụ: 12A1" oninput="saveStudentField()" />
+          </div>
+          <div class="field-group">
+            <label for="stu-email">Email</label>
+            <input id="stu-email" type="email" class="field-input" placeholder="hocsinh@gmail.com" oninput="saveStudentField()" />
+          </div>
+        </div>
+      </div>
+
       <div class="result-banner" id="result-banner">
         <div class="result-top">
           <div>
             <div class="score-big" id="score-total">0,00 / 10 điểm</div>
             <div class="score-sub" id="score-summary"></div>
+            <div class="sync-badge" id="sync-status" style="display:none;"></div>
           </div>
           <div class="result-controls">
             <button class="btn btn-glass" id="toggle-all-sol-btn" onclick="toggleAllSolutions()">📖 Mở tất cả lời giải</button>
@@ -950,9 +1162,35 @@
   <button class="btn-top-float" id="btn-top-float" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Lên đầu trang">↑</button>
 
   <div class="mobile-bar">
-    <button class="btn btn-outline" onclick="openDrawer()" style="flex:1;">☰ Câu hỏi (<span id="mob-progress">0/0</span>)</button>
-    <button class="btn btn-outline" onclick="resetExam()">↻ Làm lại</button>
-    <button class="btn btn-primary" id="mob-submit-btn" onclick="submitExam()" style="flex:1.2;">✓ Nộp bài</button>
+    <button class="btn btn-outline" onclick="openDrawer()" style="flex:1;">☰ Câu (<span id="mob-progress">0/0</span>)</button>
+    <button class="btn btn-outline" onclick="resetExam()">↻ Lại</button>
+    <button class="btn btn-primary" id="mob-submit-btn" onclick="submitExam()" style="flex:1.15;">✓ Nộp bài</button>
+  </div>
+
+  <div class="submit-modal-backdrop" id="submit-modal" onclick="closeSubmitModal()">
+    <div class="submit-modal-card" onclick="event.stopPropagation()">
+      <h3>👤 Nhập thông tin để nộp bài</h3>
+      <p class="submit-modal-desc" id="submit-modal-desc">Điền Họ tên và Lớp để ghi nhận kết quả làm bài của em.</p>
+      <div class="submit-modal-err" id="submit-modal-err"></div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div class="field-group">
+          <label for="m-stu-name">Họ và tên <span style="color:var(--red);">*</span></label>
+          <input id="m-stu-name" type="text" class="field-input" placeholder="Ví dụ: Nguyễn Văn An" />
+        </div>
+        <div class="field-group">
+          <label for="m-stu-class">Lớp <span style="color:var(--red);">*</span></label>
+          <input id="m-stu-class" type="text" class="field-input" placeholder="Ví dụ: 12A1" />
+        </div>
+        <div class="field-group">
+          <label for="m-stu-email">Email (tùy chọn)</label>
+          <input id="m-stu-email" type="email" class="field-input" placeholder="hocsinh@gmail.com" />
+        </div>
+      </div>
+      <div class="submit-modal-actions">
+        <button class="btn btn-outline" onclick="closeSubmitModal()">Hủy</button>
+        <button class="btn btn-primary" onclick="confirmSubmitModal()">✓ Xác nhận nộp bài</button>
+      </div>
+    </div>
   </div>
 
   <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeDrawer()">
@@ -965,8 +1203,9 @@
     </div>
   </div>
 
-  <script src="data/catalog.js?v=20270101165346"></script>
+  <script src="data/catalog.js?v=20270101170213"></script>
   <script>
+    const GOOGLE_SHEET_URL = "";
     let currentExam = null;
     let questionsData = [];
     let userAnswers = {};
@@ -979,25 +1218,59 @@
     const SECTION_META = {
       1: {
         short: "Phần I · Trắc nghiệm",
+        mini: "Phần I",
         title: "Phần I. Trắc nghiệm nhiều phương án lựa chọn",
         desc: "Chọn 1 phương án đúng (A, B, C hoặc D). Mỗi câu đúng được 0,25 điểm."
       },
       2: {
         short: "Phần II · Đúng / Sai",
+        mini: "Phần II",
         title: "Phần II. Trắc nghiệm Đúng / Sai",
         desc: "Chọn Đúng hoặc Sai cho từng ý a, b, c, d. Đúng 1 ý: 0,1đ • 2 ý: 0,25đ • 3 ý: 0,5đ • 4 ý: 1,0đ."
       },
       3: {
         short: "Phần III · Trả lời ngắn",
+        mini: "Phần III",
         title: "Phần III. Trắc nghiệm trả lời ngắn",
         desc: "Nhập kết quả số (chấp nhận cả dấu phẩy và dấu chấm). Mỗi câu đúng được 0,5 điểm."
       },
       4: {
         short: "Phần IV · Tự luận",
+        mini: "Phần IV",
         title: "Phần IV. Tự luận",
         desc: "Bạn có thể ghi nháp hướng giải; sau khi nộp bài hãy mở lời giải chi tiết để tự đối chiếu."
       }
     };
+
+    function loadStudentInfo() {
+      try {
+        const info = JSON.parse(localStorage.getItem('web_luyen_student_v1') || '{}');
+        if (document.getElementById('stu-name')) document.getElementById('stu-name').value = info.name || '';
+        if (document.getElementById('stu-class')) document.getElementById('stu-class').value = info.cls || '';
+        if (document.getElementById('stu-email')) document.getElementById('stu-email').value = info.email || '';
+      } catch (e) {}
+    }
+
+    function getStudentInfo() {
+      return {
+        name: (document.getElementById('stu-name')?.value || '').trim(),
+        cls: (document.getElementById('stu-class')?.value || '').trim(),
+        email: (document.getElementById('stu-email')?.value || '').trim()
+      };
+    }
+
+    function saveStudentField() {
+      try {
+        localStorage.setItem('web_luyen_student_v1', JSON.stringify(getStudentInfo()));
+      } catch (e) {}
+    }
+
+    function setStudentInputsDisabled(disabled) {
+      ['stu-name', 'stu-class', 'stu-email'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = disabled;
+      });
+    }
 
     function escapeHtml(str) {
       return String(str || '')
@@ -1067,7 +1340,7 @@
       bar.innerHTML = presentSections.map(sec => {
         const cnt = questionsData.filter(q => q.section === sec).length;
         const activeCls = sec === activeSection ? 'active' : '';
-        return `<button class="sec-nav-btn ${activeCls}" id="sec-pill-${sec}" onclick="jumpToSection(${sec})">${SECTION_META[sec].short} (${cnt})</button>`;
+        return `<button class="sec-nav-btn ${activeCls}" id="sec-pill-${sec}" onclick="jumpToSection(${sec})"><span class="sec-full">${SECTION_META[sec].short}</span><span class="sec-short">${SECTION_META[sec].mini}</span> (${cnt})</button>`;
       }).join('');
 
       const hasTL = presentSections.includes(4);
@@ -1436,20 +1709,101 @@
       } catch (e) {}
     }
 
+    function openSubmitModal(doneCount, totalCount) {
+      const info = getStudentInfo();
+      document.getElementById('m-stu-name').value = info.name;
+      document.getElementById('m-stu-class').value = info.cls;
+      document.getElementById('m-stu-email').value = info.email;
+      const errEl = document.getElementById('submit-modal-err');
+      errEl.style.display = 'none';
+      const note = doneCount < totalCount
+        ? `Em mới làm ${doneCount}/${totalCount} câu trắc nghiệm. Điền Họ tên và Lớp bên dưới để nộp bài:`
+        : `Em đã hoàn thành ${doneCount}/${totalCount} câu. Điền Họ tên và Lớp bên dưới để nộp bài:`;
+      document.getElementById('submit-modal-desc').textContent = note;
+      document.getElementById('submit-modal').classList.add('open');
+      setTimeout(() => {
+        const target = !info.name ? 'm-stu-name' : 'm-stu-class';
+        document.getElementById(target)?.focus();
+      }, 60);
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.remove('open');
+    }
+
+    function confirmSubmitModal() {
+      const name = document.getElementById('m-stu-name').value.trim();
+      const cls = document.getElementById('m-stu-class').value.trim();
+      const email = document.getElementById('m-stu-email').value.trim();
+      const errEl = document.getElementById('submit-modal-err');
+
+      if (!name || !cls) {
+        errEl.textContent = 'Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi nộp bài.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      document.getElementById('stu-name').value = name;
+      document.getElementById('stu-class').value = cls;
+      document.getElementById('stu-email').value = email;
+      saveStudentField();
+      closeSubmitModal();
+      finalizeSubmission();
+    }
+
+    function sendResultToGoogleSheet(payload) {
+      const syncEl = document.getElementById('sync-status');
+      if (!syncEl) return;
+
+      if (!GOOGLE_SHEET_URL) {
+        syncEl.style.display = 'inline-flex';
+        syncEl.textContent = '💾 Kết quả đã được lưu trên thiết bị của em.';
+        return;
+      }
+
+      syncEl.style.display = 'inline-flex';
+      syncEl.textContent = '☁️ Đang gửi kết quả về bảng điểm của Cô Nguyễn Võ Diễm Thy...';
+
+      fetch(GOOGLE_SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+        .then(() => {
+          syncEl.textContent = '✅ Đã gửi kết quả thành công về bảng điểm của Cô Nguyễn Võ Diễm Thy!';
+        })
+        .catch(() => {
+          syncEl.textContent = '⚠️ Chưa gửi được qua mạng (kiểm tra kết nối Internet). Điểm vẫn được lưu trên máy.';
+        });
+    }
+
     function submitExam() {
       if (isSubmitted) return;
       const autoQs = questionsData.map((q, i) => ({ q, i })).filter(x => x.q.type !== 'tl');
       let done = 0;
       autoQs.forEach(x => { if (isQuestionAnswered(x.i)) done++; });
 
+      const info = getStudentInfo();
+      if (!info.name || !info.cls) {
+        openSubmitModal(done, autoQs.length);
+        return;
+      }
+
       if (done < autoQs.length) {
         const ok = confirm(`Bạn mới hoàn thành ${done}/${autoQs.length} câu trắc nghiệm. Bạn có chắc muốn nộp bài ngay không?`);
         if (!ok) return;
       }
 
+      finalizeSubmission();
+    }
+
+    function finalizeSubmission() {
+      if (isSubmitted) return;
       isSubmitted = true;
       allSolutionsOpen = false;
       clearInterval(timerInterval);
+      setStudentInputsDisabled(true);
 
       let totalScore = 0, maxTotalScore = 0;
       let mcRight = 0, mcTotal = 0, mcScore = 0;
@@ -1474,11 +1828,14 @@
 
       saveHistory(totalScore, maxTotalScore);
 
+      const info = getStudentInfo();
       const fmt = (n) => n.toFixed(2).replace('.', ',');
       const tlNote = tlTotal > 0 ? ` (chưa tính ${tlTotal} câu tự luận)` : '';
+      const stuLabel = info.name ? `👤 ${info.name}${info.cls ? ' • Lớp ' + info.cls : ''}${info.email ? ' • ' + info.email : ''} — ` : '';
+
       document.getElementById('score-total').textContent = `${fmt(totalScore)} / ${fmt(maxTotalScore)} điểm`;
       document.getElementById('score-summary').textContent =
-        `Thời gian làm bài: ${formatTime(elapsedSeconds)}${tlNote} • Bấm "Xem lời giải chi tiết" ở từng câu bên dưới.`;
+        `${stuLabel}Thời gian làm bài: ${formatTime(elapsedSeconds)}${tlNote}`;
 
       let breakdown = '';
       if (mcTotal) breakdown += `<div class="result-card">Phần I (Trắc nghiệm)<strong>${mcRight}/${mcTotal} câu đúng (${fmt(mcScore)}đ)</strong></div>`;
@@ -1496,6 +1853,26 @@
         navSolBtn.textContent = '📖 Mở tất cả lời giải';
       }
 
+      const now = new Date();
+      const pad = (v) => String(v).padStart(2, '0');
+      const tsStr = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+      sendResultToGoogleSheet({
+        submittedAt: tsStr,
+        studentName: info.name,
+        studentClass: info.cls,
+        studentEmail: info.email,
+        category: currentExam ? currentExam.category : '',
+        examId: currentExam ? currentExam.id : '',
+        examTitle: currentExam ? currentExam.title : '',
+        totalScore: Number(totalScore.toFixed(2)),
+        maxScore: Number(maxTotalScore.toFixed(2)),
+        mcDetail: mcTotal ? `${mcRight}/${mcTotal} (${fmt(mcScore)}đ)` : '',
+        tfDetail: tfTotal ? `${tfRightItems}/${tfTotal * 4} ý (${fmt(tfScore)}đ)` : '',
+        saDetail: saTotal ? `${saRight}/${saTotal} (${fmt(saScore)}đ)` : '',
+        duration: formatTime(elapsedSeconds)
+      });
+
       renderQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1508,7 +1885,10 @@
       userAnswers = {};
       isSubmitted = false;
       allSolutionsOpen = false;
+      setStudentInputsDisabled(false);
       document.getElementById('result-banner').classList.remove('show');
+      const syncEl = document.getElementById('sync-status');
+      if (syncEl) syncEl.style.display = 'none';
       document.getElementById('toggle-all-sol-btn').textContent = '📖 Mở tất cả lời giải';
       const navSolBtn = document.getElementById('nav-toggle-sol-btn');
       if (navSolBtn) navSolBtn.style.display = 'none';
@@ -1545,6 +1925,7 @@
       const safeId = rawId.replace(/[^a-zA-Z0-9_-]/g, '');
 
       renderSwitcher(safeId);
+      loadStudentInfo();
 
       if (!safeId) {
         showLoadError('Đường dẫn chưa có mã đề thi. Vui lòng chọn đề từ trang chủ.');
@@ -1552,7 +1933,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = `data/${safeId}.js?v=20270101165346`;
+      script.src = `data/${safeId}.js?v=20270101170213`;
       script.onload = () => {
         if (!window.EXAM_DATA) {
           showLoadError('File dữ liệu đề thi không hợp lệ.');
@@ -1560,10 +1941,12 @@
         }
         currentExam = window.EXAM_DATA;
         questionsData = currentExam.questions || [];
+        const fullSub = `${currentExam.category}${currentExam.subtag ? ' • ' + currentExam.subtag : ''} • ${currentExam.subtitle}`;
         document.title = `${currentExam.title} - Cô Nguyễn Võ Diễm Thy`;
         document.getElementById('exam-title').textContent = currentExam.title;
-        document.getElementById('exam-subtitle').textContent =
-          `${currentExam.category}${currentExam.subtag ? ' • ' + currentExam.subtag : ''} • ${currentExam.subtitle}`;
+        document.getElementById('exam-subtitle').textContent = fullSub;
+        document.getElementById('mob-exam-title').textContent = currentExam.title;
+        document.getElementById('mob-exam-subtitle').textContent = fullSub;
         renderQuiz();
         startTimer();
       };
@@ -1596,6 +1979,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeDrawer();
+        closeSubmitModal();
         const m = document.getElementById('switcher-menu');
         if (m) m.classList.remove('open');
       }
