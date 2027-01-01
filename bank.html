@@ -897,6 +897,50 @@
       background: #2563eb;
       color: #fff;
     }
+    .btn-mathtype {
+      border: 1.5px solid #0f766e;
+      background: #f0fdfa;
+      color: #0f766e;
+      font-weight: 700;
+    }
+    .btn-mathtype:hover:not(:disabled) {
+      background: #0f766e;
+      color: #fff;
+    }
+    .ico { width: 15px; height: 15px; display: inline-block; vertical-align: -2.5px; flex-shrink: 0; }
+    .ico-sm { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; flex-shrink: 0; }
+    .ico-lg { width: 28px; height: 28px; color: var(--text-light); margin-bottom: 8px; display: inline-block; }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #94a3b8;
+      margin-right: 6px;
+      vertical-align: 0;
+      flex-shrink: 0;
+    }
+    .status-dot.on {
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+    .tree-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .tree-lbl svg {
+      color: var(--text-muted);
+    }
+    .tree-node-btn.active .tree-lbl svg {
+      color: var(--primary);
+    }
+    .q-classify-path, .q-classify-topic {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     .btn-tex {
       border: 1.5px solid var(--primary-border);
       background: var(--primary-soft);
@@ -1206,7 +1250,9 @@
   <header class="header">
     <div class="header-inner">
       <a class="brand" href="index.html">
-        <div class="brand-mark">📐</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6H6l6 6-6 6h12"/></svg>
+        </div>
         <div>
           <span class="brand-name">Lớp Toán Cô Thy</span>
           <span class="brand-sub">Nguyễn Võ Diễm Thy</span>
@@ -1219,13 +1265,13 @@
       </nav>
 
       <div class="header-right" id="header-right-guest">
-        <span class="btn-cart" style="cursor:default; pointer-events:none;">🔒 Giáo viên</span>
+        <span class="btn-cart" style="cursor:default; pointer-events:none;"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Giáo viên</span>
       </div>
       <div class="header-right" id="header-right-auth" style="display:none;">
         <button class="btn-cart" id="cart-btn" onclick="openCartModal()">
           Xuất đề · <span id="cart-count">0</span>
         </button>
-        <button class="btn-logout" onclick="logoutTeacher()" title="Đăng xuất tài khoản giáo viên" aria-label="Đăng xuất">🚪 <span class="logout-txt">Đăng xuất</span></button>
+        <button class="btn-logout" onclick="logoutTeacher()" title="Đăng xuất tài khoản giáo viên" aria-label="Đăng xuất"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> <span class="logout-txt">Đăng xuất</span></button>
       </div>
     </div>
   </header>
@@ -1233,9 +1279,9 @@
   <!-- Màn hình đăng nhập dành riêng cho Giáo viên -->
   <section class="login-gate" id="login-gate">
     <div class="login-card">
-      <div class="login-icon">🔐</div>
+      <div class="login-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
       <h1>Đăng nhập Ngân hàng đề</h1>
-      <p class="login-sub">Khu vực quản lý câu hỏi &amp; xuất đề PDF dành riêng cho <strong>Cô Nguyễn Võ Diễm Thy</strong>.<br>Học sinh không cần đăng nhập — vào mục <strong>Phòng thi</strong> để làm bài.</p>
+      <p class="login-sub">Khu vực quản lý câu hỏi &amp; xuất đề in dành riêng cho <strong>Cô Nguyễn Võ Diễm Thy</strong>.<br>Học sinh không cần đăng nhập — vào mục <strong>Phòng thi</strong> để làm bài.</p>
       <form class="login-form" onsubmit="handleTeacherLogin(event)">
         <div class="pdf-field">
           <label for="login-id">Tên đăng nhập (ID)</label>
@@ -1247,7 +1293,7 @@
           <label for="login-pass">Mật khẩu</label>
           <div class="login-input-wrap">
             <input type="password" id="login-pass" autocomplete="current-password" placeholder="Nhập mật khẩu..." style="padding-right:38px;" required />
-            <button type="button" class="btn-eye" onclick="togglePassVis()" title="Hiện/ẩn mật khẩu">👁</button>
+            <button type="button" class="btn-eye" onclick="togglePassVis()" title="Hiện/ẩn mật khẩu" aria-label="Hiện/ẩn mật khẩu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
           </div>
         </div>
         <label class="login-remember">
@@ -1255,7 +1301,7 @@
           <span>Ghi nhớ đăng nhập trên máy này</span>
         </label>
         <div class="login-err" id="login-error"></div>
-        <button type="submit" class="btn btn-primary" id="btn-login-submit" style="width:100%; padding:11px; font-size:14px;">🔐 Đăng nhập Ngân hàng</button>
+        <button type="submit" class="btn btn-primary" id="btn-login-submit" style="width:100%; padding:11px; font-size:14px;">Đăng nhập Ngân hàng</button>
       </form>
       <a class="login-back" href="index.html">← Quay lại Phòng thi học sinh</a>
     </div>
@@ -1270,7 +1316,7 @@
         </div>
 
         <div class="search-wrap">
-          <span class="search-ico">🔍</span>
+          <span class="search-ico" aria-hidden="true"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
           <input type="text" id="bank-search" placeholder="Tìm chương, bài, dạng, tên đề..." oninput="onBankSearch()" />
         </div>
 
@@ -1285,7 +1331,7 @@
               <div class="bank-sub" id="bank-subtitle">Đang tải ngân hàng câu hỏi...</div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button class="btn btn-primary" id="btn-quick-full-pdf" style="display:none;" onclick="openQuickFullExamPdf()">📑 Xuất nguyên đề này</button>
+              <button class="btn btn-primary" id="btn-quick-full-pdf" style="display:none;" onclick="openQuickFullExamPdf()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Xuất nguyên đề này</button>
               <button class="btn" onclick="addCurrentPageToCart()">+ Thêm trang này vào đề</button>
             </div>
           </div>
@@ -1316,19 +1362,19 @@
     <strong>Lớp Toán Cô Nguyễn Võ Diễm Thy</strong> • ĐT / Zalo: <a href="tel:0937251099" style="color:var(--primary);font-weight:700;text-decoration:none;">0937 251 099</a>
   </footer>
 
-  <!-- Modal Xuất đề (PDF · Word · LaTeX + chọn file main mẫu) -->
+  <!-- Modal Xuất đề (PDF · Word Equation · Word MathType · LaTeX + chọn file main mẫu) -->
   <div class="modal-backdrop" id="cart-modal" onclick="closeCartModal()">
-    <div class="modal-card" style="max-width:740px;" onclick="event.stopPropagation()">
+    <div class="modal-card" style="max-width:780px;" onclick="event.stopPropagation()">
       <div class="modal-head">
-        <h3>📄 Xuất tài liệu (PDF · Word · LaTeX)</h3>
+        <h3>Xuất tài liệu (PDF · Word · MathType · LaTeX)</h3>
         <button class="btn" style="padding:5px 10px;" onclick="closeCartModal()">✕</button>
       </div>
       <div class="modal-tabs">
-        <button type="button" class="modal-tab-btn active" id="mtab-full" onclick="setExportTab('full')">📑 1. Xuất nguyên đề</button>
-        <button type="button" class="modal-tab-btn" id="mtab-custom" onclick="setExportTab('custom')">✂️ 2. Chọn câu theo chương (<span id="modal-cart-count">0</span>)</button>
+        <button type="button" class="modal-tab-btn active" id="mtab-full" onclick="setExportTab('full')"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 1. Xuất nguyên đề</button>
+        <button type="button" class="modal-tab-btn" id="mtab-custom" onclick="setExportTab('custom')"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> 2. Chọn câu theo chương (<span id="modal-cart-count">0</span>)</button>
       </div>
       <div class="pdf-opts-box">
-        <div class="pdf-engine-badge" id="pdf-engine-badge">⏳ Đang kiểm tra kết nối máy xuất tài liệu (PDF · Word · LaTeX)...</div>
+        <div class="pdf-engine-badge" id="pdf-engine-badge"><span class="status-dot"></span>Đang kiểm tra kết nối máy xuất tài liệu...</div>
         <div class="pdf-opts-grid">
           <div class="pdf-field">
             <label for="pdf-title">Tiêu đề đề thi</label>
@@ -1360,21 +1406,22 @@
       <div class="modal-body" id="cart-modal-body"></div>
       <div class="tex-output-box" id="tex-output-box">
         <div class="tex-output-head">
-          <span id="tex-output-title">📋 Code LaTeX sẵn sàng dán vào TeXstudio</span>
+          <span id="tex-output-title">Code LaTeX sẵn sàng dán vào TeXstudio</span>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" style="padding:5px 10px; font-size:12px;" onclick="copyExportedTex()">📋 Copy toàn bộ</button>
-            <button type="button" class="btn" style="padding:5px 10px; font-size:12px;" onclick="downloadExportedTex()">⬇ Tải file .tex</button>
+            <button type="button" class="btn btn-primary" style="padding:5px 10px; font-size:12px;" onclick="copyExportedTex()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy toàn bộ</button>
+            <button type="button" class="btn" style="padding:5px 10px; font-size:12px;" onclick="downloadExportedTex()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Tải file .tex</button>
             <button type="button" class="btn" style="padding:5px 8px; font-size:12px;" onclick="closeTexOutputBox()">✕</button>
           </div>
         </div>
         <textarea class="tex-output-code" id="tex-output-code" readonly spellcheck="false"></textarea>
       </div>
       <div class="modal-foot">
-        <button class="btn btn-danger-outline" id="btn-clear-cart" onclick="clearCart()">🗑 Xóa tất cả</button>
+        <button class="btn btn-danger-outline" id="btn-clear-cart" onclick="clearCart()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Xóa hết</button>
         <div class="export-actions">
-          <button class="btn btn-tex" id="btn-export-tex" onclick="exportLatex()">📋 Xuất LaTeX</button>
-          <button class="btn btn-word" id="btn-export-word" onclick="exportWord()">📝 Xuất Word</button>
-          <button class="btn btn-primary" id="btn-export-pdf" onclick="exportPdf()">📄 Xuất PDF</button>
+          <button class="btn btn-tex" id="btn-export-tex" onclick="exportLatex()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> LaTeX</button>
+          <button class="btn btn-word" id="btn-export-word" onclick="exportWord('omml')"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Word (Equation)</button>
+          <button class="btn btn-mathtype" id="btn-export-mathtype" onclick="exportWord('mathtype')"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6H6l6 6-6 6h12"/></svg> Word (MathType)</button>
+          <button class="btn btn-primary" id="btn-export-pdf" onclick="exportPdf()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Xuất PDF</button>
         </div>
       </div>
     </div>
@@ -1384,7 +1431,7 @@
   <div class="modal-backdrop" id="id6-modal" onclick="closeId6Modal()">
     <div class="modal-card" style="max-width:660px;" onclick="event.stopPropagation()">
       <div class="modal-head">
-        <h3>✏️ Chỉnh sửa mã ID6 câu hỏi</h3>
+        <h3>Chỉnh sửa mã ID6 câu hỏi</h3>
         <button class="btn" style="padding:5px 10px;" onclick="closeId6Modal()">✕</button>
       </div>
       <div class="modal-body" style="gap:12px;">
@@ -1449,7 +1496,7 @@
       </div>
       <div class="modal-foot">
         <button class="btn" onclick="closeId6Modal()">Hủy</button>
-        <button class="btn btn-primary" id="btn-save-id6" onclick="saveEditedId6()">💾 Lưu mã ID</button>
+        <button class="btn btn-primary" id="btn-save-id6" onclick="saveEditedId6()">Lưu mã ID</button>
       </div>
     </div>
   </div>
@@ -1457,6 +1504,23 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const ICO = {
+      layers: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+      folder: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+      folderSm: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+      tagSm: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>',
+      file: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+      editSm: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+      bookSm: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+      chevUpSm: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>',
+      searchLg: '<svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+      gridLg: '<svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+      alertSm: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+      printSm: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+      wordSm: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+      sigmaSm: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6H6l6 6-6 6h12"/></svg>',
+      codeSm: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
+    };
     const CART_KEY = 'web_luyen_custom_cart_v1';
     const AUTH_KEY = 'web_luyen_teacher_auth_v1';
     const ID6_OVERRIDE_KEY = 'web_luyen_id6_overrides_v1';
@@ -1572,7 +1636,7 @@
       }
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/bank.json?v=20270101214656');
+          const res = await fetch('data/bank.json?v=20270101222035');
           if (res.ok) {
             encryptedBundle = await res.json();
             return encryptedBundle;
@@ -1581,7 +1645,7 @@
       }
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/bank.js?v=20270101214656';
+        s.src = 'data/bank.js?v=20270101222035';
         s.onload = () => {
           encryptedBundle = window.BANK_ENCRYPTED || null;
           resolve(encryptedBundle);
@@ -1624,7 +1688,7 @@
         showLoginError('Lỗi xác thực: ' + (err && err.message ? err.message : err));
       } finally {
         btn.disabled = false;
-        btn.textContent = '🔐 Đăng nhập Ngân hàng';
+        btn.textContent = 'Đăng nhập Ngân hàng';
       }
     }
 
@@ -1833,7 +1897,7 @@
       if (isMobileBrowser() && window.location.hostname !== '127.0.0.1' && window.location.hostname !== 'localhost') {
         if (badge) {
           badge.className = 'pdf-engine-badge';
-          badge.textContent = '📄 Chế độ in PDF trên điện thoại (Word & LaTeX dùng trên máy tính của cô)';
+          badge.innerHTML = '<span class="status-dot"></span>Chế độ in PDF trên điện thoại (Word, MathType &amp; LaTeX dùng trên máy tính của cô)';
         }
         return '';
       }
@@ -1868,13 +1932,14 @@
       if (badge) {
         if (localPdfServerUrl) {
           const tplCount = (healthInfo && Array.isArray(healthInfo.templates)) ? healthInfo.templates.length : 1;
+          const mtTxt = (healthInfo && healthInfo.hasMathType) ? ' · MathType 7' : '';
           badge.className = 'pdf-engine-badge connected';
-          badge.textContent = `🟢 Đã kết nối máy xuất tài liệu (PDF · Word · LaTeX — ${tplCount} file main)`;
-          if (forceNotify) showToast(`🔄 Đã cập nhật ${tplCount} file main trong thư mục main-latex!`);
+          badge.innerHTML = `<span class="status-dot on"></span>Đã kết nối máy xuất tài liệu (PDF · Word${mtTxt} · LaTeX — ${tplCount} file main)`;
+          if (forceNotify) showToast(`Đã cập nhật ${tplCount} file main trong thư mục main-latex.`);
         } else {
           badge.className = 'pdf-engine-badge';
-          badge.textContent = '📄 Chế độ in PDF trình duyệt (trên máy cô bật máy chủ sẽ mở khóa thêm Word & LaTeX + chọn main)';
-          if (forceNotify) showToast('⚠️ Chưa kết nối được máy chủ local (127.0.0.1:8765)');
+          badge.innerHTML = '<span class="status-dot"></span>Chế độ in PDF trình duyệt (trên máy cô sẽ tự mở khóa Word, MathType &amp; LaTeX)';
+          if (forceNotify) showToast('Chưa kết nối được máy chủ local (127.0.0.1:8765).');
         }
       }
       return localPdfServerUrl;
@@ -1963,6 +2028,7 @@
       const clearBtn = document.getElementById('btn-clear-cart');
       const exportBtn = document.getElementById('btn-export-pdf');
       const wordBtn = document.getElementById('btn-export-word');
+      const mtBtn = document.getElementById('btn-export-mathtype');
       const texBtn = document.getElementById('btn-export-tex');
 
       if (exportModalTab === 'full') {
@@ -1971,8 +2037,9 @@
         const disabled = exams.length === 0;
         exportBtn.disabled = disabled;
         if (wordBtn) wordBtn.disabled = disabled;
+        if (mtBtn) mtBtn.disabled = disabled;
         if (texBtn) texBtn.disabled = disabled;
-        exportBtn.textContent = '📄 Xuất PDF';
+        exportBtn.innerHTML = `${ICO.printSm} Xuất PDF`;
 
         if (exams.length === 0) {
           body.innerHTML = `<div style="text-align:center; padding:28px 12px; color:var(--text-muted);">Chưa có đề nào trong ngân hàng.</div>`;
@@ -2009,12 +2076,13 @@
       clearBtn.disabled = !hasItems;
       exportBtn.disabled = !hasItems;
       if (wordBtn) wordBtn.disabled = !hasItems;
+      if (mtBtn) mtBtn.disabled = !hasItems;
       if (texBtn) texBtn.disabled = !hasItems;
-      exportBtn.textContent = hasItems ? `📄 Xuất PDF (${cartIds.length})` : '📄 Xuất PDF';
+      exportBtn.innerHTML = hasItems ? `${ICO.printSm} Xuất PDF (${cartIds.length})` : `${ICO.printSm} Xuất PDF`;
 
       if (!hasItems) {
         body.innerHTML = `<div style="text-align:center; padding:32px 12px; color:var(--text-muted);">
-          <div style="font-size:32px; margin-bottom:8px;">✂️</div>
+          <div>${ICO.gridLg}</div>
           <strong>Chưa chọn câu hỏi nào</strong>
           <div style="font-size:13px; margin-top:4px;">Ở ngoài Ngân hàng, cô lọc theo <strong>Chương / Bài</strong> rồi bấm <strong>+ Thêm vào đề</strong> cho các câu muốn đưa vào tài liệu in.</div>
         </div>`;
@@ -2037,7 +2105,7 @@
                 ${q.meta.level && q.meta.level !== 'Chưa rõ' ? `<span class="badge badge-amber">${escapeHtml(q.meta.level)}</span>` : ''}
                 ${q.meta.id6 ? `<span class="badge badge-slate">${escapeHtml(q.meta.id6)}</span>` : ''}
               </div>
-              ${topicLabel ? `<div style="font-size:12px; font-weight:700; color:var(--primary); margin-top:4px;">🏷️ ${escapeHtml(topicLabel)}</div>` : ''}
+              ${topicLabel ? `<div style="font-size:12px; font-weight:700; color:var(--primary); margin-top:4px; display:flex; align-items:center; gap:5px;">${ICO.tagSm}<span>${escapeHtml(topicLabel)}</span></div>` : ''}
               <div style="font-size:13px; margin-top:3px; color:var(--text);">${escapeHtml(q.preview)}</div>
             </div>
             <button class="btn btn-danger-outline" style="padding:4px 9px;" onclick="removeCartItem('${uid}')">✕</button>
@@ -2047,7 +2115,7 @@
     }
 
     function setExportButtonsBusy(busy) {
-      ['btn-export-pdf', 'btn-export-word', 'btn-export-tex'].forEach(id => {
+      ['btn-export-pdf', 'btn-export-word', 'btn-export-mathtype', 'btn-export-tex'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.disabled = busy;
       });
@@ -2064,13 +2132,13 @@
       const template = document.getElementById('pdf-template')?.value || 'mainnoc.tex';
 
       setExportButtonsBusy(true);
-      const oldText = btn.textContent;
-      btn.textContent = '⏳ Đang xuất PDF...';
+      const oldHtml = btn.innerHTML;
+      btn.textContent = 'Đang xuất PDF...';
 
       try {
         const serverBase = localPdfServerUrl || await checkLocalPdfServer();
         if (serverBase) {
-          btn.textContent = `⏳ Đang biên dịch ${template}...`;
+          btn.textContent = `Đang biên dịch ${template}...`;
           const res = await fetch(`${serverBase}/api/export-pdf`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -2105,7 +2173,7 @@
           a.click();
           a.remove();
           setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-          showToast(`✅ Đã xuất PDF chuẩn LaTeX theo mẫu ${template}!`);
+          showToast(`Đã xuất PDF chuẩn LaTeX theo mẫu ${template}.`);
           return;
         }
 
@@ -2113,23 +2181,24 @@
       } catch (err) {
         alert(`Không thể xuất PDF bằng ${template}:\n` + (err && err.message ? err.message : err));
       } finally {
-        btn.textContent = oldText;
+        btn.innerHTML = oldHtml;
         renderCartModalBody();
       }
     }
 
-    async function exportWord() {
+    async function exportWord(formulaMode) {
       const targetUids = getSelectedExportUids();
       if (!targetUids.length) return;
 
-      const btn = document.getElementById('btn-export-word');
+      const isMt = formulaMode === 'mathtype';
+      const btn = document.getElementById(isMt ? 'btn-export-mathtype' : 'btn-export-word');
       const title = (document.getElementById('pdf-title')?.value || 'Đề ôn tập Toán').trim();
       const gradeLabel = (document.getElementById('pdf-grade')?.value || 'Toán 12').trim();
       const mode = document.getElementById('pdf-mode')?.value || 'dethi_ans';
 
       setExportButtonsBusy(true);
-      const oldText = btn.textContent;
-      btn.textContent = '⏳ Đang tạo file Word...';
+      const oldHtml = btn.innerHTML;
+      btn.textContent = isMt ? 'Đang tạo Word MathType...' : 'Đang tạo file Word...';
 
       try {
         const serverBase = localPdfServerUrl || await checkLocalPdfServer();
@@ -2145,11 +2214,12 @@
             title,
             subtitle: 'Biên soạn: Nguyễn Võ Diễm Thy',
             gradeLabel,
-            mode
+            mode,
+            formulaMode: isMt ? 'mathtype' : 'omml'
           })
         });
         if (!res.ok) {
-          let errMsg = 'Lỗi tạo file Word (.docx).';
+          let errMsg = isMt ? 'Lỗi tạo file Word công thức MathType.' : 'Lỗi tạo file Word (.docx).';
           try {
             const errData = await res.json();
             if (errData && errData.error) errMsg = errData.error;
@@ -2157,7 +2227,7 @@
           throw new Error(errMsg);
         }
         const blob = await res.blob();
-        let fname = 'de-toan.docx';
+        let fname = isMt ? 'de-toan-mathtype.docx' : 'de-toan.docx';
         const cd = res.headers.get('Content-Disposition') || '';
         const m = cd.match(/filename="([^"]+)"/);
         if (m && m[1]) fname = m[1];
@@ -2170,11 +2240,13 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-        showToast('✅ Đã xuất file Word (.docx) chuẩn công thức Toán & hình vẽ!');
+        showToast(isMt
+          ? 'Đã xuất file Word (.docx) công thức MathType gốc — nhấp đúp sửa trực tiếp bằng MathType!'
+          : 'Đã xuất file Word (.docx) công thức Equation & hình vẽ!');
       } catch (err) {
         alert('Không thể xuất Word (.docx):\n' + (err && err.message ? err.message : err));
       } finally {
-        btn.textContent = oldText;
+        btn.innerHTML = oldHtml;
         renderCartModalBody();
       }
     }
@@ -2190,8 +2262,8 @@
       const template = document.getElementById('pdf-template')?.value || 'mainnoc.tex';
 
       setExportButtonsBusy(true);
-      const oldText = btn.textContent;
-      btn.textContent = '⏳ Đang tạo mã .tex...';
+      const oldHtml = btn.innerHTML;
+      btn.textContent = 'Đang tạo mã .tex...';
 
       try {
         const serverBase = localPdfServerUrl || await checkLocalPdfServer();
@@ -2224,7 +2296,7 @@
         const box = document.getElementById('tex-output-box');
         const codeEl = document.getElementById('tex-output-code');
         const titleEl = document.getElementById('tex-output-title');
-        if (titleEl) titleEl.textContent = `📋 ${lastExportedTex.filename} (mẫu ${data.template || template} · đã lưu vào tex_xuat/)`;
+        if (titleEl) titleEl.textContent = `${lastExportedTex.filename} (mẫu ${data.template || template} · đã lưu vào tex_xuat/)`;
         if (codeEl) codeEl.value = lastExportedTex.tex;
         if (box) {
           box.classList.add('open');
@@ -2239,12 +2311,12 @@
           }
         } catch (e) {}
         showToast(copied
-          ? `✅ Đã tạo & Copy sẵn code LaTeX (${lastExportedTex.filename})!`
-          : `✅ Đã tạo code LaTeX (${lastExportedTex.filename}) — bấm Copy hoặc Tải file .tex!`);
+          ? `Đã tạo & Copy sẵn code LaTeX (${lastExportedTex.filename}).`
+          : `Đã tạo code LaTeX (${lastExportedTex.filename}) — bấm Copy hoặc Tải file .tex.`);
       } catch (err) {
         alert('Không thể xuất code LaTeX:\n' + (err && err.message ? err.message : err));
       } finally {
-        btn.textContent = oldText;
+        btn.innerHTML = oldHtml;
         renderCartModalBody();
       }
     }
@@ -2253,13 +2325,13 @@
       if (!lastExportedTex.tex) return;
       try {
         await navigator.clipboard.writeText(lastExportedTex.tex);
-        showToast('📋 Đã copy toàn bộ code LaTeX vào bộ nhớ tạm!');
+        showToast('Đã copy toàn bộ code LaTeX vào bộ nhớ tạm.');
       } catch (e) {
         const el = document.getElementById('tex-output-code');
         if (el) {
           el.select();
           document.execCommand('copy');
-          showToast('📋 Đã copy toàn bộ code LaTeX!');
+          showToast('Đã copy toàn bộ code LaTeX.');
         }
       }
     }
@@ -2787,13 +2859,13 @@
       } catch (e) {}
 
       btn.disabled = false;
-      btn.textContent = '💾 Lưu mã ID';
+      btn.textContent = 'Lưu mã ID';
       closeId6Modal();
       renderSidebarTree();
       renderBankQuestions();
       showToast(savedToTex
-        ? `✅ Đã đổi ID thành ${newCode} (${q.meta.level}) & lưu thẳng vào file .tex gốc!`
-        : `✅ Đã đổi ID thành ${newCode} (${q.meta.level}) trên trình duyệt này!`);
+        ? `Đã đổi ID thành ${newCode} (${q.meta.level}) & lưu vào file .tex gốc.`
+        : `Đã đổi ID thành ${newCode} (${q.meta.level}) trên trình duyệt này.`);
     }
     function selectNode(filterObj) {
       selectedFilter = filterObj;
@@ -2840,12 +2912,12 @@
       if (sidebarTab === 'exam') {
         const exams = bankData.exams.filter(ex => !qSearch || removeAccents(`${ex.title} ${ex.subtitle} ${ex.category}`).includes(qSearch));
         let html = `<button class="tree-node-btn ${selectedFilter.kind === 'ALL' ? 'active' : ''}" onclick="selectNode({kind:'ALL', label:'Tất cả câu hỏi'})">
-          <span>📚 Tất cả đề thi</span><span class="tree-count">${bankData.questions.length}</span></button>`;
+          <span class="tree-lbl">${ICO.layers}<span>Tất cả đề thi</span></span><span class="tree-count">${bankData.questions.length}</span></button>`;
         exams.forEach(ex => {
           const isAct = selectedFilter.kind === 'EXAM' && selectedFilter.examId === ex.id;
           const payload = JSON.stringify({ kind: 'EXAM', examId: ex.id, label: ex.title }).replace(/'/g, '&#39;');
           html += `<button class="tree-node-btn ${isAct ? 'active' : ''}" onclick='selectNode(${payload})'>
-            <span style="min-width:0;">📄 ${escapeHtml(ex.title)}<br><small style="color:var(--text-light);font-weight:500;">${escapeHtml(ex.category)} • ${escapeHtml(ex.subtitle)}</small></span>
+            <span class="tree-lbl" style="align-items:flex-start;">${ICO.file}<span style="min-width:0;">${escapeHtml(ex.title)}<br><small style="color:var(--text-light);font-weight:500;">${escapeHtml(ex.category)} • ${escapeHtml(ex.subtitle)}</small></span></span>
             <span class="tree-count">${ex.total_questions}</span>
           </button>`;
         });
@@ -2870,7 +2942,7 @@
       });
 
       let html = `<button class="tree-node-btn ${selectedFilter.kind === 'ALL' ? 'active' : ''}" onclick="selectNode({kind:'ALL', label:'Tất cả câu hỏi'})">
-        <span>📚 Tất cả câu hỏi</span><span class="tree-count">${bankData.questions.length}</span></button>`;
+        <span class="tree-lbl">${ICO.layers}<span>Tất cả câu hỏi</span></span><span class="tree-count">${bankData.questions.length}</span></button>`;
 
       const sortedGrades = Array.from(tree.keys()).sort((a, b) => a === 'Chưa phân loại' ? 1 : b === 'Chưa phân loại' ? -1 : a.localeCompare(b, 'vi'));
       sortedGrades.forEach(grade => {
@@ -2949,7 +3021,7 @@
           <div class="tree-grade-header">
             <button class="tree-caret" onclick="toggleExpand('${escapeHtml(gKey)}')">${gExpanded ? '▾' : '▸'}</button>
             <button class="tree-node-btn ${gAct ? 'active' : ''}" style="font-weight:700;" onclick='selectNode(${gPayload})'>
-              <span>📁 ${escapeHtml(grade)}</span><span class="tree-count">${gradeCount}</span>
+              <span class="tree-lbl">${ICO.folder}<span>${escapeHtml(grade)}</span></span><span class="tree-count">${gradeCount}</span>
             </button>
           </div>
           <div class="tree-children ${gExpanded ? '' : 'collapsed'}">${chaptersHtml}</div>
@@ -3007,7 +3079,7 @@
           ? `<div style="margin-top:12px;"><button class="btn btn-primary" onclick="selectNode({kind:'ALL', label:'Tất cả câu hỏi'})">Tìm trong toàn bộ ${bankData.total_questions} câu hỏi</button></div>`
           : '';
         container.innerHTML = `<div class="q-card" style="text-align:center; padding:42px 20px; color:var(--text-muted);">
-          <div style="font-size:32px; margin-bottom:8px;">🔎</div>
+          <div>${ICO.searchLg}</div>
           <strong>Không có câu hỏi nào khớp bộ lọc hiện tại.</strong>${resetBtn}
         </div>`;
         return;
@@ -3042,10 +3114,10 @@
         const topicDisplay = getTopicDisplayLabel(q.meta);
         const classifyHtml = q.meta.id6
           ? `<div class="q-classify-bar">
-              <div class="q-classify-path">📂 ${escapeHtml(q.meta.chapter)} &rsaquo; ${escapeHtml(q.meta.lesson)}</div>
-              <div class="q-classify-topic">🏷️ ${escapeHtml(topicDisplay || 'Tổng hợp')}</div>
+              <div class="q-classify-path">${ICO.folderSm}<span>${escapeHtml(q.meta.chapter)} &rsaquo; ${escapeHtml(q.meta.lesson)}</span></div>
+              <div class="q-classify-topic">${ICO.tagSm}<span>${escapeHtml(topicDisplay || 'Tổng hợp')}</span></div>
             </div>`
-          : `<div class="q-classify-empty">⚠️ Chưa phân loại dạng bài — bấm <strong>✏️ Sửa ID</strong> để chọn Chương, Bài, Dạng.</div>`;
+          : `<div class="q-classify-empty">${ICO.alertSm} Chưa phân loại dạng bài — bấm <strong>Sửa ID</strong> để chọn Chương, Bài, Dạng.</div>`;
 
         return `
           <article class="q-card ${inCart ? 'in-cart' : ''}">
@@ -3055,7 +3127,7 @@
                 <span class="badge badge-slate">${typeNames[q.type] || q.type}</span>
                 ${q.meta.level && q.meta.level !== 'Chưa rõ' ? `<span class="badge badge-amber badge-click" title="Bấm để chỉnh mức độ / ID6" onclick="openId6Modal('${q.uid}')">${escapeHtml(q.meta.level)}</span>` : ''}
                 ${q.meta.id6 ? `<span class="badge badge-slate badge-click" title="Bấm để chỉnh sửa ID6" onclick="openId6Modal('${q.uid}')">${escapeHtml(q.meta.id6)}</span>` : ''}
-                <button type="button" class="btn-edit-id" onclick="openId6Modal('${q.uid}')">✏️ Sửa ID</button>
+                <button type="button" class="btn-edit-id" onclick="openId6Modal('${q.uid}')">${ICO.editSm} Sửa ID</button>
               </div>
               <span style="font-size:12px; color:var(--text-light);">${escapeHtml(q.meta.grade)} • ${escapeHtml(q.exam_title)}</span>
             </div>
@@ -3065,7 +3137,7 @@
             ${bodyHtml}
 
             <div class="q-actions">
-              <button class="btn" id="bank-sol-btn-${q.uid}" onclick="toggleBankSol('${q.uid}')">📖 Xem lời giải</button>
+              <button class="btn" id="bank-sol-btn-${q.uid}" onclick="toggleBankSol('${q.uid}')">${ICO.bookSm} Xem lời giải</button>
               <button class="btn ${inCart ? 'btn-primary' : ''}" onclick="toggleCartItem('${q.uid}')">
                 ${inCart ? '✓ Đã thêm vào đề' : '+ Thêm vào đề'}
               </button>
@@ -3089,7 +3161,7 @@
       const btn = document.getElementById(`bank-sol-btn-${uid}`);
       if (!box || !btn) return;
       const isOpen = box.classList.toggle('open');
-      btn.textContent = isOpen ? '🔼 Ẩn lời giải' : '📖 Xem lời giải';
+      btn.innerHTML = isOpen ? `${ICO.chevUpSm} Ẩn lời giải` : `${ICO.bookSm} Xem lời giải`;
     }
 
     async function initBank() {
