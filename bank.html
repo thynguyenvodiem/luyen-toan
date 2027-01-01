@@ -849,8 +849,97 @@
     }
     .pdf-opts-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.65fr 1.45fr;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 8px 10px;
+    }
+    .tpl-select-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tpl-select-row select { flex: 1; min-width: 0; }
+    .btn-tpl-refresh {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 7px;
+      height: 33px;
+      min-width: 33px;
+      padding: 0 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .btn-tpl-refresh:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .export-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
+      margin-left: auto;
+    }
+    .btn-word {
+      border: 1.5px solid #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+    .btn-word:hover:not(:disabled) {
+      background: #2563eb;
+      color: #fff;
+    }
+    .btn-tex {
+      border: 1.5px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .btn-tex:hover:not(:disabled) {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tex-output-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
+    .tex-output-box.open { display: flex; }
+    .tex-output-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .tex-output-code {
+      width: 100%;
+      height: 170px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
     }
     .pdf-field {
       display: flex;
@@ -881,6 +970,8 @@
     }
     @media (max-width: 640px) {
       .pdf-opts-grid { grid-template-columns: 1fr; }
+      .export-actions { width: 100%; justify-content: stretch; }
+      .export-actions .btn { flex: 1; justify-content: center; }
     }
     .modal-body {
       padding: 16px 20px;
@@ -1194,7 +1285,7 @@
               <div class="bank-sub" id="bank-subtitle">Đang tải ngân hàng câu hỏi...</div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button class="btn btn-primary" id="btn-quick-full-pdf" style="display:none;" onclick="openQuickFullExamPdf()">📑 Xuất nguyên đề này (PDF)</button>
+              <button class="btn btn-primary" id="btn-quick-full-pdf" style="display:none;" onclick="openQuickFullExamPdf()">📑 Xuất nguyên đề này</button>
               <button class="btn" onclick="addCurrentPageToCart()">+ Thêm trang này vào đề</button>
             </div>
           </div>
@@ -1225,19 +1316,19 @@
     <strong>Lớp Toán Cô Nguyễn Võ Diễm Thy</strong> • ĐT / Zalo: <a href="tel:0937251099" style="color:var(--primary);font-weight:700;text-decoration:none;">0937 251 099</a>
   </footer>
 
-  <!-- Modal Xuất đề PDF (2 chức năng: Xuất nguyên đề PDF & Chọn câu theo chương xuất PDF) -->
+  <!-- Modal Xuất đề (PDF · Word · LaTeX + chọn file main mẫu) -->
   <div class="modal-backdrop" id="cart-modal" onclick="closeCartModal()">
-    <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-card" style="max-width:740px;" onclick="event.stopPropagation()">
       <div class="modal-head">
-        <h3>📄 Xuất đề PDF (mẫu mainnoc.tex)</h3>
+        <h3>📄 Xuất tài liệu (PDF · Word · LaTeX)</h3>
         <button class="btn" style="padding:5px 10px;" onclick="closeCartModal()">✕</button>
       </div>
       <div class="modal-tabs">
-        <button type="button" class="modal-tab-btn active" id="mtab-full" onclick="setExportTab('full')">📑 1. Xuất nguyên đề PDF</button>
+        <button type="button" class="modal-tab-btn active" id="mtab-full" onclick="setExportTab('full')">📑 1. Xuất nguyên đề</button>
         <button type="button" class="modal-tab-btn" id="mtab-custom" onclick="setExportTab('custom')">✂️ 2. Chọn câu theo chương (<span id="modal-cart-count">0</span>)</button>
       </div>
       <div class="pdf-opts-box">
-        <div class="pdf-engine-badge" id="pdf-engine-badge">⏳ Đang kiểm tra kết nối máy in LaTeX (mainnoc.tex)...</div>
+        <div class="pdf-engine-badge" id="pdf-engine-badge">⏳ Đang kiểm tra kết nối máy xuất tài liệu (PDF · Word · LaTeX)...</div>
         <div class="pdf-opts-grid">
           <div class="pdf-field">
             <label for="pdf-title">Tiêu đề đề thi</label>
@@ -1248,19 +1339,43 @@
             <input type="text" id="pdf-grade" value="Toán 12" placeholder="VD: Toán 12" />
           </div>
           <div class="pdf-field">
-            <label for="pdf-mode">Kiểu xuất PDF</label>
+            <label for="pdf-mode">Kiểu xuất tài liệu</label>
             <select id="pdf-mode">
               <option value="dethi_only">Chỉ đề thi (không đáp án, không lời giải)</option>
               <option value="dethi_ans" selected>Đề thi + Bảng đáp án (không lời giải)</option>
               <option value="loigiai_ans">Đề thi + Lời giải chi tiết + Bảng đáp án</option>
             </select>
           </div>
+          <div class="pdf-field">
+            <label for="pdf-template">File main mẫu (.tex — thư mục main-latex)</label>
+            <div class="tpl-select-row">
+              <select id="pdf-template" onchange="onTemplateSelectChange()">
+                <option value="mainnoc.tex">mainnoc.tex — Mẫu chuẩn</option>
+              </select>
+              <button type="button" class="btn-tpl-refresh" title="Tải lại danh sách file main trong thư mục main-latex" onclick="checkLocalPdfServer(true)">↻</button>
+            </div>
+          </div>
         </div>
       </div>
       <div class="modal-body" id="cart-modal-body"></div>
+      <div class="tex-output-box" id="tex-output-box">
+        <div class="tex-output-head">
+          <span id="tex-output-title">📋 Code LaTeX sẵn sàng dán vào TeXstudio</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="padding:5px 10px; font-size:12px;" onclick="copyExportedTex()">📋 Copy toàn bộ</button>
+            <button type="button" class="btn" style="padding:5px 10px; font-size:12px;" onclick="downloadExportedTex()">⬇ Tải file .tex</button>
+            <button type="button" class="btn" style="padding:5px 8px; font-size:12px;" onclick="closeTexOutputBox()">✕</button>
+          </div>
+        </div>
+        <textarea class="tex-output-code" id="tex-output-code" readonly spellcheck="false"></textarea>
+      </div>
       <div class="modal-foot">
         <button class="btn btn-danger-outline" id="btn-clear-cart" onclick="clearCart()">🗑 Xóa tất cả</button>
-        <button class="btn btn-primary" id="btn-export-pdf" onclick="exportPdf()">📄 Xuất PDF</button>
+        <div class="export-actions">
+          <button class="btn btn-tex" id="btn-export-tex" onclick="exportLatex()">📋 Xuất LaTeX</button>
+          <button class="btn btn-word" id="btn-export-word" onclick="exportWord()">📝 Xuất Word</button>
+          <button class="btn btn-primary" id="btn-export-pdf" onclick="exportPdf()">📄 Xuất PDF</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1457,7 +1572,7 @@
       }
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/bank.json?v=20270101210653');
+          const res = await fetch('data/bank.json?v=20270101214656');
           if (res.ok) {
             encryptedBundle = await res.json();
             return encryptedBundle;
@@ -1466,7 +1581,7 @@
       }
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/bank.js?v=20270101210653';
+        s.src = 'data/bank.js?v=20270101214656';
         s.onload = () => {
           encryptedBundle = window.BANK_ENCRYPTED || null;
           resolve(encryptedBundle);
@@ -1674,16 +1789,51 @@
     }
 
     let localPdfServerUrl = '';
+    let availableTemplates = [];
+    let lastExportedTex = { filename: 'de-toan.tex', tex: '' };
+    const TPL_STORAGE_KEY = 'coThy_selectedMainTemplate_v1';
+
+    function onTemplateSelectChange() {
+      const sel = document.getElementById('pdf-template');
+      if (sel && sel.value) {
+        try { localStorage.setItem(TPL_STORAGE_KEY, sel.value); } catch (e) {}
+      }
+    }
+
+    function populateTemplateDropdown(templates) {
+      const sel = document.getElementById('pdf-template');
+      if (!sel) return;
+      availableTemplates = Array.isArray(templates) ? templates : [];
+      if (availableTemplates.length === 0) return;
+
+      let preferred = sel.value || '';
+      try {
+        const saved = localStorage.getItem(TPL_STORAGE_KEY);
+        if (saved && availableTemplates.some(t => t.name === saved)) {
+          preferred = saved;
+        }
+      } catch (e) {}
+      if (!availableTemplates.some(t => t.name === preferred)) {
+        preferred = availableTemplates[0].name;
+      }
+
+      sel.innerHTML = availableTemplates.map(t => {
+        const txt = t.label ? `${t.name} — ${t.label}` : t.name;
+        return `<option value="${escapeHtml(t.name)}">${escapeHtml(txt)}</option>`;
+      }).join('');
+      sel.value = preferred;
+    }
+
     function isMobileBrowser() {
       return window.innerWidth < 860 && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
     }
-    async function checkLocalPdfServer() {
+    async function checkLocalPdfServer(forceNotify) {
       const badge = document.getElementById('pdf-engine-badge');
       localPdfServerUrl = '';
       if (isMobileBrowser() && window.location.hostname !== '127.0.0.1' && window.location.hostname !== 'localhost') {
         if (badge) {
           badge.className = 'pdf-engine-badge';
-          badge.textContent = '📄 Chế độ in PDF trực tiếp trên thiết bị di động';
+          badge.textContent = '📄 Chế độ in PDF trên điện thoại (Word & LaTeX dùng trên máy tính của cô)';
         }
         return '';
       }
@@ -1695,28 +1845,36 @@
         candidates.push('http://127.0.0.1:8765');
       }
       localPdfServerUrl = '';
+      let healthInfo = null;
       for (const base of candidates) {
         try {
           const ctrl = new AbortController();
-          const tid = setTimeout(() => ctrl.abort(), 1400);
+          const tid = setTimeout(() => ctrl.abort(), 1600);
           const res = await fetch(`${base}/api/health`, { signal: ctrl.signal });
           clearTimeout(tid);
           if (res.ok) {
             const info = await res.json();
-            if (info && info.ok && info.hasTemplate && info.hasPdflatex) {
+            if (info && info.ok) {
               localPdfServerUrl = base;
+              healthInfo = info;
               break;
             }
           }
         } catch (e) {}
       }
+      if (healthInfo && Array.isArray(healthInfo.templates) && healthInfo.templates.length > 0) {
+        populateTemplateDropdown(healthInfo.templates);
+      }
       if (badge) {
         if (localPdfServerUrl) {
+          const tplCount = (healthInfo && Array.isArray(healthInfo.templates)) ? healthInfo.templates.length : 1;
           badge.className = 'pdf-engine-badge connected';
-          badge.textContent = '🟢 Sẵn sàng tải PDF chuẩn LaTeX (mẫu mainnoc.tex)';
+          badge.textContent = `🟢 Đã kết nối máy xuất tài liệu (PDF · Word · LaTeX — ${tplCount} file main)`;
+          if (forceNotify) showToast(`🔄 Đã cập nhật ${tplCount} file main trong thư mục main-latex!`);
         } else {
           badge.className = 'pdf-engine-badge';
-          badge.textContent = '📄 Chế độ in PDF nhanh trên trình duyệt (trên máy cô sẽ tự kết nối mainnoc.tex)';
+          badge.textContent = '📄 Chế độ in PDF trình duyệt (trên máy cô bật máy chủ sẽ mở khóa thêm Word & LaTeX + chọn main)';
+          if (forceNotify) showToast('⚠️ Chưa kết nối được máy chủ local (127.0.0.1:8765)');
         }
       }
       return localPdfServerUrl;
@@ -1776,6 +1934,11 @@
     }
     function closeCartModal() {
       document.getElementById('cart-modal').classList.remove('open');
+      closeTexOutputBox();
+    }
+    function closeTexOutputBox() {
+      const box = document.getElementById('tex-output-box');
+      if (box) box.classList.remove('open');
     }
     function autoFillPdfGrade() {
       const gradeInput = document.getElementById('pdf-grade');
@@ -1787,17 +1950,29 @@
         gradeInput.value = 'Toán THPT';
       }
     }
+    function getSelectedExportUids() {
+      if (exportModalTab === 'full') {
+        const ex = (bankData.exams || []).find(e => e.id === selectedFullExamId);
+        return (ex && Array.isArray(ex.question_uids)) ? ex.question_uids : [];
+      }
+      return cartIds.slice();
+    }
     function renderCartModalBody() {
       document.getElementById('modal-cart-count').textContent = cartIds.length;
       const body = document.getElementById('cart-modal-body');
       const clearBtn = document.getElementById('btn-clear-cart');
       const exportBtn = document.getElementById('btn-export-pdf');
+      const wordBtn = document.getElementById('btn-export-word');
+      const texBtn = document.getElementById('btn-export-tex');
 
       if (exportModalTab === 'full') {
         clearBtn.style.display = 'none';
         const exams = bankData.exams || [];
-        exportBtn.disabled = exams.length === 0;
-        exportBtn.textContent = '📄 Xuất nguyên đề PDF';
+        const disabled = exams.length === 0;
+        exportBtn.disabled = disabled;
+        if (wordBtn) wordBtn.disabled = disabled;
+        if (texBtn) texBtn.disabled = disabled;
+        exportBtn.textContent = '📄 Xuất PDF';
 
         if (exams.length === 0) {
           body.innerHTML = `<div style="text-align:center; padding:28px 12px; color:var(--text-muted);">Chưa có đề nào trong ngân hàng.</div>`;
@@ -1833,13 +2008,15 @@
       const hasItems = cartIds.length > 0;
       clearBtn.disabled = !hasItems;
       exportBtn.disabled = !hasItems;
-      exportBtn.textContent = `📄 Xuất PDF (${cartIds.length} câu đã chọn)`;
+      if (wordBtn) wordBtn.disabled = !hasItems;
+      if (texBtn) texBtn.disabled = !hasItems;
+      exportBtn.textContent = hasItems ? `📄 Xuất PDF (${cartIds.length})` : '📄 Xuất PDF';
 
       if (!hasItems) {
         body.innerHTML = `<div style="text-align:center; padding:32px 12px; color:var(--text-muted);">
           <div style="font-size:32px; margin-bottom:8px;">✂️</div>
           <strong>Chưa chọn câu hỏi nào</strong>
-          <div style="font-size:13px; margin-top:4px;">Ở ngoài Ngân hàng, cô lọc theo <strong>Chương / Bài</strong> rồi bấm <strong>+ Thêm vào đề</strong> cho các câu muốn đưa vào đề PDF.</div>
+          <div style="font-size:13px; margin-top:4px;">Ở ngoài Ngân hàng, cô lọc theo <strong>Chương / Bài</strong> rồi bấm <strong>+ Thêm vào đề</strong> cho các câu muốn đưa vào tài liệu in.</div>
         </div>`;
         return;
       }
@@ -1869,30 +2046,31 @@
       }).join('');
     }
 
+    function setExportButtonsBusy(busy) {
+      ['btn-export-pdf', 'btn-export-word', 'btn-export-tex'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = busy;
+      });
+    }
+
     async function exportPdf() {
-      let targetUids = [];
-      if (exportModalTab === 'full') {
-        const ex = (bankData.exams || []).find(e => e.id === selectedFullExamId);
-        if (!ex || !ex.question_uids || ex.question_uids.length === 0) return;
-        targetUids = ex.question_uids;
-      } else {
-        if (cartIds.length === 0) return;
-        targetUids = cartIds;
-      }
+      const targetUids = getSelectedExportUids();
+      if (!targetUids.length) return;
 
       const btn = document.getElementById('btn-export-pdf');
       const title = (document.getElementById('pdf-title')?.value || 'Đề ôn tập Toán').trim();
       const gradeLabel = (document.getElementById('pdf-grade')?.value || 'Toán 12').trim();
       const mode = document.getElementById('pdf-mode')?.value || 'dethi_ans';
+      const template = document.getElementById('pdf-template')?.value || 'mainnoc.tex';
 
-      btn.disabled = true;
+      setExportButtonsBusy(true);
       const oldText = btn.textContent;
       btn.textContent = '⏳ Đang xuất PDF...';
 
       try {
         const serverBase = localPdfServerUrl || await checkLocalPdfServer();
         if (serverBase) {
-          btn.textContent = '⏳ Đang biên dịch mainnoc.tex...';
+          btn.textContent = `⏳ Đang biên dịch ${template}...`;
           const res = await fetch(`${serverBase}/api/export-pdf`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1901,11 +2079,12 @@
               title,
               subtitle: 'Biên soạn: Nguyễn Võ Diễm Thy',
               gradeLabel,
-              mode
+              mode,
+              template
             })
           });
           if (!res.ok) {
-            let errMsg = 'Lỗi biên dịch PDF từ mainnoc.tex.';
+            let errMsg = `Lỗi biên dịch PDF từ ${template}.`;
             try {
               const errData = await res.json();
               if (errData && errData.error) errMsg = errData.error;
@@ -1926,17 +2105,177 @@
           a.click();
           a.remove();
           setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-          showToast('✅ Đã xuất file PDF chuẩn mainnoc.tex!');
+          showToast(`✅ Đã xuất PDF chuẩn LaTeX theo mẫu ${template}!`);
           return;
         }
 
         openBrowserPrintPdf(targetUids, title, gradeLabel, mode);
       } catch (err) {
-        alert('Không thể xuất PDF bằng mainnoc.tex:\n' + (err && err.message ? err.message : err));
+        alert(`Không thể xuất PDF bằng ${template}:\n` + (err && err.message ? err.message : err));
       } finally {
-        btn.disabled = false;
         btn.textContent = oldText;
+        renderCartModalBody();
       }
+    }
+
+    async function exportWord() {
+      const targetUids = getSelectedExportUids();
+      if (!targetUids.length) return;
+
+      const btn = document.getElementById('btn-export-word');
+      const title = (document.getElementById('pdf-title')?.value || 'Đề ôn tập Toán').trim();
+      const gradeLabel = (document.getElementById('pdf-grade')?.value || 'Toán 12').trim();
+      const mode = document.getElementById('pdf-mode')?.value || 'dethi_ans';
+
+      setExportButtonsBusy(true);
+      const oldText = btn.textContent;
+      btn.textContent = '⏳ Đang tạo file Word...';
+
+      try {
+        const serverBase = localPdfServerUrl || await checkLocalPdfServer();
+        if (!serverBase) {
+          alert('Tính năng xuất Word (.docx) kèm công thức Toán & hình vẽ chỉ hoạt động trên máy tính của cô (khi máy xuất tài liệu đang chạy nền).\n\nCô mở trực tiếp web này trên máy tính ở nhà hoặc chạy file MO-MAY-IN-PDF.bat nhé!');
+          return;
+        }
+        const res = await fetch(`${serverBase}/api/export-docx`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            uids: targetUids,
+            title,
+            subtitle: 'Biên soạn: Nguyễn Võ Diễm Thy',
+            gradeLabel,
+            mode
+          })
+        });
+        if (!res.ok) {
+          let errMsg = 'Lỗi tạo file Word (.docx).';
+          try {
+            const errData = await res.json();
+            if (errData && errData.error) errMsg = errData.error;
+          } catch (e) {}
+          throw new Error(errMsg);
+        }
+        const blob = await res.blob();
+        let fname = 'de-toan.docx';
+        const cd = res.headers.get('Content-Disposition') || '';
+        const m = cd.match(/filename="([^"]+)"/);
+        if (m && m[1]) fname = m[1];
+
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+        showToast('✅ Đã xuất file Word (.docx) chuẩn công thức Toán & hình vẽ!');
+      } catch (err) {
+        alert('Không thể xuất Word (.docx):\n' + (err && err.message ? err.message : err));
+      } finally {
+        btn.textContent = oldText;
+        renderCartModalBody();
+      }
+    }
+
+    async function exportLatex() {
+      const targetUids = getSelectedExportUids();
+      if (!targetUids.length) return;
+
+      const btn = document.getElementById('btn-export-tex');
+      const title = (document.getElementById('pdf-title')?.value || 'Đề ôn tập Toán').trim();
+      const gradeLabel = (document.getElementById('pdf-grade')?.value || 'Toán 12').trim();
+      const mode = document.getElementById('pdf-mode')?.value || 'dethi_ans';
+      const template = document.getElementById('pdf-template')?.value || 'mainnoc.tex';
+
+      setExportButtonsBusy(true);
+      const oldText = btn.textContent;
+      btn.textContent = '⏳ Đang tạo mã .tex...';
+
+      try {
+        const serverBase = localPdfServerUrl || await checkLocalPdfServer();
+        if (!serverBase) {
+          alert('Để bảo mật file LaTeX gốc, tính năng xuất code LaTeX (.tex) chỉ hoạt động trên máy tính của cô (không lưu mã nguồn .tex trên web công khai).\n\nCô mở web trên máy tính của cô để xuất hoặc copy code LaTeX nhé!');
+          return;
+        }
+        const res = await fetch(`${serverBase}/api/export-tex`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            uids: targetUids,
+            title,
+            subtitle: 'Biên soạn: Nguyễn Võ Diễm Thy',
+            gradeLabel,
+            mode,
+            template
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data || !data.ok) {
+          throw new Error((data && data.error) ? data.error : 'Lỗi tạo code LaTeX.');
+        }
+
+        lastExportedTex = {
+          filename: data.filename || 'de-toan.tex',
+          tex: data.tex || ''
+        };
+
+        const box = document.getElementById('tex-output-box');
+        const codeEl = document.getElementById('tex-output-code');
+        const titleEl = document.getElementById('tex-output-title');
+        if (titleEl) titleEl.textContent = `📋 ${lastExportedTex.filename} (mẫu ${data.template || template} · đã lưu vào tex_xuat/)`;
+        if (codeEl) codeEl.value = lastExportedTex.tex;
+        if (box) {
+          box.classList.add('open');
+          box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        let copied = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(lastExportedTex.tex);
+            copied = true;
+          }
+        } catch (e) {}
+        showToast(copied
+          ? `✅ Đã tạo & Copy sẵn code LaTeX (${lastExportedTex.filename})!`
+          : `✅ Đã tạo code LaTeX (${lastExportedTex.filename}) — bấm Copy hoặc Tải file .tex!`);
+      } catch (err) {
+        alert('Không thể xuất code LaTeX:\n' + (err && err.message ? err.message : err));
+      } finally {
+        btn.textContent = oldText;
+        renderCartModalBody();
+      }
+    }
+
+    async function copyExportedTex() {
+      if (!lastExportedTex.tex) return;
+      try {
+        await navigator.clipboard.writeText(lastExportedTex.tex);
+        showToast('📋 Đã copy toàn bộ code LaTeX vào bộ nhớ tạm!');
+      } catch (e) {
+        const el = document.getElementById('tex-output-code');
+        if (el) {
+          el.select();
+          document.execCommand('copy');
+          showToast('📋 Đã copy toàn bộ code LaTeX!');
+        }
+      }
+    }
+
+    function downloadExportedTex() {
+      if (!lastExportedTex.tex) return;
+      const blob = new Blob([lastExportedTex.tex], { type: 'application/x-tex;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = lastExportedTex.filename || 'de-toan.tex';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      showToast(`⬇ Đã tải file ${lastExportedTex.filename}!`);
     }
 
     function openBrowserPrintPdf(uids, title, gradeLabel, mode) {
