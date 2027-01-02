@@ -176,6 +176,7 @@
           primary: '#111827',
           secondary: '#111827',
           secondaryFill: 'rgba(156, 163, 175, 0.30)',
+          projection: '#111827',
           answer: '#111827',
           labelBg: '#ffffff',
           text: '#111827'
@@ -185,6 +186,9 @@
       const pHex = this.options.primaryColor || '#7a1026';
       const sHex = this.options.secondaryColor || '#1d4ed8';
       const aHex = this.options.answerColor || '#9a6b00';
+      // Distinct bold color for the final projected segment (e.g. AD), always contrasting with primary & secondary
+      const greenUsed = [pHex, sHex].some((c) => c.toLowerCase() === '#2d5a43');
+      const projHex = greenUsed ? '#d97706' : '#059669';
 
       return {
         isDark,
@@ -195,6 +199,7 @@
         primary: pHex,
         secondary: sHex,
         secondaryFill: hexToRgba(sHex, isDark ? 0.28 : 0.20),
+        projection: projHex,
         answer: aHex,
         labelBg: get('--graph-label-bg', '#ffffff'),
         text: get('--text-primary', '#111827')
@@ -480,6 +485,17 @@
         ctx.restore();
       };
 
+      // Helper: draw highlighted projection segment Q -> H in a distinct bold color with soft glow
+      const projEdgeInfo = edgeVisibility.get(edgeKey(qInt, hFoot));
+      const isProjVisible = projEdgeInfo ? projEdgeInfo.visible : false;
+      const drawHighlightedProjection = (intensity = 1) => {
+        const dash = isProjVisible ? [] : [8, 5];
+        if (!this.options.printBW && intensity > 0.05) {
+          drawSeg(Q, H, hexToRgba(colors.projection, 0.28 * intensity), (8.5 * sw) * (0.7 + 0.3 * intensity), []);
+        }
+        drawSeg(Q, H, colors.projection, 3.4 * sw, dash);
+      };
+
       // 5. STEP-SYNCED VISUALS & 3-STAGE PROJECTION ANIMATION
       if (this.step === 1) {
         const p = this.projProgress / 100;
@@ -553,12 +569,12 @@
           // Translucent blue sweep ribbon from Q-P to Q-movingTip
           drawPoly3D([Q, P, movingTip], colors.secondaryFill, null);
 
-          // Folding segment Q -> movingTip
-          drawSeg(Q, movingTip, colors.secondary, 2.4 * sw, t3 >= 0.96 ? [7, 4] : []);
-
-          // Bold final dashed projection Q -> H once sweep finishes
-          if (t3 >= 0.95) {
-            drawSeg(Q, H, colors.secondary, 2.8 * sw, [7, 4]);
+          // Folding segment Q -> movingTip (smoothly transitions to bold distinct projection color near 100%)
+          if (t3 < 0.92) {
+            drawSeg(Q, movingTip, colors.secondary, 2.4 * sw, []);
+          } else {
+            const glowPhase = Math.min(1, (t3 - 0.92) / 0.08);
+            drawHighlightedProjection(glowPhase);
           }
 
           // When animation reaches 100%, reveal angle arc φ immediately on the shaded triangle
@@ -567,10 +583,10 @@
           }
         }
       } else if (this.step >= 2) {
-        // Steps 2 & 3: Shaded right triangle Δ(P, H, Q) + right angle + 3D angle arc φ at Q
+        // Steps 2 & 3: Shaded right triangle Δ(P, H, Q) + right angle + distinct bold projection + 3D angle arc φ at Q
         drawPoly3D([P, H, Q], colors.secondaryFill, null);
         drawSeg(P, H, colors.secondary, 2.2 * sw, [6, 4]);
-        drawSeg(Q, H, colors.secondary, 2.6 * sw, [7, 4]);
+        drawHighlightedProjection(1);
         drawRightAngle3D(colors.secondary);
         drawAngleArc3D(this.step === 3);
       }
