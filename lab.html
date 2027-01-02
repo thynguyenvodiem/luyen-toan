@@ -663,15 +663,8 @@
     </div>
   </main>
 
-  <!-- Embedded Full-Viewport Tool Stage -->
-  <section class="tool-stage" id="tool-stage" aria-label="Không gian làm việc công cụ tương tác">
-    <iframe
-      id="tool-iframe"
-      class="tool-iframe"
-      title="Công cụ tương tác Toán học"
-      allowfullscreen
-    ></iframe>
-  </section>
+  <!-- Embedded Full-Viewport Tool Stage (iframe is lazily created on open & destroyed on close) -->
+  <section class="tool-stage" id="tool-stage" aria-label="Không gian làm việc công cụ tương tác"></section>
 
   <footer class="site-footer" id="lab-footer">
     <span><strong>THYOREM Mathematics</strong> • Lớp Toán Cô Nguyễn Võ Diễm Thy</span>
@@ -679,7 +672,7 @@
   </footer>
 
   <script>
-    const BUILD_VER = '20270102143037';
+    const BUILD_VER = '20270102143415';
     const GRADES_ORDER = ['Toán 10', 'Toán 11', 'Toán 12'];
     window.LAB_TOOLS = [{"id": "goc-duong-mat", "title": "Góc giữa đường thẳng và mặt phẳng", "description": "Mô phỏng 3D trực quan hiệu ứng hạ hình chiếu vuông góc (rơi điểm + quét bóng), tự động xử lý nét đứt/liền khi xoay 360°, gồm 6 bài mẫu kinh điển Hình học không gian 11.", "grade": "Toán 11", "chapter": "Quan hệ vuông góc trong không gian", "lesson": "Góc giữa đường thẳng và mặt phẳng", "path": "cong-cu/goc-duong-mat/index.html", "tags": ["6 hình mẫu 3D", "Hiệu ứng hạ hình chiếu", "Xoay 3D tự do", "Lưu ảnh PNG"], "thumb": "angle-line-plane"}, {"id": "dien-tich-truc-hoanh", "title": "Viết công thức diện tích hình vẽ với trục hoành", "description": "Minh họa trực quan từng bước đọc dấu đồ thị, tách khoảng tích phân theo giao điểm với trục Ox và phá dấu giá trị tuyệt đối. Hỗ trợ tự sửa cận, nghiệm, hàm số và vẽ ghi chú trực tiếp.", "grade": "Toán 12", "chapter": "Nguyên hàm và tích phân", "lesson": "Ứng dụng hình học của tích phân", "path": "cong-cu/dien-tich-truc-hoanh/index.html", "tags": ["4 dạng bài mẫu", "Sửa số liệu tự động", "Bút vẽ & Trình chiếu", "Lưu ảnh PNG"], "thumb": "area-ox"}, {"id": "the-tich-thiet-dien", "title": "Thể tích vật thể khi biết diện tích thiết diện S(x)", "description": "Mô phỏng 3D vật thể dọc trục Ox với mặt phẳng cắt di động theo thanh trượt x, hiển thị diện tích thiết diện S(x), tuỳ chỉnh phép chiếu song song/phối cảnh và công thức tính thể tích.", "grade": "Toán 12", "chapter": "Nguyên hàm và tích phân", "lesson": "Ứng dụng hình học của tích phân", "path": "cong-cu/the-tich-thiet-dien/index.html", "tags": ["6 bài mẫu 3D", "Thanh trượt mặt cắt x", "Tự nhập S(x)", "Lưu ảnh PNG"], "thumb": "volume-slice"}, {"id": "quay-quanh-truc-ox", "title": "Quay hình phẳng quanh trục Ox", "description": "Mô phỏng 3D khối tròn xoay khi quay hình phẳng (H) quanh trục Ox theo góc quay θ từ 0° đến 360° kèm nút Play/Pause, xoay 3D tự do và công thức V = π∫[f(x)]² dx.", "grade": "Toán 12", "chapter": "Nguyên hàm và tích phân", "lesson": "Ứng dụng hình học của tích phân", "path": "cong-cu/quay-quanh-truc-ox/index.html", "tags": ["Hoạt ảnh 0° → 360°", "Xoay 3D tự do", "Tự nhập f(x)", "Lưu ảnh PNG"], "thumb": "revolve-ox"}, {"id": "dien-tich-hai-do-thi", "title": "Diện tích hình phẳng giữa hai đồ thị", "description": "Tự động tìm hoành độ giao điểm, xét đồ thị nằm trên, kéo dải mỏng dx trực quan giữa f(x) và g(x), và tính diện tích chính xác dạng phân số kèm đáp số nổi bật.", "grade": "Toán 12", "chapter": "Nguyên hàm và tích phân", "lesson": "Ứng dụng hình học của tích phân", "path": "cong-cu/dien-tich-hai-do-thi/index.html", "tags": ["4 bài mẫu chuẩn", "Dải mỏng dx", "Tự nhập f(x), g(x)", "Lưu ảnh PNG"], "thumb": "two-curves"}];
 
@@ -692,7 +685,8 @@
     const catalogEl = document.getElementById('lab-catalog');
     const footerEl = document.getElementById('lab-footer');
     const stageEl = document.getElementById('tool-stage');
-    const iframeEl = document.getElementById('tool-iframe');
+    let activeIframe = null;
+    let activeToolId = null;
     const gradeBarEl = document.getElementById('grade-bar');
     const treeEl = document.getElementById('curriculum-tree');
     const breadcrumbEl = document.getElementById('breadcrumb-path');
@@ -983,14 +977,47 @@
         .join('');
     }
 
+    function unmountActiveTool() {
+      if (!activeIframe) return;
+      const frame = activeIframe;
+      activeIframe = null;
+      activeToolId = null;
+
+      try {
+        if (frame.contentWindow) {
+          if (typeof frame.contentWindow.__mathToolCleanup === 'function') {
+            frame.contentWindow.__mathToolCleanup();
+          }
+          frame.contentWindow.postMessage({ type: 'mathTool:cleanup' }, '*');
+        }
+      } catch (_) {}
+
+      try {
+        frame.src = 'about:blank';
+      } catch (_) {}
+      frame.remove();
+    }
+
     function openTool(toolId, pushHistory = true) {
       const tool = getToolById(toolId);
       if (!tool) return;
 
       const hash = window.location.hash || '';
       const targetUrl = `${tool.path}?v=${BUILD_VER}${hash}`;
-      if (iframeEl.getAttribute('src') !== targetUrl) {
-        iframeEl.setAttribute('src', targetUrl);
+
+      // Destroy previous tool instance cleanly before lazy-loading the new one
+      if (!activeIframe || activeToolId !== toolId || activeIframe.getAttribute('src') !== targetUrl) {
+        unmountActiveTool();
+        const frame = document.createElement('iframe');
+        frame.id = 'tool-iframe';
+        frame.className = 'tool-iframe';
+        frame.title = tool.title;
+        frame.allowFullscreen = true;
+        frame.loading = 'lazy';
+        frame.src = targetUrl;
+        stageEl.appendChild(frame);
+        activeIframe = frame;
+        activeToolId = toolId;
       }
 
       catalogEl.style.display = 'none';
@@ -1006,6 +1033,9 @@
     }
 
     function closeTool(pushHistory = true) {
+      // Cancel all rAF loops, timers, listeners, and remove iframe from DOM
+      unmountActiveTool();
+
       stageEl.classList.remove('is-open');
       document.body.classList.remove('tool-active');
       catalogEl.style.display = '';
