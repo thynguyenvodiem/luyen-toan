@@ -1880,7 +1880,7 @@
             <div class="cfg-group-title">Tiêu đề trang 1</div>
             <div class="cfg-grid-2">
               <div class="pdf-field"><label for="cfg-soPhong">Sở / Phòng</label><input type="text" id="cfg-soPhong" placeholder="Sở GD&amp;ĐT..." oninput="onExportConfigChange()" /></div>
-              <div class="pdf-field"><label for="cfg-kyThi">Kỳ thi</label><input type="text" id="cfg-kyThi" placeholder="VD: Giữa học kì I" oninput="onExportConfigChange()" /></div>
+              <div class="pdf-field"><label for="cfg-kyThi">Kỳ thi</label><input type="text" id="cfg-kyThi" list="kythi-presets" placeholder="Chọn hoặc gõ kỳ thi..." oninput="onExportConfigChange()" /><datalist id="kythi-presets"><option value="Giữa học kì 1"></option><option value="Giữa học kì 2"></option><option value="Học kì 1"></option><option value="Học kì 2"></option><option value="Thi thử tốt nghiệp"></option><option value="Khảo sát chất lượng"></option></datalist></div>
               <div class="pdf-field"><label for="cfg-truong">Trường</label><input type="text" id="cfg-truong" placeholder="THPT..." oninput="onExportConfigChange()" /></div>
               <div class="pdf-field"><label for="cfg-namHoc">Năm học</label><input type="text" id="cfg-namHoc" placeholder="2026 - 2027" oninput="onExportConfigChange()" /></div>
               <div class="pdf-field"><label for="cfg-toChuyenMon">Tổ chuyên môn</label><input type="text" id="cfg-toChuyenMon" placeholder="Tổ Toán" oninput="onExportConfigChange()" /></div>
@@ -2189,7 +2189,7 @@
       }
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/bank.json?v=20270102114635');
+          const res = await fetch('data/bank.json?v=20270102114910');
           if (res.ok) {
             encryptedBundle = await res.json();
             return encryptedBundle;
@@ -2198,7 +2198,7 @@
       }
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/bank.js?v=20270102114635';
+        s.src = 'data/bank.js?v=20270102114910';
         s.onload = () => {
           encryptedBundle = window.BANK_ENCRYPTED || null;
           resolve(encryptedBundle);
