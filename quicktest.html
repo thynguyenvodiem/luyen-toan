@@ -1121,6 +1121,18 @@
       vertical-align: 1px;
     }
 
+    .attempt-pill {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 10.5px;
+      font-weight: 700;
+      vertical-align: 1px;
+    }
+
     /* Detailed Table (Rank 4+) */
     .lb-table-card {
       background: var(--surface);
@@ -1407,7 +1419,8 @@
         </div>
 
         <div class="result-actions">
-          <button id="btn-view-leaderboard" class="btn-nav btn-nav-primary" type="button">Bảng xếp hạng</button>
+          <button id="btn-retry-exam" class="btn-nav btn-nav-primary" type="button">Làm lại bài này</button>
+          <button id="btn-view-leaderboard" class="btn-nav" type="button">Bảng xếp hạng</button>
           <button id="btn-teacher-unlock-sol" class="btn-nav" type="button">Giáo viên mở đáp án</button>
           <button id="btn-new-test" class="btn-nav" type="button">Làm bài mới (GV)</button>
         </div>
@@ -1512,6 +1525,11 @@
     // 2. Dán đường dẫn kết thúc bằng "/exec" vào hằng số GOOGLE_SCRIPT_URL bên dưới.
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyayBmsOYyLdaCYwOvwyJDlpnAQSRy88Ldq8e18UFK-UXefYi9NTT0YyQtYNNFCKcYD/exec";
 
+    // Chế độ tính điểm Bảng xếp hạng:
+    //   "first" = chỉ lấy lần làm đầu tiên để xếp hạng (công bằng cho bài kiểm tra đầu giờ)
+    //   "best"  = lấy điểm cao nhất của mỗi học sinh
+    const RANKING_MODE = "first";
+
     const QUICKTEST_CONFIG = {
       durationMinutes: 15,
       // Công tắc ẩn/hiện Bảng xếp hạng & Bảng điểm công khai (đặt false nếu muốn tạm ẩn)
@@ -1523,24 +1541,26 @@
       autoSubmitOnTabLimit: false,
       // Mật khẩu giáo viên để mở đáp án hoặc reset phiên làm bài mới trên máy học sinh.
       teacherPasswords: ["ThyToan@2026", "1234"],
-      storageKey: "thyorem_quicktest_session_v1"
+      storageKey: "thyorem_quicktest_session_v1",
+      historyKey: "thyorem_quicktest_history_v1"
     };
 
     // Dữ liệu mẫu fallback để xem trước giao diện Bảng xếp hạng khi chưa cập nhật Apps Script doGet
     const SAMPLE_LEADERBOARD = {
       TP12: [
-        { fullName: "Trần Gia Huy", className: "12A1", examCode: "TP12", score: 10, durationSeconds: 438, tabSwitches: 0 },
-        { fullName: "Lê Ngọc Khánh Vy", className: "12A1", examCode: "TP12", score: 9.5, durationSeconds: 512, tabSwitches: 0 },
-        { fullName: "Phạm Quốc Bảo", className: "12A2", examCode: "TP12", score: 9.5, durationSeconds: 589, tabSwitches: 0 },
-        { fullName: "Nguyễn Hoàng Phúc", className: "12A1", examCode: "TP12", score: 8.75, durationSeconds: 615, tabSwitches: 1 },
-        { fullName: "Võ Thị Thanh Trúc", className: "12A2", examCode: "TP12", score: 8.5, durationSeconds: 640, tabSwitches: 0 },
-        { fullName: "Đặng Minh Khoa", className: "12A3", examCode: "TP12", score: 7.5, durationSeconds: 705, tabSwitches: 2 }
+        { fullName: "Trần Gia Huy", className: "12A1", examCode: "TP12", score: 10, durationSeconds: 438, tabSwitches: 0, attempt: 1 },
+        { fullName: "Lê Ngọc Khánh Vy", className: "12A1", examCode: "TP12", score: 9.5, durationSeconds: 512, tabSwitches: 0, attempt: 1 },
+        { fullName: "Phạm Quốc Bảo", className: "12A2", examCode: "TP12", score: 9.5, durationSeconds: 589, tabSwitches: 0, attempt: 1 },
+        { fullName: "Phạm Quốc Bảo", className: "12A2", examCode: "TP12", score: 10, durationSeconds: 410, tabSwitches: 0, attempt: 2 },
+        { fullName: "Nguyễn Hoàng Phúc", className: "12A1", examCode: "TP12", score: 8.75, durationSeconds: 615, tabSwitches: 1, attempt: 1 },
+        { fullName: "Võ Thị Thanh Trúc", className: "12A2", examCode: "TP12", score: 8.5, durationSeconds: 640, tabSwitches: 0, attempt: 1 },
+        { fullName: "Đặng Minh Khoa", className: "12A3", examCode: "TP12", score: 7.5, durationSeconds: 705, tabSwitches: 2, attempt: 1 }
       ],
       KS12: [
-        { fullName: "Nguyễn Thảo Nhi", className: "12A1", examCode: "KS12", score: 10, durationSeconds: 390, tabSwitches: 0 },
-        { fullName: "Huỳnh Tấn Phát", className: "12A2", examCode: "KS12", score: 9.0, durationSeconds: 475, tabSwitches: 0 },
-        { fullName: "Bùi Anh Thư", className: "12A1", examCode: "KS12", score: 8.75, durationSeconds: 520, tabSwitches: 0 },
-        { fullName: "Lý Hoàng Nam", className: "12A3", examCode: "KS12", score: 7.5, durationSeconds: 610, tabSwitches: 1 }
+        { fullName: "Nguyễn Thảo Nhi", className: "12A1", examCode: "KS12", score: 10, durationSeconds: 390, tabSwitches: 0, attempt: 1 },
+        { fullName: "Huỳnh Tấn Phát", className: "12A2", examCode: "KS12", score: 9.0, durationSeconds: 475, tabSwitches: 0, attempt: 1 },
+        { fullName: "Bùi Anh Thư", className: "12A1", examCode: "KS12", score: 8.75, durationSeconds: 520, tabSwitches: 0, attempt: 1 },
+        { fullName: "Lý Hoàng Nam", className: "12A3", examCode: "KS12", score: 7.5, durationSeconds: 610, tabSwitches: 1, attempt: 1 }
       ]
     };
 
@@ -1756,6 +1776,7 @@
 
       tabGotoLobby: $('tab-goto-lobby'),
       tabGotoLb: $('tab-goto-lb'),
+      btnRetryExam: $('btn-retry-exam'),
       btnViewLeaderboard: $('btn-view-leaderboard'),
       lbCodeSelect: $('lb-code-select'),
       btnLbRefresh: $('btn-lb-refresh'),
@@ -1936,6 +1957,41 @@
       } catch (_) {}
     }
 
+    function loadLocalHistory() {
+      try {
+        const raw = localStorage.getItem(QUICKTEST_CONFIG.historyKey);
+        return raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function appendLocalHistory(entry) {
+      const list = loadLocalHistory();
+      list.push(entry);
+      try {
+        localStorage.setItem(QUICKTEST_CONFIG.historyKey, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function getNextAttemptNumber(fullName, className, examCode) {
+      const hist = loadLocalHistory();
+      const fnKey = String(fullName || '').trim().toLowerCase();
+      const clKey = String(className || '').trim().toLowerCase();
+      const cdKey = String(examCode || '').trim().toUpperCase();
+      let maxAtt = 0;
+      hist.forEach((h) => {
+        if (
+          String(h.fullName || '').trim().toLowerCase() === fnKey &&
+          String(h.className || '').trim().toLowerCase() === clKey &&
+          String(h.examCode || '').trim().toUpperCase() === cdKey
+        ) {
+          if ((Number(h.attempt) || 1) > maxAtt) maxAtt = Number(h.attempt) || 1;
+        }
+      });
+      return maxAtt + 1;
+    }
+
     // =========================================================================
     // VIEW SWITCHING & LOBBY
     // =========================================================================
@@ -1947,10 +2003,41 @@
     }
 
     // =========================================================================
-    // BẢNG XẾP HẠNG (LEADERBOARD) — fetchLeaderboard(examCode)
+    // BẢNG XẾP HẠNG (LEADERBOARD) — fetchLeaderboard(examCode) + RANKING_MODE
     // =========================================================================
-    function sortLeaderboardRows(rows) {
-      return rows.slice().sort((a, b) => {
+    function applyRankingMode(rows) {
+      const byStudent = new Map();
+      rows.forEach((r, idx) => {
+        const key = `${String(r.fullName || '').trim().toLowerCase()}|${String(r.className || '').trim().toLowerCase()}`;
+        if (!byStudent.has(key)) byStudent.set(key, []);
+        byStudent.get(key).push({
+          ...r,
+          attempt: Number(r.attempt) || 1,
+          _order: idx
+        });
+      });
+
+      const picked = [];
+      byStudent.forEach((entries) => {
+        const totalAttempts = Math.max(entries.length, ...entries.map((e) => e.attempt));
+        let chosen;
+        if (RANKING_MODE === 'best') {
+          chosen = entries.slice().sort((a, b) => {
+            const d = (Number(b.score) || 0) - (Number(a.score) || 0);
+            if (Math.abs(d) > 1e-6) return d;
+            return (Number(a.durationSeconds) || 99999) - (Number(b.durationSeconds) || 99999);
+          })[0];
+        } else {
+          // Default "first": chỉ lấy lần làm đầu tiên (attempt nhỏ nhất / nộp sớm nhất)
+          chosen = entries.slice().sort((a, b) => {
+            if (a.attempt !== b.attempt) return a.attempt - b.attempt;
+            return a._order - b._order;
+          })[0];
+        }
+        picked.push({ ...chosen, totalAttempts });
+      });
+
+      return picked.sort((a, b) => {
         const diffScore = (Number(b.score) || 0) - (Number(a.score) || 0);
         if (Math.abs(diffScore) > 1e-6) return diffScore;
         return (Number(a.durationSeconds) || 99999) - (Number(b.durationSeconds) || 99999);
@@ -2007,25 +2094,19 @@
 
       const { rows, source } = await fetchLeaderboard(code);
 
-      // Merge current student's local submitted result if not already in the list
+      // Merge current student's local history for this examCode so RANKING_MODE ("first" / "best") works immediately
       const myName = session && session.fullName ? session.fullName.trim() : '';
-      if (session && session.submitted && session.result && session.examCode === code) {
+      const localHist = loadLocalHistory().filter((h) => String(h.examCode || '').toUpperCase() === code);
+      localHist.forEach((h) => {
         const exists = rows.some(
-          (r) => r.fullName.trim().toLowerCase() === myName.toLowerCase() && Math.abs(Number(r.score) - session.result.score) < 0.01
+          (r) =>
+            String(r.fullName || '').trim().toLowerCase() === String(h.fullName || '').trim().toLowerCase() &&
+            Number(r.attempt || 1) === Number(h.attempt || 1)
         );
-        if (!exists) {
-          rows.push({
-            fullName: session.fullName,
-            className: session.className,
-            examCode: session.examCode,
-            score: session.result.score,
-            durationSeconds: session.result.durationSeconds,
-            tabSwitches: session.tabSwitches
-          });
-        }
-      }
+        if (!exists) rows.push({ ...h });
+      });
 
-      const sorted = sortLeaderboardRows(rows);
+      const sorted = applyRankingMode(rows);
       renderLeaderboardUI(sorted, myName, source);
 
       dom.btnLbRefresh.disabled = false;
@@ -2034,11 +2115,20 @@
 
     function renderLeaderboardUI(sorted, myName, source) {
       const isMe = (name) => myName && String(name || '').trim().toLowerCase() === myName.toLowerCase();
+      const modeText =
+        RANKING_MODE === 'best'
+          ? 'Chế độ: Điểm cao nhất'
+          : 'Chế độ: Chỉ tính lần làm đầu tiên (Lần 1)';
 
       dom.lbMetaNote.textContent =
         source === 'live'
-          ? `Đã đồng bộ trực tiếp từ Google Sheets • Tổng ${sorted.length} lượt nộp bài (xếp theo Điểm cao → Thời gian nhanh).`
-          : `Đang hiển thị dữ liệu mẫu minh họa (${sorted.length} học sinh). Cập nhật Apps Script (Deploy phiên bản mới) để nhận điểm trực tiếp từ Google Sheets.`;
+          ? `Đã đồng bộ Google Sheets • ${sorted.length} học sinh • ${modeText}.`
+          : `Dữ liệu mẫu minh họa (${sorted.length} học sinh) • ${modeText}.`;
+
+      const attemptTag = (item) =>
+        item.totalAttempts > 1 || item.attempt > 1
+          ? `<span class="attempt-pill">Lần ${item.attempt}</span>`
+          : '';
 
       // Top 3 Podium
       const top3 = sorted.slice(0, 3);
@@ -2056,7 +2146,7 @@
           return `
             <div class="podium-card rank-${rank}${meFlag ? ' is-me' : ''}">
               <div class="podium-medal">#${rank}</div>
-              <div class="podium-name">${item.fullName}${meFlag ? '<span class="me-pill">Bạn</span>' : ''}</div>
+              <div class="podium-name">${item.fullName}${meFlag ? '<span class="me-pill">Bạn</span>' : ''}${attemptTag(item)}</div>
               <div class="podium-class">Lớp ${item.className}</div>
               <div class="podium-score">${Number(item.score).toFixed(2).replace('.', ',')}</div>
               <div class="podium-time">⏱ ${formatMMSS(item.durationSeconds)}${tabWarn}</div>
@@ -2083,7 +2173,7 @@
           return `
             <tr class="${meFlag ? 'is-me' : ''}">
               <td><span class="rank-num">${rank}</span></td>
-              <td>${item.fullName}${meFlag ? '<span class="me-pill">Bạn</span>' : ''}</td>
+              <td>${item.fullName}${meFlag ? '<span class="me-pill">Bạn</span>' : ''}${attemptTag(item)}</td>
               <td>${item.className}</td>
               <td><strong style="color:var(--primary);">${Number(item.score).toFixed(2).replace('.', ',')}</strong></td>
               <td>${formatMMSS(item.durationSeconds)}</td>
@@ -2149,18 +2239,60 @@
 
       const now = Date.now();
       const durationMs = (examDef.durationMinutes || QUICKTEST_CONFIG.durationMinutes) * 60 * 1000;
+      const attemptNum = getNextAttemptNumber(fullName, className, examDef.code);
 
       session = {
         examCode: examDef.code,
         examTitle: examDef.title,
         fullName,
         className,
+        attempt: attemptNum,
         startedAt: now,
         endAt: now + durationMs,
         currentIndex: 0,
         tabSwitches: 0,
         questions: buildShuffledExam(examDef),
         answers: {}, // keyed by q.id
+        submitted: false,
+        submittedAt: null,
+        solutionsUnlocked: QUICKTEST_CONFIG.showSolutionsAfterSubmit,
+        result: null,
+        sheetSent: false
+      };
+
+      saveSession();
+      enterExamView();
+    }
+
+    function retryCurrentExam() {
+      if (!session) return;
+      const examDef = QUICKTEST_BANK[session.examCode];
+      if (!examDef) return;
+
+      const prevFullName = session.fullName;
+      const prevClassName = session.className;
+      const nextAttempt = Math.max(
+        (Number(session.attempt) || 1) + 1,
+        getNextAttemptNumber(prevFullName, prevClassName, examDef.code)
+      );
+
+      clearSession();
+
+      const now = Date.now();
+      const durationMs = (examDef.durationMinutes || QUICKTEST_CONFIG.durationMinutes) * 60 * 1000;
+
+      session = {
+        examCode: examDef.code,
+        examTitle: examDef.title,
+        fullName: prevFullName,
+        className: prevClassName,
+        attempt: nextAttempt,
+        startedAt: now,
+        endAt: now + durationMs,
+        currentIndex: 0,
+        tabSwitches: 0,
+        questions: buildShuffledExam(examDef),
+        answers: {},
         submitted: false,
         submittedAt: null,
         solutionsUnlocked: QUICKTEST_CONFIG.showSolutionsAfterSubmit,
@@ -2373,7 +2505,8 @@
     }
 
     function enterExamView() {
-      dom.examBarTitle.textContent = `${session.examCode} • ${session.fullName} (${session.className})`;
+      const attLabel = (session.attempt || 1) > 1 ? ` • Lần ${session.attempt}` : '';
+      dom.examBarTitle.textContent = `${session.examCode}${attLabel} • ${session.fullName} (${session.className})`;
       showView('exam');
       renderCurrentQuestion();
       startTimer();
@@ -2476,8 +2609,20 @@
 
       session.submitted = true;
       session.submittedAt = Date.now();
+      session.attempt = Number(session.attempt) || 1;
       session.result = gradeSession();
       saveSession();
+
+      // Save to local attempt history (preserves Attempt 1 for RANKING_MODE = "first")
+      appendLocalHistory({
+        fullName: session.fullName,
+        className: session.className,
+        examCode: session.examCode,
+        score: session.result.score,
+        durationSeconds: session.result.durationSeconds,
+        tabSwitches: session.tabSwitches,
+        attempt: session.attempt
+      });
 
       enterResultView();
 
@@ -2486,6 +2631,7 @@
         fullName: session.fullName,
         className: session.className,
         examCode: session.examCode,
+        attempt: session.attempt,
         score: session.result.score,
         correctCount: session.result.correctCount,
         totalQuestions: session.result.totalQuestions,
@@ -2547,8 +2693,13 @@
     function enterResultView() {
       const r = session.result;
       dom.resScore.textContent = r.score.toFixed(2).replace('.', ',');
-      dom.resStudent.textContent = `${session.fullName} — ${session.className}`;
-      dom.resExamName.textContent = `${session.examCode} • ${session.examTitle}`;
+      const attNum = Number(session.attempt) || 1;
+      dom.resStudent.innerHTML = `${session.fullName} — ${session.className}<span class="attempt-pill">Lần ${attNum}</span>`;
+      const rankNote =
+        attNum > 1 && RANKING_MODE === 'first'
+          ? ' • (Tự ôn tập — Bảng xếp hạng vẫn giữ thành tích Lần 1)'
+          : '';
+      dom.resExamName.textContent = `${session.examCode} • ${session.examTitle}${rankNote}`;
       dom.resCorrect.textContent = `${r.correctCount}/${r.totalQuestions}`;
       dom.resDuration.textContent = formatMMSS(r.durationSeconds);
       dom.resTabs.textContent = String(session.tabSwitches);
@@ -2658,6 +2809,7 @@
       dom.btnCloseTabWarn.addEventListener('click', () => { dom.modalTabWarn.hidden = true; });
       dom.btnForceSubmitCheat.addEventListener('click', () => finalizeAndSubmit(true));
 
+      dom.btnRetryExam.addEventListener('click', retryCurrentExam);
       dom.btnTeacherUnlockSol.addEventListener('click', () => openTeacherPassModal('unlock-solutions'));
       dom.btnNewTest.addEventListener('click', () => openTeacherPassModal('new-test'));
       dom.tabGotoLb.addEventListener('click', () => openLeaderboard(dom.inputCode.value));
