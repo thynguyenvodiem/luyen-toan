@@ -1,12 +1,12 @@
 /**
  * scene3d.js
- * Interactive 3D Canvas renderer for "Thể tích vật thể khi biết diện tích thiết diện S(x)":
- * - Renders 3D solid along Ox from x = a to x = b with soft burgundy gradient & dashed hidden back edges
- * - Supports 3 cross-section shapes: circle, square, equilateral triangle (scaled by sqrt(S(x)))
- * - Renders translucent perpendicular cutting plane at x & gold/brown hatched cross-section
- * - Supports parallel (orthographic) vs perspective projection toggle
- * - Supports show/hide labels toggle & label font-size scaling (%)
- * - Supports gentle drag-to-orbit + Home reset + 2x PNG export
+ * High-precision 3D Canvas renderer for "Thể tích vật thể khi biết diện tích thiết diện S(x)":
+ * - Cosine-clustered 140-slice sampling along [a, b] for silky-smooth tips even where S'(x) -> infinity
+ * - Exact analytical silhouette for circular cross-sections (zero polygonal kinks)
+ * - Correct silhouette & hidden-edge detection for square and equilateral triangle cross-sections
+ * - Seamless 45-degree diagonal hatching on the active cross-section
+ * - Generous auto-framing so solid, cutting plane, and labels never clip
+ * - Supports parallel (orthographic) vs perspective projection, drag-to-orbit, Home reset, and 2x PNG export
  */
 (function (global) {
   'use strict';
@@ -22,19 +22,17 @@
 
       this.defaultOptions = {
         showLabels: true,
-        fontScale: 105, // %
+        fontScale: 105,
         parallelProjection: true
       };
       this.options = { ...this.defaultOptions };
 
-      // Camera orbit angles (radians)
-      this.defaultCamera = { yaw: -0.42, pitch: 0.28 };
+      // Balanced 3/4 view angle so base cross-sections show clear 3D depth
+      this.defaultCamera = { yaw: -0.58, pitch: 0.24 };
       this.camera = { ...this.defaultCamera };
 
       this._isDragging = false;
       this._dragStart = null;
-      this._hatchPattern = null;
-
       this._bindInteractions();
     }
 
@@ -89,7 +87,7 @@
         const dx = e.clientX - this._dragStart.x;
         const dy = e.clientY - this._dragStart.y;
         this.camera.yaw = Math.max(-1.05, Math.min(0.45, this._dragStart.yaw + dx * 0.0055));
-        this.camera.pitch = Math.max(-0.15, Math.min(0.75, this._dragStart.pitch + dy * 0.0055));
+        this.camera.pitch = Math.max(-0.15, Math.min(0.70, this._dragStart.pitch + dy * 0.0055));
         this.render();
       });
 
@@ -115,43 +113,52 @@
         text: get('--text-primary', '#111827'),
         muted: get('--text-muted', '#64748b'),
         labelBg: get('--graph-label-bg', '#ffffff'),
-        solidTop: isDark ? 'rgba(185, 28, 60, 0.28)' : 'rgba(122, 16, 38, 0.20)',
-        solidBot: isDark ? 'rgba(185, 28, 60, 0.10)' : 'rgba(122, 16, 38, 0.07)',
+        solidTop: isDark ? 'rgba(185, 28, 60, 0.28)' : 'rgba(122, 16, 38, 0.19)',
+        solidMid: isDark ? 'rgba(185, 28, 60, 0.10)' : 'rgba(122, 16, 38, 0.06)',
+        solidBot: isDark ? 'rgba(185, 28, 60, 0.24)' : 'rgba(122, 16, 38, 0.16)',
         solidStroke: isDark ? '#e11d48' : '#7a1026',
-        solidBackStroke: isDark ? 'rgba(225, 29, 72, 0.42)' : 'rgba(122, 16, 38, 0.34)',
-        planeFill: isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(100, 116, 139, 0.10)',
-        planeStroke: isDark ? 'rgba(148, 163, 184, 0.55)' : 'rgba(71, 85, 105, 0.45)',
-        sliceFill: isDark ? 'rgba(217, 155, 38, 0.34)' : 'rgba(217, 155, 38, 0.30)',
-        sliceHatch: isDark ? 'rgba(250, 204, 21, 0.72)' : 'rgba(161, 98, 7, 0.65)',
+        solidBackStroke: isDark ? 'rgba(225, 29, 72, 0.44)' : 'rgba(122, 16, 38, 0.36)',
+        ribStroke: isDark ? 'rgba(225, 29, 72, 0.18)' : 'rgba(122, 16, 38, 0.14)',
+        planeFill: isDark ? 'rgba(148, 163, 184, 0.11)' : 'rgba(100, 116, 139, 0.09)',
+        planeStroke: isDark ? 'rgba(148, 163, 184, 0.50)' : 'rgba(71, 85, 105, 0.42)',
+        sliceFill: isDark ? 'rgba(217, 155, 38, 0.32)' : 'rgba(217, 155, 38, 0.28)',
+        sliceHatch: isDark ? 'rgba(250, 204, 21, 0.70)' : 'rgba(146, 64, 14, 0.58)',
         sliceStroke: isDark ? '#facc15' : '#92400e'
       };
     }
 
+    /**
+     * Seamless 45-degree continuous diagonal hatch pattern (zero broken dashes).
+     */
     _makeHatchPattern(ctx, fillColor, lineColor) {
+      const size = 12;
       const pCanvas = document.createElement('canvas');
-      pCanvas.width = 10;
-      pCanvas.height = 10;
+      pCanvas.width = size;
+      pCanvas.height = size;
       const pCtx = pCanvas.getContext('2d');
       pCtx.fillStyle = fillColor;
-      pCtx.fillRect(0, 0, 10, 10);
+      pCtx.fillRect(0, 0, size, size);
       pCtx.strokeStyle = lineColor;
-      pCtx.lineWidth = 1.5;
+      pCtx.lineWidth = 1.3;
       pCtx.beginPath();
-      pCtx.moveTo(-2, 10);
-      pCtx.lineTo(10, -2);
-      pCtx.moveTo(0, 12);
-      pCtx.lineTo(12, 0);
+      // Main diagonal + wrapped corners for seamless tiling
+      pCtx.moveTo(-size, size);
+      pCtx.lineTo(size, -size);
+      pCtx.moveTo(0, size);
+      pCtx.lineTo(size, 0);
+      pCtx.moveTo(0, size * 2);
+      pCtx.lineTo(size * 2, 0);
       pCtx.stroke();
       return ctx.createPattern(pCanvas, 'repeat');
     }
 
     /**
-     * Generate 2D cross-section profile points (y, z) in local normalized units for radius r.
+     * Generate 2D cross-section profile points (y, z) in local units for radius r.
      */
-    _crossSectionPoints(r, shape, segments = 48) {
+    _crossSectionPoints(r, shape, segments = 96) {
       const pts = [];
       if (shape === 'square') {
-        const s = r * 0.88;
+        const s = r * 0.84;
         pts.push({ y: -s, z: -s });
         pts.push({ y: s, z: -s });
         pts.push({ y: s, z: s });
@@ -159,15 +166,14 @@
         return pts;
       }
       if (shape === 'triangle') {
-        const R = r * 1.16;
-        // Equilateral triangle with horizontal bottom edge
+        // Centered equilateral triangle (fits neatly inside [-0.95r, +0.95r])
+        const R = r * 0.98;
         const angles = [Math.PI / 2, Math.PI / 2 + (2 * Math.PI) / 3, Math.PI / 2 + (4 * Math.PI) / 3];
         for (let i = 0; i < 3; i++) {
           pts.push({ y: R * Math.cos(angles[i]), z: R * Math.sin(angles[i]) });
         }
         return pts;
       }
-      // Default: circle
       for (let i = 0; i < segments; i++) {
         const t = (i / segments) * Math.PI * 2;
         pts.push({ y: r * Math.cos(t), z: r * Math.sin(t) });
@@ -175,10 +181,6 @@
       return pts;
     }
 
-    /**
-     * Project a 3D point (wx, wy, wz) in normalized scene coordinates to 2D canvas pixels.
-     * wx: along Ox (horizontal right), wy: depth (into/out of screen), wz: vertical up.
-     */
     _project(wx, wy, wz, cx, cy, scale) {
       const { yaw, pitch } = this.camera;
       const cosY = Math.cos(yaw);
@@ -186,19 +188,17 @@
       const cosP = Math.cos(pitch);
       const sinP = Math.sin(pitch);
 
-      // Rotate around vertical Z axis (yaw)
       const x1 = wx * cosY - wy * sinY;
       const y1 = wx * sinY + wy * cosY;
       const z1 = wz;
 
-      // Tilt by pitch around screen X axis
       const y2 = y1 * cosP - z1 * sinP;
       const z2 = y1 * sinP + z1 * cosP;
 
       let persp = 1;
       if (!this.options.parallelProjection) {
-        const camDist = 6.2;
-        persp = camDist / Math.max(1.5, camDist - y2);
+        const camDist = 6.8;
+        persp = camDist / Math.max(1.8, camDist - y2);
       }
 
       return {
@@ -206,6 +206,27 @@
         sy: cy - z2 * scale * persp,
         depth: y2
       };
+    }
+
+    /**
+     * Draw a smooth closed or open polyline with rounded joins.
+     */
+    _strokePath(ctx, pts2d, color, width, dash = [], closed = false) {
+      if (pts2d.length < 2) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(pts2d[0].sx, pts2d[0].sy);
+      for (let i = 1; i < pts2d.length; i++) {
+        ctx.lineTo(pts2d[i].sx, pts2d[i].sy);
+      }
+      if (closed) ctx.closePath();
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      if (dash.length) ctx.setLineDash(dash);
+      ctx.stroke();
+      ctx.restore();
     }
 
     render() {
@@ -242,21 +263,20 @@
         }
       }
 
-      // Normalize world coordinates: Ox maps [a, b] -> [-1.45, +1.45], max radius -> 0.85
-      const worldLen = 2.9;
-      const maxR = 0.86;
+      // World normalization & generous auto-framing (zero clipping on top/bottom/sides)
+      const worldLen = 2.85;
+      const maxR = 0.78;
       const toWorldX = (x) => ((x - midX) / span) * worldLen;
       const radiusAt = (x) => {
         const s = Math.max(0, fn(x));
         return maxS > 0 ? Math.sqrt(s / maxS) * maxR : 0;
       };
 
-      const scale = Math.min(w / 4.5, h / 2.9);
-      const cx = w * 0.50;
-      const cy = h * 0.53;
+      const scale = Math.min(w / 4.7, h / 3.35);
+      const cx = w * 0.49;
+      const cy = h * 0.54;
       const proj = (wx, wy, wz) => this._project(wx, wy, wz, cx, cy, scale);
 
-      // Helper to draw a closed 3D polygon
       const drawPoly = (pts3d, fillStyle, strokeStyle, lineWidth = 1.6, dash = []) => {
         if (pts3d.length < 2) return;
         ctx.save();
@@ -267,6 +287,8 @@
           else ctx.lineTo(pp.sx, pp.sy);
         });
         ctx.closePath();
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
         if (fillStyle) {
           ctx.fillStyle = fillStyle;
           ctx.fill();
@@ -280,69 +302,74 @@
         ctx.restore();
       };
 
-      // 1. Draw Ox axis behind solid (from a - margin to b + margin)
-      const axisStartWX = toWorldX(a) - 0.55;
-      const axisEndWX = toWorldX(b) + 0.65;
+      // 1. Subtle Ox axis line behind solid
+      const axisStartWX = toWorldX(a) - 0.52;
+      const axisEndWX = toWorldX(b) + 0.62;
       const pAxisStart = proj(axisStartWX, 0, 0);
       const pAxisEnd = proj(axisEndWX, 0, 0);
 
-      // Subtle guide axis line
       ctx.save();
       ctx.strokeStyle = colors.axis;
-      ctx.lineWidth = 1.6;
-      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 1.5;
+      ctx.globalAlpha = 0.45;
       ctx.beginPath();
       ctx.moveTo(pAxisStart.sx, pAxisStart.sy);
       ctx.lineTo(pAxisEnd.sx, pAxisEnd.sy);
       ctx.stroke();
       ctx.restore();
 
-      // 2. Build solid longitudinal slices from a to b
-      const numSlices = 44;
-      const rings = [];
+      // 2. Cosine-clustered 140 slices along [a, b] for silky-smooth curved tips
+      const numSlices = 140;
+      const sliceXs = [];
       for (let i = 0; i <= numSlices; i++) {
-        const x = a + (span * i) / numSlices;
-        const wx = toWorldX(x);
-        const r = radiusAt(x);
-        const profile = this._crossSectionPoints(r, shape, 40);
-        rings.push({
-          x,
-          wx,
-          r,
-          pts: profile.map((pt) => ({ x: wx, y: pt.y, z: pt.z }))
-        });
+        const u = 0.5 * (1 - Math.cos((Math.PI * i) / numSlices));
+        sliceXs.push(a + span * u);
       }
 
-      // Compute outer silhouette envelope for clean gradient fill
+      // Compute exact analytical top/bottom silhouette angles for circular cross-sections
+      const { yaw, pitch } = this.camera;
+      const circleThetaTop = Math.atan2(Math.cos(pitch), Math.sin(pitch) * Math.cos(yaw));
+      const circleThetaBot = circleThetaTop + Math.PI;
+
       const topEnv = [];
       const botEnv = [];
-      for (let i = 0; i <= numSlices; i++) {
-        const ring = rings[i];
-        let minSy = Infinity;
-        let maxSy = -Infinity;
-        let topP = null;
-        let botP = null;
-        for (let j = 0; j < ring.pts.length; j++) {
-          const pp = proj(ring.pts[j].x, ring.pts[j].y, ring.pts[j].z);
-          if (pp.sy < minSy) {
-            minSy = pp.sy;
-            topP = pp;
-          }
-          if (pp.sy > maxSy) {
-            maxSy = pp.sy;
-            botP = pp;
-          }
-        }
-        if (topP) topEnv.push(topP);
-        if (botP) botEnv.push(botP);
-      }
 
-      // Draw translucent burgundy gradient body
-      if (topEnv.length > 1 && botEnv.length > 1) {
+      if (shape === 'circle') {
+        for (let i = 0; i <= numSlices; i++) {
+          const x = sliceXs[i];
+          const wx = toWorldX(x);
+          const r = radiusAt(x);
+          topEnv.push(proj(wx, r * Math.cos(circleThetaTop), r * Math.sin(circleThetaTop)));
+          botEnv.push(proj(wx, r * Math.cos(circleThetaBot), r * Math.sin(circleThetaBot)));
+        }
+      } else {
+        // Polygon cross-section (square / triangle): track each vertex curve smoothly
+        const sampleMidProfile = this._crossSectionPoints(maxR, shape);
+        const vertCount = sampleMidProfile.length;
+        const vertexCurves = Array.from({ length: vertCount }, () => []);
+
+        for (let i = 0; i <= numSlices; i++) {
+          const x = sliceXs[i];
+          const wx = toWorldX(x);
+          const r = radiusAt(x);
+          const prof = this._crossSectionPoints(r, shape);
+          let bestTop = null;
+          let bestBot = null;
+          for (let v = 0; v < vertCount; v++) {
+            const pp = proj(wx, prof[v].y, prof[v].z);
+            vertexCurves[v].push(pp);
+            if (!bestTop || pp.sy < bestTop.sy) bestTop = pp;
+            if (!bestBot || pp.sy > bestBot.sy) bestBot = pp;
+          }
+          topEnv.push(bestTop);
+          botEnv.push(bestBot);
+        }
+
+        // Fill body gradient between top and bottom silhouette
         const grad = ctx.createLinearGradient(0, cy - maxR * scale, 0, cy + maxR * scale);
         grad.addColorStop(0, colors.solidTop);
-        grad.addColorStop(0.55, colors.solidBot);
-        grad.addColorStop(1, colors.solidTop);
+        grad.addColorStop(0.5, colors.solidMid);
+        grad.addColorStop(1, colors.solidBot);
 
         ctx.save();
         ctx.beginPath();
@@ -354,76 +381,117 @@
         ctx.fillStyle = grad;
         ctx.fill();
         ctx.restore();
+
+        // Classify each longitudinal ridge: outermost top/bottom ridges are ALWAYS solid;
+        // interior ridges are dashed if behind the average depth, solid if in front.
+        const midIdx = Math.floor(numSlices / 2);
+        const midPts = vertexCurves.map((c) => c[midIdx]);
+        const minMidSy = Math.min(...midPts.map((p) => p.sy));
+        const maxMidSy = Math.max(...midPts.map((p) => p.sy));
+        const avgMidDepth = midPts.reduce((acc, p) => acc + p.depth, 0) / vertCount;
+
+        for (let v = 0; v < vertCount; v++) {
+          const mp = midPts[v];
+          const isOuterSilhouette = Math.abs(mp.sy - minMidSy) < 2 || Math.abs(mp.sy - maxMidSy) < 2;
+          const isHiddenBack = !isOuterSilhouette && mp.depth < avgMidDepth;
+          this._strokePath(
+            ctx,
+            vertexCurves[v],
+            isHiddenBack ? colors.solidBackStroke : colors.solidStroke,
+            isHiddenBack ? 1.45 : 2.15,
+            isHiddenBack ? [6, 4] : []
+          );
+        }
       }
 
-      // Draw back-half dashed cross-section ring at x = a and x = b
-      const drawEndCap = (ring, isLeftCap) => {
-        if (ring.r < 0.015) return;
-        const projected = ring.pts.map((pt) => proj(pt.x, pt.y, pt.z));
-        // Fill end cap softly
-        drawPoly(ring.pts, colors.solidBot, null);
+      // For circular solid: fill gradient, draw subtle 3D ribs, and draw crisp analytical silhouette
+      if (shape === 'circle') {
+        const grad = ctx.createLinearGradient(0, cy - maxR * scale, 0, cy + maxR * scale);
+        grad.addColorStop(0, colors.solidTop);
+        grad.addColorStop(0.5, colors.solidMid);
+        grad.addColorStop(1, colors.solidBot);
 
-        // Split segments into front vs back using average depth
-        const avgDepth = projected.reduce((acc, p) => acc + p.depth, 0) / projected.length;
-        for (let i = 0; i < projected.length; i++) {
-          const p1 = projected[i];
-          const p2 = projected[(i + 1) % projected.length];
-          const segDepth = (p1.depth + p2.depth) / 2;
-          const isBack = isLeftCap ? segDepth < avgDepth : segDepth < avgDepth;
-          ctx.save();
-          ctx.beginPath();
-          ctx.moveTo(p1.sx, p1.sy);
-          ctx.lineTo(p2.sx, p2.sy);
-          ctx.strokeStyle = isBack ? colors.solidBackStroke : colors.solidStroke;
-          ctx.lineWidth = isBack ? 1.4 : 2.1;
-          if (isBack) ctx.setLineDash([5, 4]);
-          ctx.stroke();
-          ctx.restore();
+        ctx.save();
+        ctx.beginPath();
+        topEnv.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
+        for (let i = botEnv.length - 1; i >= 0; i--) {
+          ctx.lineTo(botEnv[i].sx, botEnv[i].sy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.restore();
+
+        // Subtle interior latitude ellipses for clear 3D volume feel
+        [0.25, 0.5, 0.75].forEach((frac) => {
+          const rx = a + span * frac;
+          if (Math.abs(rx - this.sliceX) < span * 0.07) return;
+          const rr = radiusAt(rx);
+          if (rr < 0.06) return;
+          const rwx = toWorldX(rx);
+          const pts = this._crossSectionPoints(rr, 'circle', 64).map((pt) => proj(rwx, pt.y, pt.z));
+          this._strokePath(ctx, pts, colors.ribStroke, 1.0, [4, 4], true);
+        });
+
+        // Crisp smooth top & bottom silhouette curves
+        this._strokePath(ctx, topEnv, colors.solidStroke, 2.25);
+        this._strokePath(ctx, botEnv, colors.solidStroke, 2.25);
+      }
+
+      // Draw end caps at x = a and x = b with smooth front/back split
+      const drawEndCap = (xEnd) => {
+        const rEnd = radiusAt(xEnd);
+        if (rEnd < 0.015) return;
+        const wxEnd = toWorldX(xEnd);
+        const rawPts = this._crossSectionPoints(rEnd, shape, 96);
+        const pts3d = rawPts.map((pt) => ({ x: wxEnd, y: pt.y, z: pt.z }));
+        const projected = pts3d.map((p) => proj(p.x, p.y, p.z));
+
+        drawPoly(pts3d, colors.solidMid, null);
+
+        if (shape === 'circle') {
+          const avgDepth = projected.reduce((acc, p) => acc + p.depth, 0) / projected.length;
+          const frontArc = [];
+          const backArc = [];
+          // Group contiguous front/back segments cleanly
+          let curRun = [];
+          let curIsBack = projected[0].depth < avgDepth;
+          const runs = [];
+          for (let i = 0; i <= projected.length; i++) {
+            const p = projected[i % projected.length];
+            const isBack = p.depth < avgDepth;
+            if (isBack !== curIsBack && curRun.length > 0) {
+              curRun.push(p);
+              runs.push({ isBack: curIsBack, pts: curRun });
+              curRun = [p];
+              curIsBack = isBack;
+            } else {
+              curRun.push(p);
+            }
+          }
+          if (curRun.length > 1) runs.push({ isBack: curIsBack, pts: curRun });
+          runs.forEach((run) => {
+            this._strokePath(
+              ctx,
+              run.pts,
+              run.isBack ? colors.solidBackStroke : colors.solidStroke,
+              run.isBack ? 1.5 : 2.15,
+              run.isBack ? [5, 4] : []
+            );
+          });
+          void frontArc;
+          void backArc;
+        } else {
+          this._strokePath(ctx, projected, colors.solidStroke, 2.0, [], true);
         }
       };
 
-      drawEndCap(rings[0], true);
-      drawEndCap(rings[rings.length - 1], false);
+      drawEndCap(a);
+      drawEndCap(b);
 
-      // Draw longitudinal ridge lines for square/triangle, or top/bottom silhouette for circle
-      if (shape === 'square' || shape === 'triangle') {
-        const vertCount = rings[0].pts.length;
-        const midRingProj = rings[Math.floor(numSlices / 2)].pts.map((pt) => proj(pt.x, pt.y, pt.z));
-        const avgMidDepth = midRingProj.reduce((acc, p) => acc + p.depth, 0) / vertCount;
-
-        for (let v = 0; v < vertCount; v++) {
-          const isBackEdge = midRingProj[v].depth < avgMidDepth - 0.05;
-          ctx.save();
-          ctx.beginPath();
-          for (let i = 0; i <= numSlices; i++) {
-            const pp = proj(rings[i].pts[v].x, rings[i].pts[v].y, rings[i].pts[v].z);
-            if (i === 0) ctx.moveTo(pp.sx, pp.sy);
-            else ctx.lineTo(pp.sx, pp.sy);
-          }
-          ctx.strokeStyle = isBackEdge ? colors.solidBackStroke : colors.solidStroke;
-          ctx.lineWidth = isBackEdge ? 1.4 : 2.1;
-          if (isBackEdge) ctx.setLineDash([5, 4]);
-          ctx.stroke();
-          ctx.restore();
-        }
-      } else {
-        // Circle silhouette outlines (top & bottom curves)
-        ctx.save();
-        ctx.strokeStyle = colors.solidStroke;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        topEnv.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
-        ctx.stroke();
-
-        ctx.beginPath();
-        botEnv.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // 3. Draw vertical cutting plane at sliceX
+      // 3. Draw vertical translucent cutting plane at sliceX
       const sliceWX = toWorldX(this.sliceX);
-      const planeHalf = maxR * 1.32;
+      const planeHalf = maxR * 1.16;
       const planeCorners = [
         { x: sliceWX, y: -planeHalf, z: -planeHalf },
         { x: sliceWX, y: planeHalf, z: -planeHalf },
@@ -432,26 +500,27 @@
       ];
       drawPoly(planeCorners, colors.planeFill, colors.planeStroke, 1.35);
 
-      // 4. Draw hatched cross-section at sliceX
+      // 4. Draw smoothly hatched cross-section at sliceX
       const sliceR = radiusAt(this.sliceX);
       if (sliceR > 0.008) {
-        const slicePts = this._crossSectionPoints(sliceR, shape, 48).map((pt) => ({
+        const slicePts = this._crossSectionPoints(sliceR, shape, 96).map((pt) => ({
           x: sliceWX,
           y: pt.y,
           z: pt.z
         }));
         const hatch = this._makeHatchPattern(ctx, colors.sliceFill, colors.sliceHatch);
-        drawPoly(slicePts, hatch, colors.sliceStroke, 2.3);
+        drawPoly(slicePts, hatch, colors.sliceStroke, 2.25);
       }
 
-      // 5. Draw Ox axis foreground arrow & key ticks (O, a, x, b)
-      const drawArrow = (from, to, color, width = 1.9) => {
+      // 5. Foreground Ox axis segments & arrowhead
+      const drawArrow = (from, to, color, width = 1.85) => {
         const angle = Math.atan2(to.sy - from.sy, to.sx - from.sx);
         const head = 9;
         ctx.save();
         ctx.strokeStyle = color;
         ctx.fillStyle = color;
         ctx.lineWidth = width;
+        ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(from.sx, from.sy);
         ctx.lineTo(to.sx, to.sy);
@@ -466,19 +535,9 @@
         ctx.restore();
       };
 
-      // Draw visible front axis segments + arrowhead
       drawArrow(proj(toWorldX(b), 0, 0), pAxisEnd, colors.axis, 1.8);
-      ctx.save();
-      ctx.strokeStyle = colors.axis;
-      ctx.lineWidth = 1.7;
-      ctx.beginPath();
-      ctx.moveTo(pAxisStart.sx, pAxisStart.sy);
-      const pA = proj(toWorldX(a), 0, 0);
-      ctx.lineTo(pA.sx, pA.sy);
-      ctx.stroke();
-      ctx.restore();
+      this._strokePath(ctx, [pAxisStart, proj(toWorldX(a), 0, 0)], colors.axis, 1.7);
 
-      // Key points on Ox
       const drawAxisDot = (xVal, color, radius = 4) => {
         const pp = proj(toWorldX(xVal), 0, 0);
         ctx.save();
@@ -495,11 +554,11 @@
 
       const dotA = drawAxisDot(a, colors.axis, 3.8);
       const dotB = drawAxisDot(b, colors.axis, 3.8);
-      const dotX = drawAxisDot(this.sliceX, colors.sliceStroke, 5);
+      const dotX = drawAxisDot(this.sliceX, colors.sliceStroke, 4.8);
       const hasOriginInside = a < 0 && b > 0;
       const dotO = hasOriginInside ? drawAxisDot(0, colors.axis, 3.5) : null;
 
-      // 6. Labels (controlled by showLabels & fontScale %)
+      // 6. On-canvas labels (respecting showLabels & fontScale %)
       if (this.options.showLabels) {
         const fs = (base) => Math.round((base * this.options.fontScale) / 100);
 
@@ -531,7 +590,6 @@
           ctx.restore();
         };
 
-        // Axis label x
         ctx.save();
         ctx.font = `italic 700 ${fs(15)}px Georgia, "Times New Roman", serif`;
         ctx.fillStyle = colors.axis;
@@ -540,7 +598,6 @@
         ctx.fillText('x', pAxisEnd.sx + 7, pAxisEnd.sy + 1);
         ctx.restore();
 
-        // Endpoint a (or O if a === 0)
         const labelA = Math.abs(a) < 1e-9 ? 'O' : formatCleanViNum(a);
         drawPill(labelA, dotA.sx, dotA.sy + 20, {
           size: 12.5,
@@ -549,7 +606,6 @@
           border: colors.planeStroke
         });
 
-        // Endpoint b (or O if b === 0)
         const labelB = Math.abs(b) < 1e-9 ? 'O' : formatCleanViNum(b);
         drawPill(labelB, dotB.sx, dotB.sy + 20, {
           size: 12.5,
@@ -558,7 +614,6 @@
           border: colors.planeStroke
         });
 
-        // Origin O if strictly between a and b
         if (dotO) {
           drawPill('O', dotO.sx, dotO.sy + 20, {
             size: 12.5,
@@ -568,9 +623,12 @@
           });
         }
 
-        // Current slice x label below Ox
         const sVal = Math.max(0, fn(this.sliceX));
-        const xLabelY = dotX.sy + (Math.abs(dotX.sx - dotA.sx) < 42 || Math.abs(dotX.sx - dotB.sx) < 42 ? 44 : 24);
+        const nearEnd =
+          Math.abs(dotX.sx - dotA.sx) < 46 ||
+          Math.abs(dotX.sx - dotB.sx) < 46 ||
+          (dotO && Math.abs(dotX.sx - dotO.sx) < 46);
+        const xLabelY = dotX.sy + (nearEnd ? 46 : 24);
         drawPill(`x = ${formatViNum(this.sliceX, 2)}`, dotX.sx, xLabelY, {
           size: 12.5,
           color: colors.sliceStroke,
@@ -578,9 +636,8 @@
           border: colors.sliceStroke
         });
 
-        // Cross-section area S(x) label above the cutting plane
-        const topPlanePt = proj(sliceWX, 0, Math.max(sliceR, 0.35) + 0.32);
-        drawPill(`S(x) = ${formatViNum(sVal, 2)}`, topPlanePt.sx, topPlanePt.sy - 12, {
+        const topPlanePt = proj(sliceWX, 0, Math.max(sliceR, 0.30) + 0.28);
+        drawPill(`S(x) = ${formatViNum(sVal, 2)}`, topPlanePt.sx, topPlanePt.sy - 10, {
           size: 13,
           color: colors.brand,
           bg: colors.labelBg,
@@ -589,9 +646,6 @@
       }
     }
 
-    /**
-     * Export crisp 2x PNG combining the 3D scene and optional freehand annotation canvas.
-     */
     exportPNG(annotationCanvas, filename = 'the-tich-thiet-dien.png') {
       const rect = this.canvas.getBoundingClientRect();
       const scale = 2;
