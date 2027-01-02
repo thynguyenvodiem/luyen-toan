@@ -1036,6 +1036,288 @@
       color: #fff;
       border-color: var(--primary);
     }
+    /* Split-View Export Studio Modal */
+    #cart-modal .modal-card {
+      max-width: 1280px;
+      width: 96vw;
+      height: 92vh;
+      max-height: 92vh;
+    }
+    .export-split-body {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .export-left-col {
+      width: 440px;
+      flex-shrink: 0;
+      overflow-y: auto;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      padding: 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .export-right-col {
+      flex: 1;
+      min-width: 0;
+      overflow-y: auto;
+      background: #e2e8f0;
+      padding: 18px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .cfg-group {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cfg-group-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+      color: var(--primary);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cfg-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 8px;
+    }
+    .cfg-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .cfg-seg {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .cfg-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .cfg-seg-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+    .export-list-scroll {
+      max-height: 175px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 2px;
+    }
+    .preview-toolbar {
+      width: 100%;
+      max-width: 794px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .preview-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #fff;
+      color: #111;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 11pt;
+      line-height: 1.48;
+      padding: 13mm 12mm 15mm;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+      border-radius: 3px;
+      position: relative;
+      overflow: hidden;
+      transform-origin: top center;
+    }
+    .a4-wm-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .a4-wm-text {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 46pt;
+      font-weight: 800;
+      color: #0f172a;
+      transform: rotate(-30deg);
+      white-space: nowrap;
+      letter-spacing: 3px;
+      user-select: none;
+    }
+    .a4-logo-wm {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 85mm;
+      opacity: 0.055;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .a4-content { position: relative; z-index: 2; }
+    .a4-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9pt;
+      padding: 4px 10px;
+      margin-bottom: 8px;
+      border-bottom: 1.2pt solid #7A0C24;
+      background: #F6F1F2;
+      color: #7A0C24;
+      font-weight: 700;
+    }
+    .a4-ftr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9pt;
+      padding-top: 5px;
+      margin-top: 14px;
+      border-top: 0.8pt solid #DFC8CD;
+      color: #7A0C24;
+      font-weight: 700;
+    }
+    .a4-box {
+      border: 1pt solid #7A0C24;
+      border-radius: 5px;
+      padding: 7px 10px;
+      display: grid;
+      grid-template-columns: 36% 64%;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 7px;
+      gap: 8px;
+    }
+    .a4-box-l { border-right: 0.8pt solid #DFC8CD; padding-right: 8px; font-size: 9.5pt; }
+    .a4-box-r { font-size: 10pt; }
+    .a4-box-title { color: #7A0C24; font-weight: 700; font-size: 12.5pt; text-transform: uppercase; line-height: 1.3; }
+    .a4-stu-line {
+      display: flex;
+      gap: 12px;
+      font-size: 10pt;
+      margin: 5px 0 10px;
+    }
+    .a4-stu-line span { flex: 1; border-bottom: 0.7pt dotted #475569; }
+    .a4-body.cols-2 {
+      column-count: 2;
+      column-gap: 7mm;
+      column-rule: 0.5pt solid #cbd5e1;
+      font-size: 10pt;
+    }
+    .a4-phan {
+      background: #F6F1F2;
+      border-left: 3.5pt solid #7A0C24;
+      padding: 4px 9px;
+      margin: 10px 0 6px;
+      font-weight: 700;
+      font-size: 10.5pt;
+      break-after: avoid;
+      column-span: all;
+    }
+    .a4-q { margin-bottom: 9px; break-inside: avoid; }
+    .a4-q-lbl { color: #7A0C24; font-weight: 700; }
+    .a4-mc { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; margin-top: 3px; padding-left: 10px; }
+    .a4-tf-list { display: flex; flex-direction: column; gap: 2px; margin-top: 3px; padding-left: 10px; }
+    .a4-tf-tbl { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 9.5pt; }
+    .a4-tf-tbl th, .a4-tf-tbl td { border: 0.6pt solid #94a3b8; padding: 3px 6px; }
+    .a4-tf-tbl th { background: #F6F1F2; color: #7A0C24; font-weight: 700; text-align: center; }
+    .a4-tf-tbl td.ds { width: 26px; text-align: center; }
+    .a4-kq { margin-top: 4px; text-align: right; font-weight: 700; font-size: 9.5pt; }
+    .a4-kq-box { display: inline-block; width: 32mm; height: 6.5mm; border: 0.8pt solid #334155; border-radius: 2px; vertical-align: middle; margin-left: 4px; }
+    .a4-lines { margin-top: 4px; }
+    .a4-line-dot { height: 5.5mm; border-bottom: 0.6pt dotted #94a3b8; }
+    .a4-sol { margin-top: 5px; padding-top: 3px; border-top: 0.5pt dashed #DFC8CD; font-size: 9.8pt; }
+    .a4-sol-lbl { color: #7A0C24; font-weight: 700; font-size: 9pt; }
+    .a4-sheet figure.tikz-figure { margin: 5px auto; text-align: center; }
+    .a4-sheet figure.tikz-figure img { max-width: 78%; max-height: 46mm; height: auto; }
+    .a4-sheet .math-table { border-collapse: collapse; margin: 4px auto; font-size: 9pt; }
+    .a4-sheet .math-table th, .a4-sheet .math-table td { border: 0.6pt solid #475569; padding: 2px 6px; }
+
+    /* Template visual themes inside Live Preview */
+    .a4-sheet.tpl-main-dethi .a4-hdr { background: transparent; border-bottom: 1.5pt double #1d4ed8; color: #1d4ed8; }
+    .a4-sheet.tpl-main-dethi .a4-box { border: 1.5pt double #1d4ed8; border-radius: 0; }
+    .a4-sheet.tpl-main-dethi .a4-box-l { border-right: 0.8pt solid #93c5fd; color: #b91c1c; }
+    .a4-sheet.tpl-main-dethi .a4-box-title { color: #1d4ed8; }
+    .a4-sheet.tpl-main-dethi .a4-phan { background: transparent; border-left: none; border-bottom: 1pt solid #1d4ed8; padding-left: 0; color: #1d4ed8; }
+    .a4-sheet.tpl-main-dethi .a4-q-lbl { color: #1d4ed8; }
+    .a4-sheet.tpl-main-de-cuong .a4-hdr { background: #eff6ff; border-bottom: 1pt solid #1e40af; color: #1e3a8a; }
+    .a4-sheet.tpl-main-de-cuong .a4-box { background: #f0f4ff; border-color: #93c5fd; }
+    .a4-sheet.tpl-main-de-cuong .a4-box-title { color: #1d4ed8; }
+    .a4-sheet.tpl-main-de-cuong .a4-phan { background: #f1f5f9; border-left-color: #1e293b; }
+    .a4-sheet.tpl-main2cot .a4-hdr { background: transparent; border-bottom: 0.7pt solid #334155; color: #0f172a; }
+    .a4-sheet.tpl-main2cot .a4-box { border: 0.8pt solid #334155; }
+    .a4-sheet.tpl-main2cot .a4-box-title { color: #0f172a; }
+    .a4-sheet.tpl-main2cot .a4-phan { background: transparent; border-left: none; padding: 3px 0; color: #0f172a; text-transform: uppercase; }
+    .a4-sheet.tpl-main2cot .a4-q-lbl { color: #6b21a8; }
+
+    @media (max-width: 960px) {
+      .export-split-body { flex-direction: column; overflow-y: auto; }
+      .export-left-col { width: 100%; border-right: none; border-bottom: 1px solid var(--border); overflow-y: visible; }
+      .export-right-col { overflow-y: visible; padding: 12px; }
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #a4-preview-sheet, #a4-preview-sheet * { visibility: visible !important; }
+      #a4-preview-sheet {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 210mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        transform: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .a4-q { break-inside: avoid; }
+    }
+
     .tex-output-box {
       display: none;
       flex-direction: column;
@@ -1490,9 +1772,9 @@
     <strong>Lớp Toán Cô Nguyễn Võ Diễm Thy</strong> • ĐT / Zalo: <a href="tel:0937251099" style="color:var(--primary);font-weight:700;text-decoration:none;">0937 251 099</a>
   </footer>
 
-  <!-- Modal Xuất đề (PDF · Word Equation · Word MathType · LaTeX + chọn file main mẫu) -->
+  <!-- Modal Xuất đề (Split View: Cột trái tùy chỉnh · Cột phải Live Preview A4) -->
   <div class="modal-backdrop" id="cart-modal" onclick="closeCartModal()">
-    <div class="modal-card" style="max-width:780px;" onclick="event.stopPropagation()">
+    <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-head">
         <h3>Xuất tài liệu (PDF · Word · MathType · LaTeX)</h3>
         <button class="btn" style="padding:5px 10px;" onclick="closeCartModal()">✕</button>
@@ -1501,37 +1783,139 @@
         <button type="button" class="modal-tab-btn active" id="mtab-full" onclick="setExportTab('full')"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> 1. Xuất nguyên đề</button>
         <button type="button" class="modal-tab-btn" id="mtab-custom" onclick="setExportTab('custom')"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> 2. Chọn câu theo chương (<span id="modal-cart-count">0</span>)</button>
       </div>
-      <div class="pdf-opts-box">
-        <div class="pdf-engine-badge" id="pdf-engine-badge"><span class="status-dot"></span>Đang kiểm tra kết nối máy xuất tài liệu...</div>
-        <div class="pdf-opts-grid">
-          <div class="pdf-field">
-            <label for="pdf-title">Tiêu đề đề thi</label>
-            <input type="text" id="pdf-title" value="Đề ôn tập Toán" placeholder="VD: Đề thi Học kỳ I - THPT Bùi Thị Xuân" />
-          </div>
-          <div class="pdf-field">
-            <label for="pdf-grade">Chân trang (Lớp)</label>
-            <input type="text" id="pdf-grade" value="Toán 12" placeholder="VD: Toán 12" />
-          </div>
-          <div class="pdf-field">
-            <label for="pdf-mode">Kiểu xuất tài liệu</label>
-            <select id="pdf-mode">
-              <option value="dethi_only">Chỉ đề thi (không đáp án, không lời giải)</option>
-              <option value="dethi_ans" selected>Đề thi + Bảng đáp án (không lời giải)</option>
-              <option value="loigiai_ans">Đề thi + Lời giải chi tiết + Bảng đáp án</option>
-            </select>
-          </div>
-          <div class="pdf-field">
-            <label for="pdf-template">File main mẫu (.tex — thư mục main-latex)</label>
-            <div class="tpl-select-row">
-              <select id="pdf-template" onchange="onTemplateSelectChange()">
-                <option value="mainnoc.tex">mainnoc.tex — Mẫu chuẩn</option>
+
+      <div class="export-split-body">
+        <div class="export-left-col">
+          <div class="pdf-engine-badge" id="pdf-engine-badge"><span class="status-dot"></span>Đang kiểm tra kết nối máy xuất tài liệu...</div>
+
+          <div class="cfg-group">
+            <div class="cfg-group-title">Mẫu LaTeX &amp; Kiểu xuất</div>
+            <div class="pdf-field">
+              <label for="pdf-template">File main mẫu (.tex)</label>
+              <div class="tpl-select-row">
+                <select id="pdf-template" onchange="onTemplateSelectChange()">
+                  <option value="mainnoc.tex">mainnoc.tex — Mẫu đề đỏ đô chuẩn</option>
+                </select>
+                <button type="button" class="btn-tpl-refresh" title="Tải lại danh sách file main" onclick="checkLocalPdfServer(true)">↻</button>
+              </div>
+            </div>
+            <div class="pdf-field">
+              <label for="pdf-mode">Kiểu xuất tài liệu</label>
+              <select id="pdf-mode" onchange="onExportConfigChange()">
+                <option value="dethi_only">Chỉ đề thi (không đáp án, không lời giải)</option>
+                <option value="dethi_ans" selected>Đề thi + Bảng đáp án (không lời giải)</option>
+                <option value="loigiai_ans">Đề thi + Lời giải chi tiết + Bảng đáp án</option>
               </select>
-              <button type="button" class="btn-tpl-refresh" title="Tải lại danh sách file main trong thư mục main-latex" onclick="checkLocalPdfServer(true)">↻</button>
+            </div>
+            <div class="pdf-field">
+              <label for="pdf-title">Tiêu đề đề thi</label>
+              <input type="text" id="pdf-title" value="Đề ôn tập Toán" oninput="onExportConfigChange()" placeholder="VD: Đề thi Học kỳ I - THPT Bùi Thị Xuân" />
+            </div>
+          </div>
+
+          <div class="cfg-group">
+            <div class="cfg-group-title">
+              <span id="cart-list-heading">Chọn đề / Câu hỏi</span>
+            </div>
+            <div class="export-list-scroll" id="cart-modal-body"></div>
+          </div>
+
+          <div class="cfg-group">
+            <div class="cfg-group-title">Trình bày</div>
+            <div class="cfg-toggle-row">
+              <span>Câu Đúng / Sai</span>
+              <div class="cfg-seg">
+                <button type="button" class="cfg-seg-btn active" data-cfg="tfStyle" data-val="list" onclick="setCfgToggle('tfStyle','list')">Từng dòng</button>
+                <button type="button" class="cfg-seg-btn" data-cfg="tfStyle" data-val="table" onclick="setCfgToggle('tfStyle','table')">Dạng bảng</button>
+              </div>
+            </div>
+            <div class="cfg-toggle-row">
+              <span>Câu trả lời ngắn</span>
+              <div class="cfg-seg">
+                <button type="button" class="cfg-seg-btn active" data-cfg="saBox" data-val="true" onclick="setCfgToggle('saBox',true)">Có ô điền</button>
+                <button type="button" class="cfg-seg-btn" data-cfg="saBox" data-val="false" onclick="setCfgToggle('saBox',false)">Không ô</button>
+              </div>
+            </div>
+            <div class="cfg-toggle-row">
+              <span>Dòng kẻ bản chỉ đề</span>
+              <div class="cfg-seg">
+                <button type="button" class="cfg-seg-btn active" data-cfg="linedSpace" data-val="false" onclick="setCfgToggle('linedSpace',false)">Không</button>
+                <button type="button" class="cfg-seg-btn" data-cfg="linedSpace" data-val="true" onclick="setCfgToggle('linedSpace',true)">Chừa dòng kẻ</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cfg-group">
+            <div class="cfg-group-title">Tiêu đề trang 1</div>
+            <div class="cfg-grid-2">
+              <div class="pdf-field"><label for="cfg-soPhong">Sở / Phòng</label><input type="text" id="cfg-soPhong" placeholder="Sở GD&amp;ĐT..." oninput="onExportConfigChange()" /></div>
+              <div class="pdf-field"><label for="cfg-kyThi">Kỳ thi</label><input type="text" id="cfg-kyThi" placeholder="VD: Giữa học kì I" oninput="onExportConfigChange()" /></div>
+              <div class="pdf-field"><label for="cfg-truong">Trường</label><input type="text" id="cfg-truong" placeholder="THPT..." oninput="onExportConfigChange()" /></div>
+              <div class="pdf-field"><label for="cfg-namHoc">Năm học</label><input type="text" id="cfg-namHoc" placeholder="2026 - 2027" oninput="onExportConfigChange()" /></div>
+              <div class="pdf-field"><label for="cfg-toChuyenMon">Tổ chuyên môn</label><input type="text" id="cfg-toChuyenMon" placeholder="Tổ Toán" oninput="onExportConfigChange()" /></div>
+              <div class="pdf-field"><label for="cfg-monHoc">Môn</label><input type="text" id="cfg-monHoc" value="TOÁN" oninput="onExportConfigChange()" /></div>
+              <div class="pdf-field"><label for="cfg-maDe">Mã đề</label><input type="text" id="cfg-maDe" placeholder="101" oninput="onExportConfigChange()" /></div>
+              <div class="pdf-field"><label for="cfg-thoiGian">Thời gian (phút)</label><input type="number" id="cfg-thoiGian" value="90" min="5" max="300" oninput="onExportConfigChange()" /></div>
+            </div>
+            <div class="cfg-toggle-row" style="margin-top:2px;">
+              <span>Dòng Họ tên · Số báo danh</span>
+              <div class="cfg-seg">
+                <button type="button" class="cfg-seg-btn active" data-cfg="showStudentLine" data-val="true" onclick="setCfgToggle('showStudentLine',true)">Có</button>
+                <button type="button" class="cfg-seg-btn" data-cfg="showStudentLine" data-val="false" onclick="setCfgToggle('showStudentLine',false)">Không</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cfg-group">
+            <div class="cfg-group-title">Header &amp; Footer</div>
+            <div class="pdf-field"><label for="cfg-headerText">Dòng đầu trang</label><input type="text" id="cfg-headerText" value="GV: Nguyễn Võ Diễm Thy" oninput="onExportConfigChange()" /></div>
+            <div class="pdf-field"><label for="pdf-grade">Ghi chú chân trang (Lớp)</label><input type="text" id="pdf-grade" value="Toán 12" oninput="onExportConfigChange()" /></div>
+            <div class="cfg-toggle-row">
+              <span>Số trang</span>
+              <div class="cfg-seg">
+                <button type="button" class="cfg-seg-btn active" data-cfg="showPageNum" data-val="true" onclick="setCfgToggle('showPageNum',true)">Có</button>
+                <button type="button" class="cfg-seg-btn" data-cfg="showPageNum" data-val="false" onclick="setCfgToggle('showPageNum',false)">Không</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cfg-group">
+            <div class="cfg-group-title">Logo &amp; Chữ chìm (Watermark)</div>
+            <div class="cfg-toggle-row">
+              <span>Hiển thị logo (assets/logo.png)</span>
+              <div class="cfg-seg">
+                <button type="button" class="cfg-seg-btn active" data-cfg="showLogo" data-val="true" onclick="setCfgToggle('showLogo',true)">Có</button>
+                <button type="button" class="cfg-seg-btn" data-cfg="showLogo" data-val="false" onclick="setCfgToggle('showLogo',false)">Không</button>
+              </div>
+            </div>
+            <div class="cfg-toggle-row">
+              <span>Chữ chìm (Watermark)</span>
+              <div class="cfg-seg">
+                <button type="button" class="cfg-seg-btn active" data-cfg="showWatermark" data-val="false" onclick="setCfgToggle('showWatermark',false)">Không</button>
+                <button type="button" class="cfg-seg-btn" data-cfg="showWatermark" data-val="true" onclick="setCfgToggle('showWatermark',true)">Có</button>
+              </div>
+            </div>
+            <div id="wm-extra-fields" style="display:none; flex-direction:column; gap:6px;">
+              <div class="pdf-field"><label for="cfg-watermarkText">Nội dung chữ chìm (-30°)</label><input type="text" id="cfg-watermarkText" value="THYOREM MATHEMATICS" oninput="onExportConfigChange()" /></div>
+              <div class="pdf-field">
+                <label for="cfg-watermarkOpacity">Độ đậm chữ chìm: <span id="wm-opacity-val">7%</span></label>
+                <input type="range" id="cfg-watermarkOpacity" min="2" max="25" value="7" oninput="onExportConfigChange()" />
+              </div>
             </div>
           </div>
         </div>
+
+        <div class="export-right-col" id="export-right-col">
+          <div class="preview-toolbar">
+            <span id="preview-meta-label">Xem trước khổ giấy A4 (210 × 297 mm)</span>
+            <span id="preview-qcount-label">0 câu</span>
+          </div>
+          <div class="preview-stage" id="preview-stage">
+            <div class="a4-sheet tpl-mainnoc" id="a4-preview-sheet"></div>
+          </div>
+        </div>
       </div>
-      <div class="modal-body" id="cart-modal-body"></div>
+
       <div class="tex-output-box" id="tex-output-box">
         <div class="tex-output-head">
           <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -1770,7 +2154,7 @@
       }
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/bank.json?v=20270102105531');
+          const res = await fetch('data/bank.json?v=20270102112623');
           if (res.ok) {
             encryptedBundle = await res.json();
             return encryptedBundle;
@@ -1779,7 +2163,7 @@
       }
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/bank.js?v=20270102105531';
+        s.src = 'data/bank.js?v=20270102112623';
         s.onload = () => {
           encryptedBundle = window.BANK_ENCRYPTED || null;
           resolve(encryptedBundle);
@@ -2044,6 +2428,254 @@
       if (sel && sel.value) {
         try { localStorage.setItem(TPL_STORAGE_KEY, sel.value); } catch (e) {}
       }
+      renderA4Preview();
+    }
+
+    const EXPORT_CFG_KEY = 'coThy_exportConfig_v1';
+    const DEFAULT_EXPORT_CONFIG = {
+      tfStyle: 'list',
+      saBox: true,
+      linedSpace: false,
+      soPhong: '',
+      kyThi: '',
+      truong: '',
+      namHoc: '2026 - 2027',
+      toChuyenMon: 'Tổ Toán',
+      monHoc: 'TOÁN',
+      maDe: '',
+      thoiGian: '90',
+      showStudentLine: true,
+      headerText: 'GV: Nguyễn Võ Diễm Thy',
+      footerText: 'Toán 12',
+      showPageNum: true,
+      logoUrl: 'assets/logo.png',
+      showLogo: true,
+      showWatermark: false,
+      watermarkText: 'THYOREM MATHEMATICS',
+      watermarkOpacity: 7
+    };
+    let exportConfig = Object.assign({}, DEFAULT_EXPORT_CONFIG);
+
+    function loadExportConfig() {
+      try {
+        const raw = localStorage.getItem(EXPORT_CFG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            exportConfig = Object.assign({}, DEFAULT_EXPORT_CONFIG, parsed);
+          }
+        }
+      } catch (e) {}
+      if (!exportConfig.logoUrl) exportConfig.logoUrl = 'assets/logo.png';
+      syncExportConfigInputs();
+    }
+
+    function saveExportConfig() {
+      try { localStorage.setItem(EXPORT_CFG_KEY, JSON.stringify(exportConfig)); } catch (e) {}
+    }
+
+    function syncExportConfigInputs() {
+      const mapIds = {
+        'cfg-soPhong': 'soPhong',
+        'cfg-kyThi': 'kyThi',
+        'cfg-truong': 'truong',
+        'cfg-namHoc': 'namHoc',
+        'cfg-toChuyenMon': 'toChuyenMon',
+        'cfg-monHoc': 'monHoc',
+        'cfg-maDe': 'maDe',
+        'cfg-thoiGian': 'thoiGian',
+        'cfg-headerText': 'headerText',
+        'pdf-grade': 'footerText',
+        'cfg-watermarkText': 'watermarkText',
+        'cfg-watermarkOpacity': 'watermarkOpacity'
+      };
+      Object.entries(mapIds).forEach(([elId, key]) => {
+        const el = document.getElementById(elId);
+        if (el && exportConfig[key] !== undefined) el.value = String(exportConfig[key]);
+      });
+      document.querySelectorAll('.cfg-seg-btn[data-cfg]').forEach(btn => {
+        const k = btn.dataset.cfg;
+        const v = String(exportConfig[k]);
+        btn.classList.toggle('active', btn.dataset.val === v);
+      });
+      const wmBox = document.getElementById('wm-extra-fields');
+      if (wmBox) wmBox.style.display = exportConfig.showWatermark ? 'flex' : 'none';
+      const wmVal = document.getElementById('wm-opacity-val');
+      if (wmVal) wmVal.textContent = `${exportConfig.watermarkOpacity}%`;
+    }
+
+    function setCfgToggle(key, val) {
+      exportConfig[key] = val;
+      syncExportConfigInputs();
+      saveExportConfig();
+      renderA4Preview();
+    }
+
+    function onExportConfigChange() {
+      const read = (id, def = '') => (document.getElementById(id)?.value ?? def);
+      exportConfig.soPhong = read('cfg-soPhong').trim();
+      exportConfig.kyThi = read('cfg-kyThi').trim();
+      exportConfig.truong = read('cfg-truong').trim();
+      exportConfig.namHoc = read('cfg-namHoc').trim();
+      exportConfig.toChuyenMon = read('cfg-toChuyenMon').trim();
+      exportConfig.monHoc = read('cfg-monHoc', 'TOÁN').trim() || 'TOÁN';
+      exportConfig.maDe = read('cfg-maDe').trim();
+      exportConfig.thoiGian = String(read('cfg-thoiGian', '90')).trim() || '90';
+      exportConfig.headerText = read('cfg-headerText').trim();
+      exportConfig.footerText = read('pdf-grade', 'Toán 12').trim();
+      exportConfig.watermarkText = read('cfg-watermarkText', 'THYOREM MATHEMATICS').trim();
+      exportConfig.watermarkOpacity = Number(read('cfg-watermarkOpacity', '7')) || 7;
+      const wmVal = document.getElementById('wm-opacity-val');
+      if (wmVal) wmVal.textContent = `${exportConfig.watermarkOpacity}%`;
+      saveExportConfig();
+      renderA4Preview();
+    }
+
+    function scaleA4Preview() {
+      const stage = document.getElementById('preview-stage');
+      const sheet = document.getElementById('a4-preview-sheet');
+      if (!stage || !sheet) return;
+      const availW = Math.max(260, stage.clientWidth - 8);
+      const a4Px = 794; // 210mm at 96dpi
+      const scale = Math.min(1, availW / a4Px);
+      sheet.style.transform = scale < 0.99 ? `scale(${scale.toFixed(3)})` : 'none';
+      const rectH = sheet.scrollHeight || 1123;
+      stage.style.height = scale < 0.99 ? `${Math.ceil(rectH * scale)}px` : 'auto';
+    }
+
+    function renderA4Preview() {
+      const sheet = document.getElementById('a4-preview-sheet');
+      if (!sheet) return;
+
+      const tplName = (document.getElementById('pdf-template')?.value || 'mainnoc.tex').toLowerCase();
+      const mode = document.getElementById('pdf-mode')?.value || 'dethi_ans';
+      const title = (document.getElementById('pdf-title')?.value || 'Đề ôn tập Toán').trim();
+      const uids = getSelectedExportUids();
+      const selected = uids.map(u => questionMap.get(u)).filter(Boolean);
+
+      const qLbl = document.getElementById('preview-qcount-label');
+      if (qLbl) qLbl.textContent = `${selected.length} câu`;
+
+      const tplClass = tplName.includes('2cot')
+        ? 'tpl-main2cot'
+        : tplName.includes('dethi')
+          ? 'tpl-main-dethi'
+          : tplName.includes('cuong')
+            ? 'tpl-main-de-cuong'
+            : 'tpl-mainnoc';
+      sheet.className = `a4-sheet ${tplClass}`;
+
+      const showSol = mode === 'loigiai_ans' || mode === 'loigiai';
+      const showAns = mode !== 'dethi_only';
+      const isTwoCol = tplName.includes('2cot') && !showSol;
+
+      const metaLbl = document.getElementById('preview-meta-label');
+      if (metaLbl) {
+        metaLbl.textContent = `A4 · ${tplName}${isTwoCol ? ' (2 cột)' : showSol && tplName.includes('2cot') ? ' (1 cột lời giải)' : ''}`;
+      }
+
+      const mcQs = selected.filter(q => q.type === 'mc');
+      const tfQs = selected.filter(q => q.type === 'tf');
+      const saQs = selected.filter(q => q.type === 'sa');
+      const tlQs = selected.filter(q => q.type === 'tl');
+      const mcLabels = ['A', 'B', 'C', 'D'];
+      const tfLabels = ['a)', 'b)', 'c)', 'd)'];
+
+      const wmHtml = exportConfig.showWatermark && exportConfig.watermarkText
+        ? `<div class="a4-wm-overlay"><div class="a4-wm-text" style="opacity:${(exportConfig.watermarkOpacity / 100).toFixed(2)};">${escapeHtml(exportConfig.watermarkText)}</div></div>`
+        : '';
+      const logoWmHtml = exportConfig.showLogo
+        ? `<img class="a4-logo-wm" src="${escapeHtml(exportConfig.logoUrl || 'assets/logo.png')}" alt="" />`
+        : '';
+      const logoHdrHtml = exportConfig.showLogo
+        ? `<img src="${escapeHtml(exportConfig.logoUrl || 'assets/logo.png')}" alt="Logo" style="height:36px; width:auto; margin:0 auto 3px; display:block;" />`
+        : '';
+
+      const leftLines = [];
+      if (exportConfig.soPhong) leftLines.push(`<div>${escapeHtml(exportConfig.soPhong.toUpperCase())}</div>`);
+      if (exportConfig.truong) leftLines.push(`<div style="font-weight:700;">${escapeHtml(exportConfig.truong.toUpperCase())}</div>`);
+      if (exportConfig.toChuyenMon) leftLines.push(`<div>${escapeHtml(exportConfig.toChuyenMon)}</div>`);
+      leftLines.push(`<div style="font-weight:700;color:#7A0C24;margin-top:2px;">${exportConfig.maDe ? 'MÃ ĐỀ: ' + escapeHtml(exportConfig.maDe) : 'ĐỀ SỐ 1'}</div>`);
+      leftLines.push(`<div style="font-size:8.5pt;">Biên soạn: Nguyễn Võ Diễm Thy</div>`);
+
+      const subTop = [exportConfig.kyThi, exportConfig.namHoc ? `Năm học ${exportConfig.namHoc}` : ''].filter(Boolean).join(' — ');
+      const rightHtml = `
+        ${subTop ? `<div style="font-size:9pt;font-weight:700;margin-bottom:2px;">${escapeHtml(subTop.toUpperCase())}</div>` : ''}
+        <div class="a4-box-title">${escapeHtml(title)}</div>
+        <div style="font-size:9.5pt;margin-top:2px;"><strong>Môn: ${escapeHtml(exportConfig.monHoc || 'TOÁN')}</strong> — <em>Thời gian làm bài: ${escapeHtml(exportConfig.thoiGian || '90')} phút</em></div>
+      `;
+
+      const linesBlock = (!showSol && exportConfig.linedSpace)
+        ? `<div class="a4-lines"><div class="a4-line-dot"></div><div class="a4-line-dot"></div><div class="a4-line-dot"></div></div>`
+        : '';
+
+      function renderSec(roman, heading, items, fn) {
+        if (!items.length) return '';
+        return `<div class="a4-phan">${roman} | ${heading}</div>` + items.map((q, i) => fn(q, i + 1)).join('');
+      }
+
+      const solHtml = (q) => showSol ? `<div class="a4-sol"><span class="a4-sol-lbl">LỜI GIẢI:</span> ${q.solution}</div>` : '';
+
+      const bodyHtml = selected.length === 0
+        ? `<div style="text-align:center; padding:40px 16px; color:#64748b; font-family:system-ui,sans-serif;">Chưa có câu hỏi nào được chọn để xem trước.</div>`
+        : [
+            renderSec('PHẦN I', 'Trắc nghiệm nhiều phương án lựa chọn', mcQs, (q, n) => `
+              <div class="a4-q">
+                <div><span class="a4-q-lbl">Câu ${n}.</span> ${q.question}</div>
+                <div class="a4-mc">${(q.options || []).map((o, i) => `<div><strong>${mcLabels[i]}.</strong> ${o}</div>`).join('')}</div>
+                ${solHtml(q)}${linesBlock}
+              </div>
+            `),
+            renderSec('PHẦN II', 'Trắc nghiệm đúng sai', tfQs, (q, n) => {
+              const opts = q.options || [];
+              const tfBody = exportConfig.tfStyle === 'table'
+                ? `<table class="a4-tf-tbl"><thead><tr><th>Phát biểu</th><th>Đ</th><th>S</th></tr></thead><tbody>${opts.map((o, i) => `<tr><td><strong>${tfLabels[i]}</strong> ${o}</td><td class="ds"></td><td class="ds"></td></tr>`).join('')}</tbody></table>`
+                : `<div class="a4-tf-list">${opts.map((o, i) => `<div><strong>${tfLabels[i]}</strong> ${o}</div>`).join('')}</div>`;
+              return `<div class="a4-q"><div><span class="a4-q-lbl">Câu ${n}.</span> ${q.question}</div>${tfBody}${solHtml(q)}${linesBlock}</div>`;
+            }),
+            renderSec('PHẦN III', 'Trắc nghiệm trả lời ngắn', saQs, (q, n) => `
+              <div class="a4-q">
+                <div><span class="a4-q-lbl">Câu ${n}.</span> ${q.question}</div>
+                ${exportConfig.saBox ? `<div class="a4-kq">KQ: <span class="a4-kq-box"></span></div>` : ''}
+                ${solHtml(q)}${linesBlock}
+              </div>
+            `),
+            renderSec('PHẦN IV', 'Tự luận', tlQs, (q, n) => `
+              <div class="a4-q"><div><span class="a4-q-lbl">Câu ${n}.</span> ${q.question}</div>${solHtml(q)}${linesBlock}</div>
+            `)
+          ].join('');
+
+      const ansPreview = (showAns && (mcQs.length || tfQs.length || saQs.length))
+        ? `<div style="margin-top:14px; padding-top:8px; border-top:1pt solid #7A0C24; column-span:all;">
+            <div style="background:#7A0C24;color:#fff;text-align:center;font-weight:700;padding:3px;border-radius:3px;font-size:10pt;margin-bottom:6px;">BẢNG ĐÁP ÁN</div>
+            ${mcQs.length ? `<div style="font-size:9pt;margin-bottom:4px;"><strong>Phần I:</strong> ${mcQs.map((q, i) => `${i + 1}.${mcLabels[q.correct] || '?'}`).join(' &nbsp; ')}</div>` : ''}
+            ${tfQs.length ? `<div style="font-size:9pt;margin-bottom:4px;"><strong>Phần II:</strong> ${tfQs.map((q, i) => `Câu ${i + 1}: ${(q.correct || []).map(v => v ? 'Đ' : 'S').join('')}`).join(' &nbsp; ')}</div>` : ''}
+            ${saQs.length ? `<div style="font-size:9pt;"><strong>Phần III:</strong> ${saQs.map((q, i) => `Câu ${i + 1}: ${escapeHtml(q.correct)}`).join(' &nbsp; ')}</div>` : ''}
+          </div>`
+        : '';
+
+      sheet.innerHTML = `
+        ${wmHtml}${logoWmHtml}
+        <div class="a4-content">
+          <div class="a4-hdr">
+            <span>${escapeHtml(exportConfig.headerText || 'GV: Nguyễn Võ Diễm Thy')}</span>
+            <span>${escapeHtml(exportConfig.footerText || 'Toán 12')}</span>
+          </div>
+          <div class="a4-box">
+            <div class="a4-box-l">${logoHdrHtml}${leftLines.join('')}</div>
+            <div class="a4-box-r">${rightHtml}</div>
+          </div>
+          ${exportConfig.showStudentLine ? `<div class="a4-stu-line"><div><strong>Họ và tên thí sinh:</strong></div><span></span><div><strong>Số báo danh:</strong></div><span style="max-width:30mm;"></span></div>` : ''}
+          <div class="a4-body ${isTwoCol ? 'cols-2' : ''}">${bodyHtml}${ansPreview}</div>
+          <div class="a4-ftr">
+            <span>${escapeHtml(exportConfig.showPageNum ? 'Trang 1' : '')}</span>
+            <span>${escapeHtml(exportConfig.footerText || 'Toán 12')}</span>
+          </div>
+        </div>
+      `;
+
+      renderKaTeX(sheet);
+      setTimeout(scaleA4Preview, 30);
     }
 
     function populateTemplateDropdown(templates) {
@@ -2179,9 +2811,11 @@
       }
       document.getElementById('mtab-full').classList.toggle('active', exportModalTab === 'full');
       document.getElementById('mtab-custom').classList.toggle('active', exportModalTab === 'custom');
+      loadExportConfig();
       syncPdfFieldsForTab();
       renderCartModalBody();
       document.getElementById('cart-modal').classList.add('open');
+      renderA4Preview();
       checkLocalPdfServer();
     }
     function closeCartModal() {
@@ -2255,6 +2889,9 @@
             </button>
           `;
         }).join('') + `</div>`;
+        const headingEl = document.getElementById('cart-list-heading');
+        if (headingEl) headingEl.textContent = 'Chọn đề có sẵn';
+        renderA4Preview();
         return;
       }
 
@@ -2299,6 +2936,11 @@
           </div>
         `;
       }).join('');
+      const headingEl = document.getElementById('cart-list-heading');
+      if (headingEl) {
+        headingEl.textContent = exportModalTab === 'full' ? 'Chọn đề có sẵn' : `Câu hỏi đã chọn (${cartIds.length})`;
+      }
+      renderA4Preview();
     }
 
     function setExportButtonsBusy(busy) {
@@ -2335,7 +2977,8 @@
               subtitle: 'Biên soạn: Nguyễn Võ Diễm Thy',
               gradeLabel,
               mode,
-              template
+              template,
+              config: exportConfig
             })
           });
           if (!res.ok) {
@@ -2402,7 +3045,8 @@
             subtitle: 'Biên soạn: Nguyễn Võ Diễm Thy',
             gradeLabel,
             mode,
-            formulaMode: isMt ? 'mathtype' : 'omml'
+            formulaMode: isMt ? 'mathtype' : 'omml',
+            config: exportConfig
           })
         });
         if (!res.ok) {
@@ -2468,7 +3112,8 @@
             gradeLabel,
             mode,
             template,
-            scope: lastExportedTex.scope
+            scope: lastExportedTex.scope,
+            config: exportConfig
           })
         });
         const data = await res.json();
@@ -2539,7 +3184,13 @@
       showToast(`Đã tải file ${active.filename}.`);
     }
 
+    window.addEventListener('resize', scaleA4Preview);
+
     function openBrowserPrintPdf(uids, title, gradeLabel, mode) {
+      renderA4Preview();
+      window.print();
+      return;
+    }
       const selected = uids.map(uid => questionMap.get(uid)).filter(Boolean);
       const mcQs = selected.filter(q => q.type === 'mc');
       const tfQs = selected.filter(q => q.type === 'tf');
