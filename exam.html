@@ -353,6 +353,8 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex: 1;
+      min-width: 0;
       overflow-x: auto;
       scrollbar-width: none;
       padding: 4px 0;
@@ -859,7 +861,13 @@
       gap: 8px;
     }
 
-    .table-wrap { overflow-x: auto; overflow-y: hidden; margin: 14px 0; }
+    .table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      margin: 14px 0;
+    }
     .math-table {
       width: 100%;
       border-collapse: collapse;
@@ -1227,15 +1235,21 @@
       .topbar .desktop-only { display: none; }
       .btn-top-float { bottom: 72px; right: 12px; width: 40px; height: 40px; font-size: 16px; }
     }
+    @media (max-width: 860px) {
+      .sec-full { display: none; }
+      .sec-short { display: inline; }
+      .sec-nav-btn { font-size: 12px; padding: 5px 10px; }
+    }
     @media (max-width: 640px) {
       .topbar .brand { display: none; }
       .exam-mobile-header { display: block; }
       .student-grid { grid-template-columns: 1fr; }
-      .section-navbar-inner { padding: 0 12px; }
-      .sec-full { display: none; }
-      .sec-short { display: inline; }
-      .sec-nav-btn { font-size: 12px; padding: 6px 11px; }
+      .section-navbar-inner { padding: 0 10px; }
+      .sec-nav-pills { gap: 4px; }
+      .sec-nav-btn { font-size: 11.5px; padding: 5px 8px; }
       .sec-nav-tools { display: none; }
+      .math-table { font-size: 12.5px; }
+      .math-table th, .math-table td { padding: 5px 6px; }
       .mc-grid { grid-template-columns: 1fr; }
       .tf-row { flex-direction: column; align-items: stretch; gap: 10px; }
       .tf-btns { justify-content: flex-end; }
@@ -1576,12 +1590,13 @@
     }
 
     function getDraftKey() {
-      return currentExam ? ('web_luyen_draft_v1_' + currentExam.id) : null;
+      if (!currentExam) return null;
+      return (isTeacherMode() ? 'web_luyen_draft_teacher_v1_' : 'web_luyen_draft_v1_') + currentExam.id;
     }
 
     function saveDraft() {
       const key = getDraftKey();
-      if (!key || isSubmitted || !isExamStarted || isTeacherMode()) return;
+      if (!key || isSubmitted || !isExamStarted) return;
       try {
         localStorage.setItem(key, JSON.stringify({
           started: true,
@@ -1609,16 +1624,16 @@
           remainingSeconds = Math.max(60, totalDurationSeconds - Math.floor(data.elapsedSeconds));
         }
 
+        const autoQs = questionsData.map((q, i) => ({ q, i })).filter(x => x.q.type !== 'tl');
+        const total = autoQs.length || questionsData.length;
         let answeredCount = 0;
-        for (let i = 0; i < questionsData.length; i++) {
-          if (isQuestionAnswered(i)) answeredCount++;
-        }
+        autoQs.forEach(x => { if (isQuestionAnswered(x.i)) answeredCount++; });
 
         if (data.started || answeredCount > 0) {
           const banner = document.getElementById('draft-banner');
           const txt = document.getElementById('draft-banner-text');
           if (banner && txt) {
-            txt.textContent = `💾 Đã tự động khôi phục bài làm dở (${answeredCount}/${questionsData.length} câu • còn lại ${formatTime(remainingSeconds)}).`;
+            txt.textContent = `Đã tự động khôi phục bài làm dở (${answeredCount}/${total} câu • còn lại ${formatTime(remainingSeconds)}).`;
             banner.classList.add('show');
           }
           return true;
@@ -2475,6 +2490,7 @@
         if (stuCard) stuCard.style.display = 'none';
         enterExamWorkspace(false);
       } else if (isTeacherMode()) {
+        loadDraft();
         enterExamWorkspace(false);
       } else if (loadDraft()) {
         enterExamWorkspace(false);
@@ -2516,7 +2532,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = `data/${safeId}.js?v=20270101224812`;
+      script.src = `data/${safeId}.js?v=20270102102543`;
       script.onload = () => {
         if (!window.EXAM_DATA) {
           showLoadError('File dữ liệu đề thi không hợp lệ.');
