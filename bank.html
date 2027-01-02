@@ -351,6 +351,84 @@
     .tree-topic-btn { font-size: 12px; color: var(--text-muted); padding: 5px 8px; line-height: 1.35; }
     .tree-topic-btn.active { color: var(--primary); font-weight: 700; }
 
+    /* Bank Summary Stats Bar */
+    .bank-stats-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .bank-stats-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .stat-chip strong {
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .stat-chip:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .stat-chip.warn {
+      background: var(--amber-bg);
+      border-color: #fde68a;
+      color: var(--amber);
+    }
+    .stat-chip.warn strong { color: #92400e; }
+    .stat-chip.ok {
+      background: var(--green-bg);
+      border-color: #bbf7d0;
+      color: #166534;
+    }
+    .stat-chip.ok strong { color: #166534; }
+    .btn-sync-web {
+      border: 1px solid #86efac;
+      background: #f0fdf4;
+      color: #166534;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-sync-web:hover:not(:disabled) {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
+    }
+    .btn-sync-web:disabled { opacity: 0.6; cursor: not-allowed; }
+
     /* Right Pane */
     .bank-main { min-width: 0; width: 100%; }
 
@@ -1365,6 +1443,15 @@
       </aside>
 
       <div class="bank-main">
+        <div class="bank-stats-bar" id="bank-stats-bar">
+          <div class="bank-stats-pills" id="bank-stats-pills">
+            <span class="stat-chip">Đang tải thống kê...</span>
+          </div>
+          <button type="button" class="btn-sync-web" id="btn-sync-github" style="display:none;" onclick="syncBankToGithub()" title="Đẩy toàn bộ mã ID và đề mới từ máy tính lên web để xem trên điện thoại">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            Đồng bộ lên Web (Điện thoại)
+          </button>
+        </div>
         <div class="bank-toolbar">
           <div class="bank-toolbar-top">
             <div>
@@ -1683,7 +1770,7 @@
       }
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/bank.json?v=20270102102543');
+          const res = await fetch('data/bank.json?v=20270102103519');
           if (res.ok) {
             encryptedBundle = await res.json();
             return encryptedBundle;
@@ -1692,7 +1779,7 @@
       }
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/bank.js?v=20270102102543';
+        s.src = 'data/bank.js?v=20270102103519';
         s.onload = () => {
           encryptedBundle = window.BANK_ENCRYPTED || null;
           resolve(encryptedBundle);
@@ -1759,8 +1846,13 @@
       document.getElementById('bank-app').style.display = 'block';
 
       loadCart();
+      renderBankStats();
       renderSidebarTree();
       renderBankQuestions();
+      checkLocalPdfServer().then(base => {
+        const syncBtn = document.getElementById('btn-sync-github');
+        if (syncBtn) syncBtn.style.display = base ? 'inline-flex' : 'none';
+      });
 
       if (new URLSearchParams(window.location.search).get('openCart') === '1') {
         openCartModal(cartIds.length > 0 ? 'custom' : 'full');
@@ -2032,6 +2124,8 @@
           if (forceNotify) showToast('Chưa kết nối được máy chủ local (127.0.0.1:8765).');
         }
       }
+      const syncBtn = document.getElementById('btn-sync-github');
+      if (syncBtn) syncBtn.style.display = localPdfServerUrl ? 'inline-flex' : 'none';
       return localPdfServerUrl;
     }
 
@@ -2954,11 +3048,77 @@
       btn.disabled = false;
       btn.textContent = 'Lưu mã ID';
       closeId6Modal();
+      renderBankStats();
       renderSidebarTree();
       renderBankQuestions();
       showToast(savedToTex
-        ? `Đã đổi ID thành ${newCode} (${q.meta.level}) & lưu vào file .tex gốc.`
+        ? `Đã lưu ID ${newCode} (${q.meta.level}) vào file .tex & đang tự động đồng bộ lên Web/Điện thoại...`
         : `Đã đổi ID thành ${newCode} (${q.meta.level}) trên trình duyệt này.`);
+    }
+
+    function renderBankStats() {
+      const box = document.getElementById('bank-stats-pills');
+      if (!box) return;
+      const qs = bankData.questions || [];
+      const exams = bankData.exams || [];
+      let g10 = 0, g11 = 0, g12 = 0, unclass = 0;
+      qs.forEach(q => {
+        const g = (q.meta && q.meta.grade) || 'Chưa phân loại';
+        if (g === 'Lớp 10') g10++;
+        else if (g === 'Lớp 11') g11++;
+        else if (g === 'Lớp 12') g12++;
+        else unclass++;
+      });
+
+      const unclassCls = unclass > 0 ? 'stat-chip warn' : 'stat-chip ok';
+      box.innerHTML = `
+        <button type="button" class="stat-chip" onclick="selectNode({kind:'ALL', label:'Tất cả câu hỏi'})">
+          Đề thi: <strong>${exams.length}</strong>
+        </button>
+        <button type="button" class="stat-chip" onclick="selectNode({kind:'ALL', label:'Tất cả câu hỏi'})">
+          Tổng câu hỏi: <strong>${qs.length}</strong>
+        </button>
+        <button type="button" class="stat-chip" onclick="selectNode({kind:'GRADE', grade:'Lớp 10', label:'Lớp 10'})">
+          Lớp 10: <strong>${g10}</strong>
+        </button>
+        <button type="button" class="stat-chip" onclick="selectNode({kind:'GRADE', grade:'Lớp 11', label:'Lớp 11'})">
+          Lớp 11: <strong>${g11}</strong>
+        </button>
+        <button type="button" class="stat-chip" onclick="selectNode({kind:'GRADE', grade:'Lớp 12', label:'Lớp 12'})">
+          Lớp 12: <strong>${g12}</strong>
+        </button>
+        <button type="button" class="${unclassCls}" onclick="selectNode({kind:'GRADE', grade:'Chưa phân loại', label:'Chưa phân loại'})">
+          Chưa phân loại: <strong>${unclass}</strong>
+        </button>
+      `;
+    }
+
+    async function syncBankToGithub() {
+      const btn = document.getElementById('btn-sync-github');
+      const serverBase = localPdfServerUrl || await checkLocalPdfServer();
+      if (!serverBase) {
+        alert('Chức năng đồng bộ lên Web cần chạy trên máy tính của cô (nơi đang bật máy chủ local 127.0.0.1:8765).');
+        return;
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = 'Đang đồng bộ lên Web...';
+      }
+      try {
+        const res = await fetch(`${serverBase}/api/publish-github`, { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok || !data || !data.ok) {
+          throw new Error((data && data.error) ? data.error : 'Không thể đồng bộ lên GitHub.');
+        }
+        showToast('Đã đồng bộ xong lên Web! Điện thoại tải lại trang sau 30 giây sẽ thấy ngay.');
+      } catch (err) {
+        alert('Lỗi đồng bộ lên Web:\n' + (err && err.message ? err.message : err));
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg> Đồng bộ lên Web (Điện thoại)`;
+        }
+      }
     }
     function selectNode(filterObj) {
       selectedFilter = filterObj;
