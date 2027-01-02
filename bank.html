@@ -1770,7 +1770,7 @@
       }
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/bank.json?v=20270102103519');
+          const res = await fetch('data/bank.json?v=20270102105531');
           if (res.ok) {
             encryptedBundle = await res.json();
             return encryptedBundle;
@@ -1779,7 +1779,7 @@
       }
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/bank.js?v=20270102103519';
+        s.src = 'data/bank.js?v=20270102105531';
         s.onload = () => {
           encryptedBundle = window.BANK_ENCRYPTED || null;
           resolve(encryptedBundle);
@@ -2064,7 +2064,10 @@
       }
 
       sel.innerHTML = availableTemplates.map(t => {
-        const txt = t.label ? `${t.name} — ${t.label}` : t.name;
+        const lbl = (t.label || '').trim();
+        const txt = (!lbl || lbl === t.name)
+          ? t.name
+          : (lbl.toLowerCase().startsWith(t.name.toLowerCase()) ? lbl : `${t.name} — ${lbl}`);
         return `<option value="${escapeHtml(t.name)}">${escapeHtml(txt)}</option>`;
       }).join('');
       sel.value = preferred;

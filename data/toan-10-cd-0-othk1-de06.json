@@ -455,13 +455,13 @@
       "question": "Người ta muốn thiết kế một vườn hoa hình chữ nhật nội tiếp trong một miếng đất hình tròn có đường kính bằng $50$ m (Hình vẽ bên). Xác định kích thước vườn hoa hình chữ nhật để tổng quãng đường đi xung quanh vườn hoa đó là $140$ m.<figure class=\"tikz-figure\"><img src=\"images/toan-10-cd-0-othk1-de06/p4-c2-de.svg\" alt=\"Hình minh họa p4-c2-de\" decoding=\"async\" /></figure>",
       "solution": "<figure class=\"tikz-figure\"><img src=\"images/toan-10-cd-0-othk1-de06/p4-c2-lg.svg\" alt=\"Hình minh họa p4-c2-lg\" decoding=\"async\" /></figure>\t\tĐặt các đỉnh của hình chữ nhật là $ABCD$.<br> Vì $ABCD$ nội tiếp hình tròn nên $AC$ là đường kính. Do đó $AC=50$ m.<br> Gọi chiều dài của hình chữ nhật là $x$ (m), ($x&gt;0$).<br> Khi đó $AB=DC=x$ (m).<br> Xét tam giác $ABC$ vuông tại $B$, ta có<br>$$\\begin{aligned}\n&amp;AC^2=AB^2+BC^2 \\text{ (định lý py – ta – go)} \\\\\n &amp;\\Leftrightarrow  50^2=x^2+BC^2 \\\\\n &amp;\\Leftrightarrow BC^2=2\\,500-x^2 \\\\\n &amp;\\Leftrightarrow BC=\\sqrt{2\\,500-x^2}.\n\\end{aligned}$$<br>\t\tTổng quãng đường đi xung quanh vườn chính là chu vi hình chữ nhật và bằng $140$ m, nên ta có<br>$$\\begin{aligned}\n&amp;2\\left(x+\\sqrt{2\\,500-x^2}\\right)=140 \\\\\n &amp;\\Leftrightarrow \\sqrt{2\\,500-x^2}=70-x, \\,(\\text{điều kiện }x\\le 70) \\\\\n &amp;\\Leftrightarrow 2\\,500-x^2=4\\,900-140x+x^2 \\\\\n &amp;\\Leftrightarrow 2x^2-140x+2\\,400=0 \\\\\n &amp;\\Leftrightarrow x=40 \\text{ (TM) hoặc }x=30\\text{ (TM)}.\n\\end{aligned}$$<br>\t\tNếu một cạnh bằng $40$ m thì cạnh còn lại là $30$ m, nếu một cạnh bằng $30$ m thì cạnh còn lại là $40$ m.<br> Vậy kích thước của hình chữ nhật là $40$ m và $30$ m.",
       "meta": {
-        "id6": "",
-        "grade": "Chưa phân loại",
-        "chapter": "Chưa phân loại",
-        "lesson": "Tổng hợp",
-        "topic": "",
-        "topicName": "",
-        "level": "Chưa rõ"
+        "id6": "0D7V3-6",
+        "grade": "Lớp 10",
+        "chapter": "Chương 7. Bất phương trình bậc 2 một ẩn",
+        "lesson": "Bài 3. Phương trình quy về phương trình bậc hai",
+        "topic": "Dạng 6",
+        "topicName": "Toán hình, toán thực tế ứng dụng phương trình quy về bậc 2",
+        "level": "Vận dụng"
       }
     },
     {
