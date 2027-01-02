@@ -1553,6 +1553,190 @@
     </div>
   </div>
 
+  
+  <style>
+    .thy-footer {
+      position: relative;
+      margin-top: 48px;
+      background: linear-gradient(180deg, #ffffff 0%, #fdf8f9 100%);
+      border-top: 1px solid #e2e8f0;
+      color: #475569;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .thy-footer::before {
+      content: "";
+      display: block;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, #7a1026 0%, #b91c3c 35%, #d9a75a 70%, #7a1026 100%);
+    }
+    .thy-footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 24px;
+    }
+    .thy-footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .thy-footer-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #f3cdd5;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(122, 16, 38, 0.08);
+    }
+    .thy-footer-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .thy-footer-info { min-width: 0; }
+    .thy-footer-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      color: #7a1026;
+      line-height: 1.25;
+    }
+    .thy-footer-teacher {
+      margin-top: 3px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+    .thy-footer-school {
+      margin-top: 2px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #64748b;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      line-height: 1.35;
+    }
+    .thy-footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+    .thy-footer-nav a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+    .thy-footer-nav a:hover {
+      color: #7a1026;
+    }
+    .thy-footer-contact {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .thy-footer-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: #fdf2f4;
+      border: 1px solid #f3cdd5;
+      color: #7a1026;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 8px rgba(122, 16, 38, 0.06);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .thy-footer-phone:hover {
+      background: #7a1026;
+      border-color: #7a1026;
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(122, 16, 38, 0.18);
+    }
+    .thy-footer-copy {
+      font-size: 11.5px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    @media (max-width: 900px) {
+      .thy-footer-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+        gap: 16px;
+        padding: 24px 16px 22px;
+      }
+      .thy-footer-brand {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .thy-footer-school {
+        justify-content: center;
+      }
+      .thy-footer-contact {
+        align-items: center;
+      }
+    }
+  </style>
+  <footer class="thy-footer">
+    <div class="thy-footer-inner">
+      <div class="thy-footer-brand">
+        <div class="thy-footer-logo">
+          <img src="assets/logo-mark.png" alt="THYOREM Mathematics" />
+        </div>
+        <div class="thy-footer-info">
+          <div class="thy-footer-title">THYOREM Mathematics</div>
+          <div class="thy-footer-teacher">Cô Nguyễn Võ Diễm Thy</div>
+          <div class="thy-footer-school">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9a6b00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span>GV THPT Hoàng Hoa Thám – TP.HCM</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="thy-footer-nav" aria-label="Liên kết nhanh">
+        <a href="index.html">Phòng thi</a>
+        <a href="quicktest.html">Test nhanh</a>
+        <a href="lab.html">Vọc Toán</a>
+        <a href="docs.html">Tài liệu</a>
+        <a href="bank.html">Ngân hàng</a>
+      </nav>
+
+      <div class="thy-footer-contact">
+        <a class="thy-footer-phone" href="tel:0937251099" title="Gọi điện hoặc kết bạn Zalo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>ĐT / Zalo: 0937 251 099</span>
+        </a>
+        <div class="thy-footer-copy">© 2026 THYOREM Mathematics • Học Toán trực quan</div>
+      </div>
+    </div>
+  </footer>
+
+
   <script>
     // =========================================================================
     // CẤU HÌNH GIÁO VIÊN (Chỉnh nhanh tại đây)
