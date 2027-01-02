@@ -204,8 +204,9 @@
     let pTop = '';
     let hFoot = '';
     let qInt = '';
+    let projSegName = '';
+    let perpReason = '';
     let problemHtml = '';
-    let step1Html = '';
     let step2Html = '';
     let tanVal = 1;
     let tanRatioFormula = '';
@@ -237,36 +238,39 @@
         lineName = 'SD';
         planeName = '(ABCD)';
         pTop = 'S'; hFoot = 'A'; qInt = 'D';
+        projSegName = 'AD';
+        perpReason = 'vì $SA \\perp (ABCD)$';
         triangleName = 'SAD';
         tanVal = realH / realA;
         tanRatioFormula = `\\dfrac{SA}{AD} = \\dfrac{${hText}}{${aText}}`;
         problemHtml = `Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $${aText}$, cạnh bên $SA \\perp (ABCD)$ và $SA = ${hText}$. Tính góc giữa đường thẳng $SD$ và mặt phẳng $(ABCD)$.`;
-        step1Html = `Ta có $SA \\perp (ABCD)$ nên $A$ là hình chiếu vuông góc của $S$ lên $(ABCD)$, còn $D \\in (ABCD)$.<br/>Suy ra hình chiếu vuông góc của $SD$ lên $(ABCD)$ là $AD$.`;
-        step2Html = `Góc giữa đường thẳng $SD$ và mặt phẳng $(ABCD)$ là góc giữa $SD$ và hình chiếu $AD$:`;
+        step2Html = `$\\Rightarrow$ Góc giữa đường thẳng $SD$ và mặt phẳng $(ABCD)$ là:`;
       } else if (id === 'sc_base') {
         targetPlane = ['A', 'B', 'C', 'D'];
         lineName = 'SC';
         planeName = '(ABCD)';
         pTop = 'S'; hFoot = 'A'; qInt = 'C';
+        projSegName = 'AC';
+        perpReason = 'vì $SA \\perp (ABCD)$';
         triangleName = 'SAC';
         tanVal = realH / (realA * Math.SQRT2);
         tanRatioFormula = `\\dfrac{SA}{AC} = \\dfrac{${hText}}{${aText}\\sqrt{2}}`;
         problemHtml = `Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $${aText}$, cạnh bên $SA \\perp (ABCD)$ và $SA = ${hText}$. Tính góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$.`;
-        step1Html = `Ta có $SA \\perp (ABCD)$ nên $A$ là hình chiếu vuông góc của $S$ lên $(ABCD)$, còn $C \\in (ABCD)$.<br/>Suy ra hình chiếu vuông góc của $SC$ lên $(ABCD)$ là $AC$.`;
-        step2Html = `Góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ là góc giữa $SC$ và hình chiếu $AC$:`;
+        step2Html = `$\\Rightarrow$ Góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ là:`;
       } else {
         // sc_sab
         targetPlane = ['S', 'A', 'B'];
         lineName = 'SC';
         planeName = '(SAB)';
         pTop = 'C'; hFoot = 'B'; qInt = 'S';
+        projSegName = 'SB';
+        perpReason = 'vì $CB \\perp AB$ và $CB \\perp SA \\Rightarrow CB \\perp (SAB)$';
         triangleName = 'CBS';
         const sb = Math.hypot(realH, realA);
         tanVal = realA / sb;
         tanRatioFormula = `\\dfrac{CB}{SB} = \\dfrac{${aText}}{\\sqrt{SA^2 + AB^2}}`;
         problemHtml = `Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $${aText}$, cạnh bên $SA \\perp (ABCD)$ và $SA = ${hText}$. Tính góc giữa đường thẳng $SC$ và mặt bên $(SAB)$.`;
-        step1Html = `Ta có $CB \\perp AB$ (đáy hình vuông) và $CB \\perp SA$ (do $SA \\perp (ABCD)$) $\\Rightarrow CB \\perp (SAB)$.<br/>Suy ra $B$ là hình chiếu của $C$ lên $(SAB)$, nên hình chiếu của $SC$ lên $(SAB)$ là $SB$.`;
-        step2Html = `Góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ là góc giữa $SC$ và hình chiếu $SB$:`;
+        step2Html = `$\\Rightarrow$ Góc giữa đường thẳng $SC$ và mặt phẳng $(SAB)$ là:`;
       }
     } else if (id === 'reg_pyramid') {
       vertices = {
@@ -286,12 +290,13 @@
       lineName = 'SA';
       planeName = '(ABCD)';
       pTop = 'S'; hFoot = 'O'; qInt = 'A';
+      projSegName = 'OA';
+      perpReason = 'vì $SO \\perp (ABCD)$ với $O$ là tâm đáy';
       triangleName = 'SOA';
       tanVal = realH / ((realA * Math.SQRT2) / 2);
       tanRatioFormula = `\\dfrac{SO}{OA} = \\dfrac{${hText}}{\\frac{${aText}\\sqrt{2}}{2}}`;
       problemHtml = `Cho hình chóp tứ giác đều $S.ABCD$ có cạnh đáy bằng $${aText}$, đường cao $SO = ${hText}$ ($O$ là tâm đáy). Tính góc giữa cạnh bên $SA$ và mặt phẳng đáy $(ABCD)$.`;
-      step1Html = `Vì $S.ABCD$ là chóp tứ giác đều nên $SO \\perp (ABCD)$ tại tâm $O$ của đáy.<br/>Suy ra $O$ là hình chiếu của $S$ lên $(ABCD)$, nên hình chiếu của $SA$ lên $(ABCD)$ là $OA$.`;
-      step2Html = `Góc giữa cạnh bên $SA$ và mặt phẳng đáy $(ABCD)$ là góc giữa $SA$ và hình chiếu $OA$:`;
+      step2Html = `$\\Rightarrow$ Góc giữa cạnh bên $SA$ và mặt phẳng đáy $(ABCD)$ là:`;
     } else if (id === 'cube_diag') {
       vertices = {
         ...baseVerts,
@@ -312,12 +317,13 @@
       lineName = "A'C";
       planeName = '(ABCD)';
       pTop = "A'"; hFoot = 'A'; qInt = 'C';
+      projSegName = 'AC';
+      perpReason = "vì $A'A \\perp (ABCD)$";
       triangleName = "A'AC";
       tanVal = realH / (realA * Math.SQRT2);
       tanRatioFormula = `\\dfrac{A'A}{AC} = \\dfrac{${hText}}{${aText}\\sqrt{2}}`;
       problemHtml = `Cho hình lập phương $ABCD.A'B'C'D'$ cạnh $${aText}$ (chiều cao $AA' = ${hText}$). Tính góc giữa đường chéo $A'C$ và mặt phẳng đáy $(ABCD)$.`;
-      step1Html = `Ta có $A'A \\perp (ABCD)$ nên $A$ là hình chiếu vuông góc của $A'$ lên $(ABCD)$, còn $C \\in (ABCD)$.<br/>Suy ra hình chiếu vuông góc của $A'C$ lên $(ABCD)$ là $AC$.`;
-      step2Html = `Góc giữa đường chéo $A'C$ và mặt phẳng $(ABCD)$ là góc giữa $A'C$ và hình chiếu $AC$:`;
+      step2Html = `$\\Rightarrow$ Góc giữa đường chéo $A'C$ và mặt phẳng đáy $(ABCD)$ là:`;
     } else if (id === 'side_perp_base') {
       vertices = {
         ...baseVerts,
@@ -335,18 +341,25 @@
       lineName = 'SC';
       planeName = '(ABCD)';
       pTop = 'S'; hFoot = 'H'; qInt = 'C';
+      projSegName = 'HC';
+      perpReason = 'vì $\\triangle SAB$ cân tại $S$ và $(SAB) \\perp (ABCD) \\Rightarrow SH \\perp (ABCD)$';
       triangleName = 'SHC';
       const hc = Math.hypot(realA / 2, realA);
       tanVal = realH / hc;
       tanRatioFormula = `\\dfrac{SH}{HC} = \\dfrac{${hText}}{\\frac{${aText}\\sqrt{5}}{2}}`;
       problemHtml = `Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $${aText}$, $\\triangle SAB$ cân tại $S$, mặt bên $(SAB) \\perp (ABCD)$ và đường cao $SH = ${hText}$ ($H$ là trung điểm $AB$). Tính góc giữa $SC$ và $(ABCD)$.`;
-      step1Html = `Vì $\\triangle SAB$ cân tại $S$ và $(SAB) \\perp (ABCD)$ theo giao tuyến $AB$ nên $SH \\perp (ABCD)$.<br/>Suy ra $H$ là hình chiếu của $S$ lên $(ABCD)$, nên hình chiếu của $SC$ lên $(ABCD)$ là $HC$.`;
-      step2Html = `Góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ là góc giữa $SC$ và hình chiếu $HC$:`;
+      step2Html = `$\\Rightarrow$ Góc giữa đường thẳng $SC$ và mặt phẳng $(ABCD)$ là:`;
     }
+
+    const step1Items = [
+      `Hình chiếu của $${pTop}$ lên $${planeName}$ là $${hFoot}$ (${perpReason}).`,
+      `Hình chiếu của $${qInt}$ lên $${planeName}$ là $${qInt}$ (vì $${qInt} \\in ${planeName}$).`,
+      `$\\Rightarrow$ Hình chiếu của đường thẳng $${lineName}$ lên $${planeName}$ là đoạn $${projSegName}$.`
+    ];
 
     const angleInfo = recognizeExactTanAndAngle(tanVal);
     const angleNameLatex = `\\varphi = \\widehat{${pTop}${qInt}${hFoot}}`;
-    const step2FormulaLatex = `\\left(${lineName},\\,${planeName}\\right) = \\left(${lineName},\\,${qInt}${hFoot}\\right) = ${angleNameLatex}`;
+    const step2FormulaLatex = `\\varphi = \\left(${lineName},\\,${planeName}\\right) = \\left(${lineName},\\,${projSegName}\\right) = \\widehat{${pTop}${qInt}${hFoot}}`;
     const step3TanLatex = `\\tan\\varphi = ${tanRatioFormula} = ${angleInfo.tanLatex}`;
     const answerLatex = `\\varphi ${angleInfo.angleLatex}`;
 
@@ -361,9 +374,10 @@
       pTop,
       hFoot,
       qInt,
+      projSegName,
       triangleName,
       problemHtml,
-      step1Html,
+      step1Items,
       step2Html,
       step2FormulaLatex,
       step3TanLatex,

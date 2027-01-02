@@ -115,13 +115,33 @@
   }
 
   // =========================================================================
-  // 2-Stage Projection Animation (0% -> 100%) on Step 1
+  // 3-Stage Projection Animation (0% -> 100%) on Step 1
+  // Stage 1: 0% -> 35% | Stage 2: 35% -> 65% | Stage 3: 65% -> 100%
   // =========================================================================
+  function syncStep1StageHighlight() {
+    const items = dom.contentStep1.querySelectorAll('.proj-stage-item');
+    if (!items.length) return;
+    if (state.step !== 1) {
+      items.forEach((el) => {
+        el.classList.remove('is-active');
+        el.classList.add('is-done');
+      });
+      return;
+    }
+    const p = state.projProgress;
+    const activeIdx = p < 35 ? 0 : p < 65 ? 1 : 2;
+    items.forEach((el, idx) => {
+      el.classList.toggle('is-active', idx === activeIdx);
+      el.classList.toggle('is-done', idx < activeIdx || (idx === 2 && p >= 99));
+    });
+  }
+
   function updateProjUI() {
     const pct = Math.round(state.projProgress);
     dom.projSlider.value = String(pct);
     dom.projReadout.textContent = `${pct}%`;
     scene.setProjProgress(state.projProgress);
+    syncStep1StageHighlight();
   }
 
   function stopProjAnim() {
@@ -139,8 +159,8 @@
     dom.btnPlayProj.classList.add('is-playing');
     state.lastFrameTime = performance.now();
 
-    // Smooth ~2.6s animation (Stage 1 drop + Stage 2 fold sweep)
-    const pctPerMs = 100 / 2600;
+    // Smooth ~5.5s animation across 3 stages so students follow every step clearly
+    const pctPerMs = 100 / 5500;
     const tick = (now) => {
       if (!state.isPlaying) return;
       const dt = Math.min(80, now - state.lastFrameTime);
@@ -162,7 +182,27 @@
   function renderStepsContent() {
     const m = state.model;
     dom.contentStep0.innerHTML = `<p>${renderInlineRich(m.problemHtml)}</p>`;
-    dom.contentStep1.innerHTML = `<p>${renderInlineRich(m.step1Html)}</p>`;
+    const stageTargets = [35, 55, 100];
+    dom.contentStep1.innerHTML = `
+      <ol class="proj-stage-list">
+        ${(m.step1Items || []).map((line, idx) => `
+          <li class="proj-stage-item" data-stage-idx="${idx}" data-target-pct="${stageTargets[idx]}" title="Bấm để nhảy tới giai đoạn ${idx + 1}">
+            <span class="proj-stage-num">${idx + 1}</span>
+            <span class="proj-stage-text">${renderInlineRich(line)}</span>
+          </li>
+        `).join('')}
+      </ol>
+    `;
+    dom.contentStep1.querySelectorAll('.proj-stage-item').forEach((li) => {
+      li.addEventListener('click', () => {
+        if (state.step !== 1) setStep(1);
+        stopProjAnim();
+        state.projProgress = Number(li.getAttribute('data-target-pct')) || 0;
+        updateProjUI();
+      });
+    });
+    syncStep1StageHighlight();
+
     dom.contentStep2.innerHTML = `
       <p class="formula-note">${renderInlineRich(m.step2Html)}</p>
       <div class="formula-block">${renderMath(m.step2FormulaLatex, true)}</div>
@@ -192,6 +232,7 @@
     dom.cardStep3.classList.toggle('is-current', s === 3);
 
     dom.projSliderBar.hidden = s !== 1;
+    syncStep1StageHighlight();
 
     dom.stepNumBtns.forEach((btn) => {
       const target = Number(btn.getAttribute('data-goto'));

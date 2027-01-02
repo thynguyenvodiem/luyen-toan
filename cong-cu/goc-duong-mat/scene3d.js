@@ -397,80 +397,8 @@
         ctx.restore();
       };
 
-      // 5. STEP-SYNCED VISUALS & PROJECTION ANIMATION
-      if (this.step === 1) {
-        const p = this.projProgress / 100;
-        // Stage 1: 0 -> 0.48 (point drops P -> H)
-        const raw1 = Math.max(0, Math.min(1, p / 0.48));
-        const t1 = raw1 < 0.5 ? 2 * raw1 * raw1 : 1 - Math.pow(-2 * raw1 + 2, 2) / 2;
-        const dropPt = lerp3(P, H, t1);
-
-        // Draw progressive blue dashed perpendicular P -> dropPt
-        if (t1 > 0.01) {
-          drawSeg(P, dropPt, colors.secondary, 2.3 * sw, [6, 4]);
-        }
-
-        // Glowing falling dot
-        if (t1 > 0 && t1 < 0.99) {
-          const dp2 = proj(dropPt);
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(dp2.sx, dp2.sy, 11 * ps, 0, Math.PI * 2);
-          ctx.fillStyle = hexToRgba(colors.secondary, 0.25);
-          ctx.fill();
-          ctx.beginPath();
-          ctx.arc(dp2.sx, dp2.sy, 5.2 * ps, 0, Math.PI * 2);
-          ctx.fillStyle = colors.secondary;
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 2;
-          ctx.fill();
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Pulse ring at H_foot upon landing (p in [0.46, 0.72])
-        if (p >= 0.46 && p <= 0.76) {
-          const pr = (p - 0.46) / 0.30;
-          const hp2 = proj(H);
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(hp2.sx, hp2.sy, (6 + pr * 22) * ps, 0, Math.PI * 2);
-          ctx.strokeStyle = hexToRgba(colors.secondary, (1 - pr) * 0.85);
-          ctx.lineWidth = 2.4 * sw;
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Right-angle square once point reaches H
-        if (p >= 0.48) {
-          drawRightAngle3D(colors.secondary);
-        }
-
-        // Stage 2: 0.48 -> 1.0 (line Q->P sweeps/folds down onto Q->H with translucent sweep ribbon)
-        if (p > 0.48) {
-          const raw2 = Math.max(0, Math.min(1, (p - 0.48) / 0.52));
-          const t2 = raw2 < 0.5 ? 2 * raw2 * raw2 : 1 - Math.pow(-2 * raw2 + 2, 2) / 2;
-          const movingTip = lerp3(P, H, t2);
-
-          // Translucent sweep ribbon from Q-P to Q-movingTip
-          drawPoly3D([Q, P, movingTip], colors.secondaryFill, null);
-
-          // Folding segment Q -> movingTip
-          drawSeg(Q, movingTip, colors.secondary, 2.35 * sw, t2 >= 0.98 ? [7, 4] : []);
-
-          // Bold final dashed projection Q -> H once sweep finishes
-          if (t2 >= 0.95) {
-            drawSeg(Q, H, colors.secondary, 2.8 * sw, [7, 4]);
-          }
-        }
-      } else if (this.step >= 2) {
-        // Steps 2 & 3: Shaded right triangle Δ(P, H, Q) + right angle + 3D angle arc φ at Q
-        drawPoly3D([P, H, Q], colors.secondaryFill, null);
-        drawSeg(P, H, colors.secondary, 2.2 * sw, [6, 4]);
-        drawSeg(Q, H, colors.secondary, 2.6 * sw, [7, 4]);
-        drawRightAngle3D(colors.secondary);
-
-        // 3D Angle Arc φ at vertex Q between Q->H and Q->P
+      // Reusable 3D Angle Arc φ at vertex Q between Q->H and Q->P
+      const drawAngleArc3D = (showExactValue) => {
         const vQH = norm3(sub3(H, Q));
         const vQP = norm3(sub3(P, Q));
         const arcR = Math.min(len3(sub3(H, Q)), len3(sub3(P, Q))) * 0.30;
@@ -481,7 +409,6 @@
           arcPts.push(proj(add3(Q, mul3(dir, arcR))));
         }
 
-        // Filled angle wedge
         const q2 = proj(Q);
         ctx.save();
         ctx.beginPath();
@@ -499,11 +426,10 @@
         ctx.stroke();
         ctx.restore();
 
-        // Angle label φ (or φ = 45° at Step 3)
         if (this.options.showLabels) {
           const midDir = norm3(lerp3(vQH, vQP, 0.5));
           const lblPos = proj(add3(Q, mul3(midDir, arcR * 1.55)));
-          const txt = this.step === 3
+          const txt = showExactValue
             ? (String(angleBadge).startsWith('≈') ? `φ ${angleBadge}` : `φ = ${angleBadge}`)
             : 'φ';
           const fontSize = fs(13);
@@ -525,6 +451,128 @@
           ctx.fillText(txt, lblPos.sx, lblPos.sy + 0.5);
           ctx.restore();
         }
+      };
+
+      // Helper: draw expanding 3D pulse ring lying flat on the target plane around center pt
+      const drawPlanePulse3D = (centerPt, radius3D, alpha, color) => {
+        if (alpha <= 0.01) return;
+        const uAxis = norm3(sub3(H, Q));
+        const perpAxis = norm3(sub3(P, H));
+        // vAxis lies in target plane, perpendicular to uAxis and perpAxis
+        const vAxis = norm3({
+          x: perpAxis.y * uAxis.z - perpAxis.z * uAxis.y,
+          y: perpAxis.z * uAxis.x - perpAxis.x * uAxis.z,
+          z: perpAxis.x * uAxis.y - perpAxis.y * uAxis.x
+        });
+        ctx.save();
+        ctx.beginPath();
+        for (let k = 0; k <= 36; k++) {
+          const ang = (k / 36) * Math.PI * 2;
+          const offset = add3(mul3(uAxis, Math.cos(ang) * radius3D), mul3(vAxis, Math.sin(ang) * radius3D));
+          const sp = proj(add3(centerPt, offset));
+          if (k === 0) ctx.moveTo(sp.sx, sp.sy);
+          else ctx.lineTo(sp.sx, sp.sy);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = hexToRgba(color, alpha);
+        ctx.lineWidth = 2.2 * sw;
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      // 5. STEP-SYNCED VISUALS & 3-STAGE PROJECTION ANIMATION
+      if (this.step === 1) {
+        const p = this.projProgress / 100;
+
+        // ---- GIAI ĐOẠN 1 (0% -> 35%): Chiếu đỉnh P xuống H trên mặt phẳng ----
+        const raw1 = Math.max(0, Math.min(1, p / 0.35));
+        const t1 = raw1 < 0.5 ? 2 * raw1 * raw1 : 1 - Math.pow(-2 * raw1 + 2, 2) / 2;
+        const dropPt = lerp3(P, H, t1);
+
+        if (t1 > 0.01) {
+          drawSeg(P, dropPt, colors.secondary, 2.3 * sw, [6, 4]);
+        }
+
+        // Glowing falling blue dot from P to H
+        if (t1 > 0 && t1 < 0.99) {
+          const dp2 = proj(dropPt);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(dp2.sx, dp2.sy, 11.5 * ps, 0, Math.PI * 2);
+          ctx.fillStyle = hexToRgba(colors.secondary, 0.28);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(dp2.sx, dp2.sy, 5.4 * ps, 0, Math.PI * 2);
+          ctx.fillStyle = colors.secondary;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Pulse ring at H upon landing (p in [0.33, 0.54]) + right-angle mark at H
+        if (p >= 0.33 && p <= 0.54) {
+          const pr = (p - 0.33) / 0.21;
+          drawPlanePulse3D(H, 0.08 + pr * 0.38, (1 - pr) * 0.9, colors.secondary);
+        }
+        if (p >= 0.34) {
+          drawRightAngle3D(colors.secondary);
+        }
+
+        // ---- GIAI ĐOẠN 2 (35% -> 65%): Điểm Q đã nằm trên mặt phẳng nên hình chiếu là chính Q ----
+        if (p >= 0.35 && p <= 0.68) {
+          const raw2 = Math.max(0, Math.min(1, (p - 0.35) / 0.30));
+          // Two gentle rhythmic pulse waves on the target plane around Q
+          const wave1 = (raw2 * 2) % 1;
+          const pulseGlow = 0.55 + 0.45 * Math.sin(raw2 * Math.PI * 4);
+          drawPlanePulse3D(Q, 0.08 + wave1 * 0.42, (1 - wave1) * 0.92, colors.secondary);
+
+          const q2 = proj(Q);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(q2.sx, q2.sy, (10 + pulseGlow * 5) * ps, 0, Math.PI * 2);
+          ctx.fillStyle = hexToRgba(colors.secondary, 0.24 * pulseGlow);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(q2.sx, q2.sy, 6.2 * ps, 0, Math.PI * 2);
+          ctx.fillStyle = colors.secondary;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2.2;
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // ---- GIAI ĐOẠN 3 (65% -> 100%): Ngả/gập đoạn PQ xuống mặt phẳng tạo hình chiếu HQ ----
+        if (p > 0.65) {
+          const raw3 = Math.max(0, Math.min(1, (p - 0.65) / 0.35));
+          const t3 = raw3 < 0.5 ? 2 * raw3 * raw3 : 1 - Math.pow(-2 * raw3 + 2, 2) / 2;
+          const movingTip = lerp3(P, H, t3);
+
+          // Translucent blue sweep ribbon from Q-P to Q-movingTip
+          drawPoly3D([Q, P, movingTip], colors.secondaryFill, null);
+
+          // Folding segment Q -> movingTip
+          drawSeg(Q, movingTip, colors.secondary, 2.4 * sw, t3 >= 0.96 ? [7, 4] : []);
+
+          // Bold final dashed projection Q -> H once sweep finishes
+          if (t3 >= 0.95) {
+            drawSeg(Q, H, colors.secondary, 2.8 * sw, [7, 4]);
+          }
+
+          // When animation reaches 100%, reveal angle arc φ immediately on the shaded triangle
+          if (p >= 0.99) {
+            drawAngleArc3D(false);
+          }
+        }
+      } else if (this.step >= 2) {
+        // Steps 2 & 3: Shaded right triangle Δ(P, H, Q) + right angle + 3D angle arc φ at Q
+        drawPoly3D([P, H, Q], colors.secondaryFill, null);
+        drawSeg(P, H, colors.secondary, 2.2 * sw, [6, 4]);
+        drawSeg(Q, H, colors.secondary, 2.6 * sw, [7, 4]);
+        drawRightAngle3D(colors.secondary);
+        drawAngleArc3D(this.step === 3);
       }
 
       // Draw target line Q -> P_top: solid red when visible, dashed red when occluded or interior
