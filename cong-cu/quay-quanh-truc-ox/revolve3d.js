@@ -47,8 +47,8 @@
       this._perspTarget = 0;
       this._animRaf = null;
 
-      // Balanced 3/4 view angle showing upright y = f(x) profile clearly
-      this.defaultCamera = { yaw: -0.46, pitch: 0.28 };
+      // Clear 3/4 GeoGebra-style isometric camera angle so circular bases open up nicely
+      this.defaultCamera = { yaw: -0.62, pitch: 0.34 };
       this.camera = { ...this.defaultCamera };
 
       this._isDragging = false;
@@ -338,12 +338,44 @@
         ctx.restore();
       };
 
-      // 3. Draw vertical y-axis at x = 0 (if 0 is near [a, b])
+      // 2b. Subtle 3D horizontal reference grid (O-x-z floor plane) + depth axis Oz for immediate 3D spatial clarity
+      const gridY = maxR * 1.15;
+      const gridXMin = -worldLen * 0.68;
+      const gridXMax = worldLen * 0.68;
+      ctx.save();
+      ctx.strokeStyle = colors.isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(100, 116, 139, 0.15)';
+      ctx.lineWidth = 1;
+      const gxSteps = 6;
+      const gySteps = 4;
+      for (let i = 0; i <= gxSteps; i++) {
+        const gx = gridXMin + ((gridXMax - gridXMin) * i) / gxSteps;
+        const p1 = proj(gx, -gridY, 0);
+        const p2 = proj(gx, gridY, 0);
+        ctx.beginPath();
+        ctx.moveTo(p1.sx, p1.sy);
+        ctx.lineTo(p2.sx, p2.sy);
+        ctx.stroke();
+      }
+      for (let j = 0; j <= gySteps; j++) {
+        const gy = -gridY + ((2 * gridY) * j) / gySteps;
+        const p1 = proj(gridXMin, gy, 0);
+        const p2 = proj(gridXMax, gy, 0);
+        ctx.beginPath();
+        ctx.moveTo(p1.sx, p1.sy);
+        ctx.lineTo(p2.sx, p2.sy);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 3. Draw vertical y-axis & depth z-axis at x = 0 (if 0 is near [a, b])
       const originWX = toWorldX(0);
       const showYAxis = originWX >= -worldLen * 0.85 && originWX <= worldLen * 0.85;
       const pYBot = showYAxis ? proj(originWX, 0, -maxR * 0.35) : null;
       const pYTop = showYAxis ? proj(originWX, 0, maxR * 1.28) : null;
+      const pZBack = showYAxis ? proj(originWX, -maxR * 0.85, 0) : null;
+      const pZFront = showYAxis ? proj(originWX, maxR * 1.22, 0) : null;
       if (showYAxis) {
+        drawArrow(pZBack, pZFront, colors.isDark ? 'rgba(203, 213, 225, 0.55)' : 'rgba(51, 65, 85, 0.45)', 1.35 * sw);
         drawArrow(pYBot, pYTop, colors.axis, 1.55 * sw);
       }
 
@@ -478,9 +510,52 @@
           drawPoly2D(f.pts, f.fill, f.stroke, f.lw);
         }
       } else {
-        // theta = 0°: Flat 2D region (H)
+        // theta = 0°: Flat 2D region (H) + faint dashed circular revolution preview ring & rotation arrow around Ox
         const flatPts = buildProfileSheet(0);
         drawPoly2D(flatPts, colors.regionFill, null);
+
+        // Faint dashed circular preview ring at x with max radius (helps students anticipate the 3D revolution)
+        let maxIdx = 0;
+        for (let i = 1; i <= nx; i++) {
+          if (Math.abs(rs[i]) > Math.abs(rs[maxIdx])) maxIdx = i;
+        }
+        const previewR = Math.abs(rs[maxIdx]);
+        if (previewR > 0.08) {
+          const pwx = toWorldX(xs[maxIdx]);
+          const ringPts = [];
+          for (let k = 0; k <= 64; k++) {
+            const ang = (k / 64) * Math.PI * 2;
+            ringPts.push(proj(pwx, previewR * Math.sin(ang), previewR * Math.cos(ang)));
+          }
+          drawPoly2D(ringPts, null, hexToRgba(colors.regionStroke, 0.36), 1.3 * sw, [4, 4]);
+        }
+
+        // Small curved revolution indicator arrow around the Ox axis at the right end
+        const arrowWX = toWorldX(b) + 0.30;
+        const ar = 0.24;
+        const arcPts = [];
+        for (let k = 0; k <= 18; k++) {
+          const ang = -0.35 + (k / 18) * (Math.PI * 1.35);
+          arcPts.push(proj(arrowWX, ar * Math.sin(ang), ar * Math.cos(ang)));
+        }
+        ctx.save();
+        ctx.strokeStyle = colors.answerColor;
+        ctx.lineWidth = 1.8 * sw;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        arcPts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
+        ctx.stroke();
+        const tip = arcPts[arcPts.length - 1];
+        const prev = arcPts[arcPts.length - 2];
+        const tipAng = Math.atan2(tip.sy - prev.sy, tip.sx - prev.sx);
+        ctx.fillStyle = colors.answerColor;
+        ctx.beginPath();
+        ctx.moveTo(tip.sx, tip.sy);
+        ctx.lineTo(tip.sx - 7 * Math.cos(tipAng - 0.5), tip.sy - 7 * Math.sin(tipAng - 0.5));
+        ctx.lineTo(tip.sx - 7 * Math.cos(tipAng + 0.5), tip.sy - 7 * Math.sin(tipAng + 0.5));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
       }
 
       // 6. Always draw crisp primary curve y = f(x) at phi = 0 and dashed vertical bounds at a, b
