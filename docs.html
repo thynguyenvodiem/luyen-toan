@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tài liệu — Lớp Toán Cô Nguyễn Võ Diễm Thy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f8f9fb;
+      --primary: #7a1026;
+      --primary-hover: #5e0c1d;
+      --primary-soft: #fdf2f4;
+      --primary-border: #f3cdd5;
+      --gold: #e6b873;
+      --ink: #0f172a;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.22);
+      --nav-h: 64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Header (Shared across THYOREM) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--nav-h);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .brand-name { font-size: 14.5px; font-weight: 800; color: var(--primary); line-height: 1.2; white-space: nowrap; }
+    .brand-sub { font-size: 11.5px; font-weight: 500; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .main-nav {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .nav-tab {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover { color: var(--primary); }
+    .nav-tab.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(122, 16, 38, 0.22); }
+
+    .header-right { justify-self: end; display: flex; align-items: center; gap: 8px; }
+
+    .btn-cart {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-cart:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .ico-sm { width: 14px; height: 14px; display: inline-block; flex-shrink: 0; }
+
+    /* Page Container */
+    .page-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .page-head-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .page-head-text h1 {
+      margin: 0;
+      font-size: clamp(24px, 3.4vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .page-head-text p {
+      margin: 6px 0 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    .btn-teacher-add {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary-border);
+      background: var(--surface);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+
+    .btn-teacher-add:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Filter Panel */
+    .filter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-row-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px 0 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(122, 16, 38, 0.12);
+    }
+
+    .chapter-select {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chapter-select:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--primary);
+    }
+
+    .filter-row-pills {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .grade-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .grade-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .grade-pill.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .pill-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    .grade-pill.is-active .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .type-pill {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .type-pill:hover { border-color: var(--primary-border); color: var(--primary); }
+    .type-pill.is-active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Grouped Chapter Sections */
+    .docs-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .chapter-group { margin-bottom: 28px; }
+
+    .chapter-group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 2.5px solid var(--gold);
+    }
+
+    .chapter-group-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-grade-chip {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+    }
+
+    .chapter-group-count {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+
+    .docs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .doc-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .doc-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge-grade {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .badge-type {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .badge-type.t-lythuyet { background: #eff6ff; color: #1d4ed8; }
+    .badge-type.t-baitap { background: #ecfdf5; color: #047857; }
+    .badge-type.t-dethi { background: #fef3c7; color: #92400e; }
+    .badge-type.t-thamkhao { background: #f3e8ff; color: #6d28d9; }
+
+    .badge-draft {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .doc-topic {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .doc-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .doc-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .doc-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-light);
+      padding-top: 4px;
+    }
+
+    .doc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-preview {
+      height: 38px;
+      border-radius: 9px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-preview:hover { background: var(--primary-hover); }
+
+    .btn-drive {
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .btn-drive:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Modals (PDF Preview & Teacher JSON Builder) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .modal-backdrop[hidden] { display: none; }
+
+    .preview-dialog {
+      width: min(1040px, 96vw);
+      height: min(88dvh, 840px);
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .preview-title-wrap { min-width: 0; }
+    .preview-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .preview-sub { font-size: 12px; color: var(--text-light); }
+
+    .preview-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn-modal-act {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .btn-modal-act:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+    .btn-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .btn-modal-close:hover { background: #fee2e2; border-color: #fecaca; color: #b91c1c; }
+
+    .preview-body {
+      flex: 1;
+      background: #1e293b;
+      position: relative;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #ffffff;
+    }
+
+    /* Teacher Add Document Modal */
+    .builder-dialog {
+      width: min(640px, 96vw);
+      max-height: 90dvh;
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .builder-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .form-field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(122, 16, 38, 0.12);
+    }
+
+    .json-preview-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 0;
+      max-height: 200px;
+    }
+
+    .builder-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .btn-primary-sm {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary-sm:hover { background: var(--primary-hover); }
+
+    .site-footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+    }
+
+    /* Responsive Mobile (1 column, zero overflow) */
+    @media (max-width: 780px) {
+      .filter-row-top { grid-template-columns: 1fr; }
+      .docs-grid { grid-template-columns: 1fr; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner { padding: 0 8px; gap: 5px; grid-template-columns: auto 1fr auto; }
+      .brand-mark { width: 28px; height: 28px; border-radius: 7px; }
+      .brand-mark svg { width: 17px; height: 17px; }
+      .brand-text { display: none; }
+      .main-nav { gap: 1px; padding: 2px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+      .main-nav::-webkit-scrollbar { display: none; }
+      .nav-tab { padding: 0 4px; height: 28px; font-size: 9.8px; letter-spacing: -0.02em; }
+      .btn-cart { padding: 0 7px; height: 29px; font-size: 11px; }
+      .btn-cart .cart-txt { display: none; }
+      .page-container { padding: 18px 14px 48px; }
+      .preview-dialog { width: 98vw; height: 92dvh; border-radius: 12px; }
+      .preview-controls .btn-modal-act span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="16" y1="16" x2="48" y2="16" stroke="#7a1026" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="32" y1="16" x2="32" y2="49" stroke="#7a1026" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M13 38 C20 31, 26 31, 32 38 C38 45, 44 45, 51 38" stroke="#7a1026" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.65"/>
+            <circle cx="32" cy="16" r="3" fill="#b91c3c"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" style="letter-spacing:0.4px;">THYOREM Mathematics</span>
+          <span class="brand-sub">Lớp Toán Cô Nguyễn Võ Diễm Thy</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a class="nav-tab" href="index.html">Phòng thi</a>
+        <a class="nav-tab" href="quicktest.html">Test nhanh</a>
+        <a class="nav-tab" href="lab.html">Vọc Toán</a>
+        <a class="nav-tab active" href="docs.html">Tài liệu</a>
+        <a class="nav-tab" href="bank.html">Ngân hàng</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="btn-cart" href="bank.html" title="Khu vực Giáo viên">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span class="cart-txt">Giáo viên</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="page-head">
+      <div class="page-head-text">
+        <span class="page-head-badge">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Kho PDF Lý thuyết • Bài tập • Đề thi
+        </span>
+        <h1>Tài liệu tham khảo</h1>
+        <p>Hệ thống tài liệu PDF phân loại theo <strong>Lớp → Chương → Chủ đề</strong> do <strong>Cô Nguyễn Võ Diễm Thy</strong> biên soạn và tuyển chọn. Xem trực tiếp trên web hoặc tải nhanh qua Google Drive.</p>
+      </div>
+
+      <button type="button" id="btn-open-builder" class="btn-teacher-add" title="Chế độ Giáo viên: tạo nhanh JSON tài liệu mới">
+        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Thêm tài liệu
+      </button>
+    </section>
+
+    <!-- Search & Hierarchical Filters -->
+    <section class="filter-card" aria-label="Bộ lọc tài liệu">
+      <div class="filter-row-top">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="doc-search" class="search-input" type="search" placeholder="Tìm tên tài liệu, chương, chủ đề..." />
+        </div>
+        <select id="chapter-select" class="chapter-select" aria-label="Lọc theo chương">
+          <option value="ALL">Tất cả các chương</option>
+        </select>
+      </div>
+
+      <div class="filter-row-pills">
+        <div class="pill-group" id="grade-pills" role="tablist" aria-label="Lọc theo lớp"></div>
+        <div class="pill-group" id="type-pills" role="tablist" aria-label="Lọc theo loại tài liệu"></div>
+      </div>
+    </section>
+
+    <div class="docs-summary-bar">
+      <span id="docs-count-label">Đang tải danh sách tài liệu...</span>
+    </div>
+
+    <div id="docs-container"></div>
+  </main>
+
+  <!-- Modal: PDF Preview -->
+  <div id="preview-backdrop" class="modal-backdrop" hidden>
+    <div class="preview-dialog" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+      <div class="preview-header">
+        <div class="preview-title-wrap">
+          <h2 id="preview-title" class="preview-title">Xem trước tài liệu</h2>
+          <div id="preview-sub" class="preview-sub"></div>
+        </div>
+        <div class="preview-controls">
+          <a id="preview-open-new" class="btn-modal-act" href="#" target="_blank" rel="noopener" title="Mở toàn màn hình ở tab mới">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>Toàn màn hình</span>
+          </a>
+          <a id="preview-download" class="btn-modal-act" href="#" target="_blank" rel="noopener" title="Tải về máy">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Tải về</span>
+          </a>
+          <button type="button" id="btn-close-preview" class="btn-modal-close" aria-label="Đóng xem trước">✕</button>
+        </div>
+      </div>
+      <div class="preview-body">
+        <iframe id="preview-iframe" class="preview-iframe" title="Xem trước PDF" allow="autoplay"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Teacher Add Document (JSON Generator) -->
+  <div id="builder-backdrop" class="modal-backdrop" hidden>
+    <div class="builder-dialog" role="dialog" aria-modal="true" aria-labelledby="builder-title">
+      <div class="preview-header">
+        <div class="preview-title-wrap">
+          <h2 id="builder-title" class="preview-title">Thêm tài liệu mới (Chế độ Giáo viên)</h2>
+          <div class="preview-sub">Điền thông tin để tạo đoạn mã JSON chuẩn dán vào <code>data/documents.json</code></div>
+        </div>
+        <button type="button" id="btn-close-builder" class="btn-modal-close" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="builder-body">
+        <div class="form-field">
+          <label for="f-title">Tên tài liệu *</label>
+          <input id="f-title" type="text" placeholder="VD: 30 câu Trắc nghiệm Ứng dụng Tích phân" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="f-grade">Lớp *</label>
+            <select id="f-grade">
+              <option value="12">Toán 12</option>
+              <option value="11">Toán 11</option>
+              <option value="10">Toán 10</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="f-type">Loại tài liệu *</label>
+            <select id="f-type">
+              <option value="Lý thuyết">Lý thuyết</option>
+              <option value="Bài tập">Bài tập</option>
+              <option value="Đề thi">Đề thi</option>
+              <option value="Tham khảo">Tham khảo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="f-chapter">Chương *</label>
+            <input id="f-chapter" type="text" placeholder="VD: Nguyên hàm và tích phân" />
+          </div>
+          <div class="form-field">
+            <label for="f-topic">Chủ đề</label>
+            <input id="f-topic" type="text" placeholder="VD: Diện tích hình phẳng" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="f-drive">Link Google Drive (hoặc đường dẫn <code>docs/ten-file.pdf</code>) *</label>
+          <input id="f-drive" type="text" placeholder="https://drive.google.com/file/d/.../view?usp=sharing" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="f-local-pdf">Hoặc chọn file PDF từ máy (để xem thử ngay)</label>
+            <input id="f-local-pdf" type="file" accept="application/pdf,.pdf" />
+          </div>
+          <div class="form-field">
+            <label for="f-pages">Số trang (tùy chọn)</label>
+            <input id="f-pages" type="number" min="1" placeholder="VD: 16" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="f-desc">Mô tả ngắn</label>
+          <textarea id="f-desc" rows="2" placeholder="VD: 25 câu trắc nghiệm + lời giải chi tiết"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label>Mã JSON chuẩn (tự động tạo)</label>
+          <pre id="json-output" class="json-preview-box"></pre>
+        </div>
+      </div>
+
+      <div class="builder-footer">
+        <button type="button" id="btn-test-add" class="btn-modal-act">Xem thử ngay trên trang</button>
+        <button type="button" id="btn-download-json" class="btn-modal-act">Tải documents.json</button>
+        <button type="button" id="btn-copy-json" class="btn-primary-sm">Sao chép JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span><strong>THYOREM Mathematics</strong> • Lớp Toán Cô Nguyễn Võ Diễm Thy</span>
+    <span>Liên hệ: <a href="tel:0937251099" style="color:var(--primary); font-weight:700; text-decoration:none;">0937 251 099</a></span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    const BUILD_VER = '20270102145749';
+    const FALLBACK_DOCS = [{"id": "toan12-nguyen-ham-tich-phan-ly-thuyet", "title": "Chuyên đề Nguyên hàm – Tích phân & Ứng dụng hình học (Tóm tắt Lý thuyết)", "grade": 12, "chapter": "Nguyên hàm và tích phân", "topic": "Ứng dụng hình học của tích phân", "type": "Lý thuyết", "driveUrl": "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs/view?usp=sharing", "description": "Tổng hợp đầy đủ công thức nguyên hàm, tích phân, diện tích hình phẳng và thể tích khối tròn xoay kèm ví dụ minh họa.", "pages": 14, "updatedAt": "2026-09-15"}, {"id": "toan12-tich-phan-25-cau-trac-nghiem", "title": "Tuyển tập 25 câu Trắc nghiệm & Đúng/Sai Ứng dụng Tích phân", "grade": 12, "chapter": "Nguyên hàm và tích phân", "topic": "Diện tích hình phẳng & Thể tích", "type": "Bài tập", "driveUrl": "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs/view?usp=sharing", "description": "25 câu trắc nghiệm + câu hỏi Đúng/Sai và Trả lời ngắn bám sát cấu trúc đề minh họa mới, có lời giải chi tiết.", "pages": 18, "updatedAt": "2026-09-20"}, {"id": "toan12-de-on-tap-giua-ki-2", "title": "Bộ 5 Đề ôn tập Giữa học kì II Toán 12 (Có đáp án chi tiết)", "grade": 12, "chapter": "Đề tổng hợp & Ôn thi", "topic": "Ôn tập Giữa kì II", "type": "Đề thi", "driveUrl": "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs/view?usp=sharing", "description": "5 đề luyện tập chuẩn cấu trúc 2025–2026 gồm 12 câu TN, 4 câu Đúng/Sai và 6 câu Trả lời ngắn.", "pages": 32, "updatedAt": "2026-10-01"}, {"id": "toan11-quan-he-vuong-goc-goc-duong-mat", "title": "Phương pháp xác định Góc giữa đường thẳng và mặt phẳng", "grade": 11, "chapter": "Quan hệ vuông góc trong không gian", "topic": "Góc giữa đường thẳng và mặt phẳng", "type": "Lý thuyết", "driveUrl": "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs/view?usp=sharing", "description": "Quy trình 3 bước hạ hình chiếu vuông góc kèm 6 mô hình hình chóp – lăng trụ – lập phương thường gặp trong đề thi.", "pages": 12, "updatedAt": "2026-09-18"}, {"id": "toan11-bai-tap-khoang-cach-hinh-khong-gian", "title": "30 bài tập Khoảng cách và Góc trong không gian (Từ cơ bản đến VDC)", "grade": 11, "chapter": "Quan hệ vuông góc trong không gian", "topic": "Góc và Khoảng cách", "type": "Bài tập", "driveUrl": "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs/view?usp=sharing", "description": "Phân dạng bài tập từ nhận biết đến vận dụng cao, kèm hình vẽ 3D và hướng dẫn giải nhanh trắc nghiệm.", "pages": 22, "updatedAt": "2026-09-25"}, {"id": "toan10-vecto-he-thuc-luong-tam-giac", "title": "Sổ tay công thức Hệ thức lượng trong tam giác & Vectơ Toán 10", "grade": 10, "chapter": "Hệ thức lượng trong tam giác", "topic": "Định lí Côsin, Định lí Sin & Diện tích", "type": "Tham khảo", "driveUrl": "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs/view?usp=sharing", "description": "Bảng tóm tắt ngắn gọn công thức giải tam giác, bán kính đường tròn nội/ngoại tiếp và bài toán thực tế đo đạc.", "pages": 8, "updatedAt": "2026-09-10"}];
+    const DOC_TYPES = ['ALL', 'Lý thuyết', 'Bài tập', 'Đề thi', 'Tham khảo'];
+    const GRADES = ['ALL', 12, 11, 10];
+
+    let allDocs = Array.isArray(FALLBACK_DOCS) ? [...FALLBACK_DOCS] : [];
+    const filterState = {
+      query: '',
+      grade: 'ALL',
+      chapter: 'ALL',
+      type: 'ALL'
+    };
+
+    let localBlobUrl = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function removeAccents(s) {
+      return String(s || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase();
+    }
+
+    function slugify(s) {
+      return removeAccents(s)
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 48) || 'tai-lieu-moi';
+    }
+
+    /**
+     * Automatically converts Google Drive sharing links (/view?usp=sharing, open?id=...)
+     * into embedded /preview URL and direct download URL, while supporting local docs/*.pdf.
+     */
+    function parseDocUrl(rawUrl) {
+      const url = String(rawUrl || '').trim();
+      if (!url) return { previewUrl: '', openUrl: '', downloadUrl: '', isDrive: false };
+
+      // Google Drive file link: /file/d/<ID>/...
+      const mFile = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (mFile) {
+        const id = mFile[1];
+        return {
+          previewUrl: `https://drive.google.com/file/d/${id}/preview`,
+          openUrl: `https://drive.google.com/file/d/${id}/view`,
+          downloadUrl: `https://drive.google.com/uc?export=download&id=${id}`,
+          isDrive: true
+        };
+      }
+
+      // Google Drive query link: open?id=<ID> or uc?id=<ID>
+      const mId = url.match(/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]+)/);
+      if (mId) {
+        const id = mId[1];
+        return {
+          previewUrl: `https://drive.google.com/file/d/${id}/preview`,
+          openUrl: `https://drive.google.com/file/d/${id}/view`,
+          downloadUrl: `https://drive.google.com/uc?export=download&id=${id}`,
+          isDrive: true
+        };
+      }
+
+      // Google Docs / Slides / Sheets
+      const mGDoc = url.match(/(docs\.google\.com\/(?:document|presentation|spreadsheets)\/d\/[a-zA-Z0-9_-]+)/);
+      if (mGDoc) {
+        return {
+          previewUrl: `https://${mGDoc[1]}/preview`,
+          openUrl: url,
+          downloadUrl: url,
+          isDrive: true
+        };
+      }
+
+      // Local PDF or blob URL
+      return {
+        previewUrl: url,
+        openUrl: url,
+        downloadUrl: url,
+        isDrive: false
+      };
+    }
+
+    function typeClass(t) {
+      if (t === 'Lý thuyết') return 't-lythuyet';
+      if (t === 'Bài tập') return 't-baitap';
+      if (t === 'Đề thi') return 't-dethi';
+      return 't-thamkhao';
+    }
+
+    function updateChapterSelect() {
+      const select = document.getElementById('chapter-select');
+      const scope = allDocs.filter((d) => filterState.grade === 'ALL' || Number(d.grade) === Number(filterState.grade));
+      const chapters = Array.from(new Set(scope.map((d) => d.chapter).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'vi'));
+
+      if (filterState.chapter !== 'ALL' && !chapters.includes(filterState.chapter)) {
+        filterState.chapter = 'ALL';
+      }
+
+      select.innerHTML =
+        '<option value="ALL">Tất cả các chương</option>' +
+        chapters.map((c) => `<option value="${escapeHtml(c)}" ${filterState.chapter === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
+    }
+
+    function renderFilterPills() {
+      const gradeBox = document.getElementById('grade-pills');
+      gradeBox.innerHTML = GRADES.map((g) => {
+        const cnt = g === 'ALL' ? allDocs.length : allDocs.filter((d) => Number(d.grade) === g).length;
+        const active = filterState.grade === g;
+        const lbl = g === 'ALL' ? 'Tất cả' : `Toán ${g}`;
+        const val = g === 'ALL' ? "'ALL'" : g;
+        return `<button type="button" class="grade-pill ${active ? 'is-active' : ''}" onclick="setGradeFilter(${val})">
+          ${lbl} <span class="pill-count">${cnt}</span>
+        </button>`;
+      }).join('');
+
+      const typeBox = document.getElementById('type-pills');
+      typeBox.innerHTML = DOC_TYPES.map((t) => {
+        const active = filterState.type === t;
+        const lbl = t === 'ALL' ? 'Mọi loại' : t;
+        return `<button type="button" class="type-pill ${active ? 'is-active' : ''}" onclick="setTypeFilter('${t}')">${lbl}</button>`;
+      }).join('');
+    }
+
+    function setGradeFilter(g) {
+      filterState.grade = g;
+      filterState.chapter = 'ALL';
+      renderAll();
+    }
+
+    function setTypeFilter(t) {
+      filterState.type = t;
+      renderAll();
+    }
+
+    function renderDocsList() {
+      const q = removeAccents(filterState.query.trim());
+      const filtered = allDocs.filter((d) => {
+        if (filterState.grade !== 'ALL' && Number(d.grade) !== Number(filterState.grade)) return false;
+        if (filterState.chapter !== 'ALL' && d.chapter !== filterState.chapter) return false;
+        if (filterState.type !== 'ALL' && d.type !== filterState.type) return false;
+        if (q) {
+          const hay = removeAccents(`${d.title} ${d.chapter} ${d.topic} ${d.type} ${d.description} toan ${d.grade}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('docs-count-label').innerHTML =
+        `Hiển thị <strong>${filtered.length}</strong> / ${allDocs.length} tài liệu`;
+
+      const container = document.getElementById('docs-container');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3 style="margin:0 0 6px; color:var(--ink);">Không tìm thấy tài liệu phù hợp</h3>
+            <p style="margin:0 0 14px;">Thử đổi từ khóa tìm kiếm hoặc chọn lại Lớp / Chương / Loại tài liệu.</p>
+            <button type="button" class="btn-primary-sm" onclick="resetFilters()">Xem tất cả tài liệu</button>
+          </div>
+        `;
+        return;
+      }
+
+      // Group by Grade (12 -> 11 -> 10) then Chapter
+      const groups = new Map();
+      filtered
+        .slice()
+        .sort((a, b) => Number(b.grade) - Number(a.grade) || String(a.chapter).localeCompare(String(b.chapter), 'vi'))
+        .forEach((doc) => {
+          const key = `${doc.grade}::${doc.chapter || 'Tài liệu chung'}`;
+          if (!groups.has(key)) {
+            groups.set(key, { grade: doc.grade, chapter: doc.chapter || 'Tài liệu chung', items: [] });
+          }
+          groups.get(key).items.push(doc);
+        });
+
+      const sectionsHtml = [];
+      groups.forEach((grp) => {
+        const cardsHtml = grp.items.map((doc) => {
+          const urls = parseDocUrl(doc._previewBlob || doc.driveUrl);
+          const openHref = urls.openUrl || '#';
+          const metaBits = [];
+          if (doc.pages) metaBits.push(`${doc.pages} trang`);
+          if (doc.updatedAt) metaBits.push(`Cập nhật: ${doc.updatedAt}`);
+          return `
+            <article class="doc-card">
+              <div class="doc-badges">
+                <span class="badge-grade">Toán ${escapeHtml(doc.grade)}</span>
+                <span class="badge-type ${typeClass(doc.type)}">${escapeHtml(doc.type || 'Tham khảo')}</span>
+                ${doc._isDraft ? '<span class="badge-draft">Xem thử (chưa lưu JSON)</span>' : ''}
+              </div>
+              ${doc.topic ? `<div class="doc-topic">${escapeHtml(doc.topic)}</div>` : ''}
+              <h3 class="doc-title">${escapeHtml(doc.title)}</h3>
+              <p class="doc-desc">${escapeHtml(doc.description || 'Tài liệu PDF tham khảo.')}</p>
+              ${metaBits.length ? `<div class="doc-meta-line">${metaBits.map(escapeHtml).join(' • ')}</div>` : ''}
+              <div class="doc-actions">
+                <button type="button" class="btn-preview" onclick="openPreview('${escapeHtml(doc.id)}')">
+                  <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  Xem trước
+                </button>
+                <a class="btn-drive" href="${escapeHtml(openHref)}" target="_blank" rel="noopener">
+                  <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  ${urls.isDrive ? 'Mở Drive' : 'Tải PDF'}
+                </a>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        sectionsHtml.push(`
+          <section class="chapter-group">
+            <div class="chapter-group-head">
+              <h2 class="chapter-group-title">
+                <span class="chapter-grade-chip">Toán ${escapeHtml(grp.grade)}</span>
+                <span>${escapeHtml(grp.chapter)}</span>
+              </h2>
+              <span class="chapter-group-count">${grp.items.length} tài liệu</span>
+            </div>
+            <div class="docs-grid">${cardsHtml}</div>
+          </section>
+        `);
+      });
+
+      container.innerHTML = sectionsHtml.join('');
+    }
+
+    function renderAll() {
+      updateChapterSelect();
+      renderFilterPills();
+      renderDocsList();
+    }
+
+    function resetFilters() {
+      filterState.query = '';
+      filterState.grade = 'ALL';
+      filterState.chapter = 'ALL';
+      filterState.type = 'ALL';
+      document.getElementById('doc-search').value = '';
+      renderAll();
+    }
+
+    // ---- PDF Preview Modal ----
+    function openPreview(docId) {
+      const doc = allDocs.find((d) => d.id === docId);
+      if (!doc) return;
+      const urls = parseDocUrl(doc._previewBlob || doc.driveUrl);
+      document.getElementById('preview-title').textContent = doc.title;
+      document.getElementById('preview-sub').textContent = `Toán ${doc.grade} • ${doc.chapter}${doc.topic ? ' › ' + doc.topic : ''}`;
+      document.getElementById('preview-open-new').href = urls.openUrl || urls.previewUrl || '#';
+      document.getElementById('preview-download').href = urls.downloadUrl || urls.openUrl || '#';
+      document.getElementById('preview-iframe').src = urls.previewUrl || 'about:blank';
+      document.getElementById('preview-backdrop').hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePreview() {
+      document.getElementById('preview-backdrop').hidden = true;
+      document.getElementById('preview-iframe').src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+
+    // ---- Teacher JSON Builder Modal ----
+    function buildDraftObject() {
+      const title = document.getElementById('f-title').value.trim() || 'Tên tài liệu mới';
+      const grade = Number(document.getElementById('f-grade').value) || 12;
+      const type = document.getElementById('f-type').value || 'Lý thuyết';
+      const chapter = document.getElementById('f-chapter').value.trim() || 'Chưa phân chương';
+      const topic = document.getElementById('f-topic').value.trim();
+      const driveUrl = document.getElementById('f-drive').value.trim() || 'https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing';
+      const pagesVal = Number(document.getElementById('f-pages').value);
+      const description = document.getElementById('f-desc').value.trim() || 'Tài liệu PDF tham khảo kèm lời giải chi tiết.';
+      const today = new Date().toISOString().slice(0, 10);
+
+      const obj = {
+        id: `toan${grade}-${slugify(title)}`,
+        title,
+        grade,
+        chapter,
+        topic,
+        type,
+        driveUrl,
+        description,
+        updatedAt: today
+      };
+      if (Number.isFinite(pagesVal) && pagesVal > 0) obj.pages = pagesVal;
+      return obj;
+    }
+
+    function refreshJsonOutput() {
+      const obj = buildDraftObject();
+      document.getElementById('json-output').textContent = JSON.stringify(obj, null, 2);
+    }
+
+    function openBuilder() {
+      refreshJsonOutput();
+      document.getElementById('builder-backdrop').hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBuilder() {
+      document.getElementById('builder-backdrop').hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    // Bind events
+    document.getElementById('doc-search').addEventListener('input', (e) => {
+      filterState.query = e.target.value;
+      renderDocsList();
+    });
+    document.getElementById('chapter-select').addEventListener('change', (e) => {
+      filterState.chapter = e.target.value;
+      renderDocsList();
+    });
+
+    document.getElementById('btn-close-preview').addEventListener('click', closePreview);
+    document.getElementById('preview-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'preview-backdrop') closePreview();
+    });
+
+    document.getElementById('btn-open-builder').addEventListener('click', openBuilder);
+    document.getElementById('btn-close-builder').addEventListener('click', closeBuilder);
+    document.getElementById('builder-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'builder-backdrop') closeBuilder();
+    });
+
+    ['f-title', 'f-grade', 'f-type', 'f-chapter', 'f-topic', 'f-drive', 'f-pages', 'f-desc'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', refreshJsonOutput);
+      document.getElementById(id).addEventListener('change', refreshJsonOutput);
+    });
+
+    document.getElementById('f-local-pdf').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (localBlobUrl) URL.revokeObjectURL(localBlobUrl);
+      localBlobUrl = URL.createObjectURL(file);
+      if (!document.getElementById('f-title').value.trim()) {
+        document.getElementById('f-title').value = file.name.replace(/\.pdf$/i, '');
+      }
+      if (!document.getElementById('f-drive').value.trim()) {
+        document.getElementById('f-drive').value = `docs/${file.name}`;
+      }
+      refreshJsonOutput();
+      showToast(`Đã nạp file "${file.name}" để xem thử!`);
+    });
+
+    document.getElementById('btn-copy-json').addEventListener('click', async () => {
+      const text = document.getElementById('json-output').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Đã sao chép đoạn JSON chuẩn! Dán vào data/documents.json.');
+      } catch (_) {
+        showToast('Vui lòng bôi đen và copy đoạn JSON trong khung.');
+      }
+    });
+
+    document.getElementById('btn-test-add').addEventListener('click', () => {
+      const obj = buildDraftObject();
+      obj._isDraft = true;
+      if (localBlobUrl) obj._previewBlob = localBlobUrl;
+      allDocs.unshift(obj);
+      closeBuilder();
+      resetFilters();
+      showToast('Đã thêm thẻ xem thử vào đầu danh sách!');
+    });
+
+    document.getElementById('btn-download-json').addEventListener('click', () => {
+      const obj = buildDraftObject();
+      const cleanList = allDocs.map((d) => {
+        const copy = { ...d };
+        delete copy._isDraft;
+        delete copy._previewBlob;
+        return copy;
+      });
+      if (!cleanList.some((d) => d.id === obj.id)) {
+        cleanList.unshift(obj);
+      }
+      const blob = new Blob([JSON.stringify(cleanList, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'documents.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast('Đã tải file documents.json mới (chép đè vào thư mục data/).');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('preview-backdrop').hidden) closePreview();
+        if (!document.getElementById('builder-backdrop').hidden) closeBuilder();
+      }
+    });
+
+    // Load live data/documents.json (falls back cleanly to FALLBACK_DOCS if offline/file://)
+    (async function init() {
+      renderAll();
+      try {
+        const res = await fetch(`data/documents.json?v=${BUILD_VER}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            allDocs = data;
+            renderAll();
+          }
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
