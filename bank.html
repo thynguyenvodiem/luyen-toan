@@ -1666,10 +1666,11 @@
       .nav-label-short { display: inline; }
     }
     @media (max-width: 640px) {
-      .header-inner { display: flex; justify-content: space-between; padding: 0 10px; gap: 6px; }
+      .header-inner { display: flex; justify-content: space-between; padding: 0 6px; gap: 3px; }
       .brand > div:not(.brand-mark) { display: none; }
-      .brand-mark { width: 34px; height: 34px; font-size: 16px; }
-      .nav-tab { padding: 0 9px; height: 32px; font-size: 12px; }
+      .brand-mark { width: 28px; height: 28px; font-size: 15px; }
+      .main-nav { gap: 2px; padding: 2px; }
+      .nav-tab { padding: 0 5.5px; height: 30px; font-size: 11px; }
       .header-right { gap: 5px; }
       .btn-cart { padding: 0 9px; height: 34px; font-size: 12px; }
       .btn-cart .cart-txt { display: none; }
@@ -1699,6 +1700,7 @@
 
       <nav class="main-nav" aria-label="Điều hướng chính">
         <a class="nav-tab" href="index.html">Phòng thi</a>
+        <a class="nav-tab" href="quicktest.html">Test nhanh</a>
         <a class="nav-tab" href="lab.html">Vọc Toán</a>
         <a class="nav-tab active" href="bank.html">Ngân hàng</a>
       </nav>
@@ -2196,7 +2198,7 @@
       }
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/bank.json?v=20270102134619');
+          const res = await fetch('data/bank.json?v=20270102135600');
           if (res.ok) {
             encryptedBundle = await res.json();
             return encryptedBundle;
@@ -2205,7 +2207,7 @@
       }
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/bank.js?v=20270102134619';
+        s.src = 'data/bank.js?v=20270102135600';
         s.onload = () => {
           encryptedBundle = window.BANK_ENCRYPTED || null;
           resolve(encryptedBundle);

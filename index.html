@@ -810,11 +810,12 @@
     }
 
     @media (max-width: 640px) {
-      .header-inner { display: flex; justify-content: space-between; padding: 0 10px; gap: 6px; }
+      .header-inner { display: flex; justify-content: space-between; padding: 0 6px; gap: 3px; }
       .brand > div:not(.brand-mark) { display: none; }
-      .brand-mark { width: 34px; height: 34px; font-size: 16px; }
-      .nav-tab { padding: 0 9px; height: 32px; font-size: 12px; }
-      .btn-cart { padding: 0 9px; height: 34px; font-size: 12px; }
+      .brand-mark { width: 28px; height: 28px; font-size: 15px; }
+      .main-nav { gap: 2px; padding: 2px; }
+      .nav-tab { padding: 0 5.5px; height: 30px; font-size: 11px; }
+      .btn-cart { padding: 0 7px; height: 30px; font-size: 11px; }
       .btn-cart .cart-txt { display: none; }
       .page-container { padding: 20px 14px 54px; }
       .grade-tabs { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
@@ -849,6 +850,7 @@
 
       <nav class="main-nav" aria-label="Điều hướng chính">
         <a class="nav-tab active" href="index.html" onclick="resetFilters(event)">Phòng thi</a>
+        <a class="nav-tab" href="quicktest.html">Test nhanh</a>
         <a class="nav-tab" href="lab.html">Vọc Toán</a>
         <a class="nav-tab" href="bank.html">Ngân hàng</a>
       </nav>
@@ -1536,7 +1538,7 @@
     async function loadExamsIndexData() {
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/exams-index.json?v=20270102134619');
+          const res = await fetch('data/exams-index.json?v=20270102135600');
           if (res.ok) {
             const arr = await res.json();
             if (Array.isArray(arr)) return arr;
@@ -1546,7 +1548,7 @@
       if (Array.isArray(window.EXAMS_INDEX)) return window.EXAMS_INDEX;
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/exams-index.js?v=20270102134619';
+        s.src = 'data/exams-index.js?v=20270102135600';
         s.onload = () => {
           buildMeta = window.SITE_META || buildMeta;
           resolve(Array.isArray(window.EXAMS_INDEX) ? window.EXAMS_INDEX : []);
