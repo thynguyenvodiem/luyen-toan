@@ -13,13 +13,66 @@
     if (!toolbar || !annoCanvas || toolbar.dataset.drawEffectsReady === '1') return;
     toolbar.dataset.drawEffectsReady = '1';
 
-    // Ensure all draw toolbar buttons stay crisp single-line across all 5 tools
+    // Position floating draw toolbar neatly at top-center (away from main 3D figure/graph & bottom slider)
+    // and make it draggable via a subtle grip handle
+    toolbar.style.top = '10px';
+    toolbar.style.bottom = 'auto';
+    toolbar.style.left = '50%';
+    toolbar.style.transform = 'translateX(-50%)';
+    toolbar.style.padding = '5px 10px';
     toolbar.style.maxWidth = '96vw';
     toolbar.style.overflowX = 'auto';
+    toolbar.style.backdropFilter = 'blur(8px)';
     toolbar.querySelectorAll('.draw-tool-btn').forEach((b) => {
       b.style.whiteSpace = 'nowrap';
       b.style.flexShrink = '0';
     });
+
+    // Add drag grip handle so teacher can drag toolbar anywhere if needed
+    const grip = document.createElement('span');
+    grip.title = 'Kéo để di chuyển thanh bút';
+    grip.setAttribute('aria-hidden', 'true');
+    grip.textContent = '⋮⋮';
+    grip.style.cssText =
+      'cursor:grab;user-select:none;color:#94a3b8;font-size:13px;font-weight:700;padding:0 4px 0 2px;letter-spacing:-1px;flex-shrink:0;touch-action:none;';
+    toolbar.insertBefore(grip, toolbar.firstChild);
+
+    let dragBar = null;
+    grip.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      const rect = toolbar.getBoundingClientRect();
+      const parentRect = toolbar.offsetParent
+        ? toolbar.offsetParent.getBoundingClientRect()
+        : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+      // Switch from centered transform to explicit left/top coordinates
+      toolbar.style.transform = 'none';
+      toolbar.style.left = `${rect.left - parentRect.left}px`;
+      toolbar.style.top = `${rect.top - parentRect.top}px`;
+      dragBar = {
+        startX: e.clientX,
+        startY: e.clientY,
+        origLeft: rect.left - parentRect.left,
+        origTop: rect.top - parentRect.top,
+        maxLeft: Math.max(8, parentRect.width - rect.width - 8),
+        maxTop: Math.max(8, parentRect.height - rect.height - 8)
+      };
+      grip.style.cursor = 'grabbing';
+      try { grip.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    grip.addEventListener('pointermove', (e) => {
+      if (!dragBar) return;
+      const nx = Math.max(8, Math.min(dragBar.maxLeft, dragBar.origLeft + (e.clientX - dragBar.startX)));
+      const ny = Math.max(8, Math.min(dragBar.maxTop, dragBar.origTop + (e.clientY - dragBar.startY)));
+      toolbar.style.left = `${nx}px`;
+      toolbar.style.top = `${ny}px`;
+    });
+    const endBarDrag = () => {
+      if (!dragBar) return;
+      dragBar = null;
+      grip.style.cursor = 'grab';
+    };
+    grip.addEventListener('pointerup', endBarDrag);
+    grip.addEventListener('pointercancel', endBarDrag);
 
     const btnPen = document.getElementById('btn-draw-pen');
     const btnHi = document.getElementById('btn-draw-highlighter');
