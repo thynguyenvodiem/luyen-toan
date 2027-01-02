@@ -876,7 +876,7 @@
       </div>
       <div class="page-head-actions">
         <a class="head-pill" href="tel:0937251099"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 0937 251 099</a>
-        <button class="head-pill" onclick="openHistoryModal()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Lịch sử (<span id="stat-done">0/0</span>)</button>
+        <button class="head-pill" onclick="openHistoryModal()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Lịch sử (<span id="stat-done">0/0</span>)</span></button>
       </div>
     </section>
 
@@ -1540,7 +1540,7 @@
     async function loadExamsIndexData() {
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/exams-index.json?v=20270102150900');
+          const res = await fetch('data/exams-index.json?v=20270102151035');
           if (res.ok) {
             const arr = await res.json();
             if (Array.isArray(arr)) return arr;
@@ -1550,7 +1550,7 @@
       if (Array.isArray(window.EXAMS_INDEX)) return window.EXAMS_INDEX;
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/exams-index.js?v=20270102150900';
+        s.src = 'data/exams-index.js?v=20270102151035';
         s.onload = () => {
           buildMeta = window.SITE_META || buildMeta;
           resolve(Array.isArray(window.EXAMS_INDEX) ? window.EXAMS_INDEX : []);
