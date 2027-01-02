@@ -392,13 +392,15 @@
       let bestRegionArea = -1;
 
       intervals.forEach((seg) => {
-        const samples = 90;
+        const samples = 110;
         const topPts = [];
         const botPts = [];
         let cxSum = 0, cySum = 0, wSum = 0;
 
         for (let i = 0; i <= samples; i++) {
-          const x = seg.start + ((seg.end - seg.start) * i) / samples;
+          // Cosine-clustered sampling hugs vertical-tangent curves like sqrt(x) cleanly at endpoints
+          const u = 0.5 * (1 - Math.cos((Math.PI * i) / samples));
+          const x = seg.start + (seg.end - seg.start) * u;
           const fy = fFn(x);
           const gy = gFn(x);
           if (!Number.isFinite(fy) || !Number.isFinite(gy)) continue;
@@ -520,20 +522,70 @@
       this.svg.appendChild(axesG);
 
       // 6. Curves y = f(x) (primary) and y = g(x) (secondary) with soft halos
+      // Uses domain-boundary bisection so curves like sqrt(x) touch x = 0 exactly!
       const drawCurve = (fn, strokeColor, glowColor) => {
-        const samples = Math.max(320, Math.round(size.w * 0.72));
+        const samples = Math.max(360, Math.round(size.w * 0.78));
+        const yPad = (yMax - yMin) * 2;
+        const isValid = (y) => Number.isFinite(y) && y >= yMin - yPad && y <= yMax + yPad;
+
+        const bisectDomainEdge = (badX, goodX) => {
+          let lo = badX;
+          let hi = goodX;
+          for (let it = 0; it < 24; it++) {
+            const m = 0.5 * (lo + hi);
+            if (isValid(fn(m))) hi = m;
+            else lo = m;
+          }
+          // Snap tiny near-zero boundary to exact 0
+          if (Math.abs(hi) < 1e-5 && isValid(fn(0))) return 0;
+          return hi;
+        };
+
         const segs = [];
         let cur = [];
+        let prevX = null;
+        let prevValid = false;
+
         for (let i = 0; i <= samples; i++) {
           const x = xMin + ((xMax - xMin) * i) / samples;
           const y = fn(x);
-          if (!Number.isFinite(y) || y < yMin - (yMax - yMin) * 2 || y > yMax + (yMax - yMin) * 2) {
+          const valid = isValid(y);
+
+          if (valid && !prevValid && prevX !== null) {
+            // Entered domain: locate exact boundary & add fine micro-steps for vertical tangent (sqrt)
+            const edgeX = bisectDomainEdge(prevX, x);
+            const micro = [0, 0.02, 0.08, 0.25, 0.55];
+            for (let m = 0; m < micro.length; m++) {
+              const mx = edgeX + (x - edgeX) * micro[m];
+              const my = fn(mx);
+              if (isValid(my)) {
+                const [msx, msy] = toScreen(mx, my);
+                cur.push(`${msx.toFixed(2)} ${msy.toFixed(2)}`);
+              }
+            }
+          } else if (!valid && prevValid && prevX !== null) {
+            // Left domain: locate exact right boundary
+            const edgeX = bisectDomainEdge(x, prevX);
+            const micro = [0.45, 0.75, 0.92, 0.98, 1];
+            for (let m = 0; m < micro.length; m++) {
+              const mx = prevX + (edgeX - prevX) * micro[m];
+              const my = fn(mx);
+              if (isValid(my)) {
+                const [msx, msy] = toScreen(mx, my);
+                cur.push(`${msx.toFixed(2)} ${msy.toFixed(2)}`);
+              }
+            }
             if (cur.length > 1) segs.push(cur);
             cur = [];
-            continue;
           }
-          const [sx, sy] = toScreen(x, y);
-          cur.push(`${sx.toFixed(2)} ${sy.toFixed(2)}`);
+
+          if (valid) {
+            const [sx, sy] = toScreen(x, y);
+            cur.push(`${sx.toFixed(2)} ${sy.toFixed(2)}`);
+          }
+
+          prevX = x;
+          prevValid = valid;
         }
         if (cur.length > 1) segs.push(cur);
         const d = segs.map((s) => `M ${s.join(' L ')}`).join(' ');
