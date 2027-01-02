@@ -3258,10 +3258,13 @@
       if (btnChooseOther) {
         btnChooseOther.addEventListener('click', () => {
           if (session) {
-            if (session.fullName) dom.inputName.value = session.fullName;
-            if (session.className && dom.inputClass) {
-              const hasOpt = Array.from(dom.inputClass.options).some((o) => o.value === session.className);
-              if (hasOpt) dom.inputClass.value = session.className;
+            if (session.fullName && dom.inputFullname) dom.inputFullname.value = session.fullName;
+            if (session.className && dom.selectClass) {
+              const hasOpt = Array.from(dom.selectClass.options).some((o) => o.value === session.className);
+              if (hasOpt) {
+                dom.selectClass.value = session.className;
+                if (dom.inputClassOther) dom.inputClassOther.hidden = true;
+              }
             }
           }
           clearSession();
