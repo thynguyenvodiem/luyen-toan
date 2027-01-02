@@ -388,6 +388,30 @@ html, body {
 .range-setting-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 3px; }
 .range-setting input[type="range"] { width: 100%; accent-color: var(--brand); cursor: pointer; }
 
+.range-scale-marks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.range-scale-marks .mark-standard {
+  color: var(--brand-text);
+  font-weight: 700;
+  margin-left: -24%;
+}
+
+.popover-sticky-footer {
+  position: sticky;
+  bottom: -12px;
+  background: var(--bg-elevated);
+  padding: 10px 0 4px;
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
 .color-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; }
 .color-row-label { font-size: 12px; font-weight: 500; color: var(--text-primary); white-space: nowrap; }
 .swatch-group { display: flex; align-items: center; gap: 5px; }

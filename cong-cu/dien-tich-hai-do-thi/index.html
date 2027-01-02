@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="styles.css?v=20270102133905" />
+  <link rel="stylesheet" href="styles.css?v=20270102134156" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -213,7 +213,52 @@
                       <span>Cỡ chữ trên hình</span>
                       <strong id="lbl-font-scale">105%</strong>
                     </div>
-                    <input type="range" id="opt-font-scale" min="75" max="145" step="5" value="105" />
+                    <input type="range" id="opt-font-scale" min="75" max="150" step="5" value="105" list="ticks-font-scale" />
+                    <datalist id="ticks-font-scale">
+                      <option value="75"></option>
+                      <option value="100"></option>
+                      <option value="125"></option>
+                      <option value="150"></option>
+                    </datalist>
+                  </div>
+                </div>
+
+                <div class="popover-section">
+                  <div class="popover-section-label">Nền</div>
+                  <label class="toggle-switch-row">
+                    <span>Hiện trục</span>
+                    <input type="checkbox" id="opt-show-axes" checked />
+                  </label>
+                  <label class="toggle-switch-row">
+                    <span>Hiện lưới</span>
+                    <input type="checkbox" id="opt-show-grid" checked />
+                  </label>
+                  <label class="toggle-switch-row">
+                    <span>Hiện số trên trục</span>
+                    <input type="checkbox" id="opt-show-ticks" checked />
+                  </label>
+                </div>
+
+                <div class="popover-section">
+                  <div class="popover-section-label">Tỉ lệ hệ trục</div>
+                  <div class="range-setting" style="margin-top:0;">
+                    <div class="range-setting-head">
+                      <span>Tỉ lệ Ox : Oy</span>
+                      <strong id="lbl-aspect-ratio">1 : 1</strong>
+                    </div>
+                    <input type="range" id="opt-aspect-ratio" min="0.5" max="2.5" step="0.1" value="1" list="ticks-aspect" />
+                    <datalist id="ticks-aspect">
+                      <option value="0.5"></option>
+                      <option value="1"></option>
+                      <option value="1.5"></option>
+                      <option value="2"></option>
+                      <option value="2.5"></option>
+                    </datalist>
+                    <div class="range-scale-marks" aria-hidden="true">
+                      <span>0,5</span>
+                      <span class="mark-standard">▲ 1 : 1</span>
+                      <span>2,5</span>
+                    </div>
                   </div>
                 </div>
 
@@ -282,7 +327,10 @@
                     <span>Lưu ảnh nền trong suốt</span>
                     <input type="checkbox" id="opt-transparent-bg" />
                   </label>
-                  <button type="button" id="btn-reset-settings" class="btn-reset-default" style="margin-top:10px;">Về mặc định</button>
+                </div>
+
+                <div class="popover-sticky-footer">
+                  <button type="button" id="btn-reset-settings" class="btn-reset-default">Về mặc định</button>
                 </div>
               </div>
             </div>
@@ -377,8 +425,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="math-engine.js?v=20270102133905"></script>
-  <script src="graph-renderer.js?v=20270102133905"></script>
-  <script src="app.js?v=20270102133905"></script>
+  <script src="math-engine.js?v=20270102134156"></script>
+  <script src="graph-renderer.js?v=20270102134156"></script>
+  <script src="app.js?v=20270102134156"></script>
 </body>
 </html>

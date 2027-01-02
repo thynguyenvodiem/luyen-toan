@@ -62,6 +62,11 @@
     optShowLabels: document.getElementById('opt-show-labels'),
     optFontScale: document.getElementById('opt-font-scale'),
     lblFontScale: document.getElementById('lbl-font-scale'),
+    optShowAxes: document.getElementById('opt-show-axes'),
+    optShowGrid: document.getElementById('opt-show-grid'),
+    optShowTicks: document.getElementById('opt-show-ticks'),
+    optAspectRatio: document.getElementById('opt-aspect-ratio'),
+    lblAspectRatio: document.getElementById('lbl-aspect-ratio'),
     optStrokeScale: document.getElementById('opt-stroke-scale'),
     lblStrokeScale: document.getElementById('lbl-stroke-scale'),
     optPointScale: document.getElementById('opt-point-scale'),
@@ -411,10 +416,21 @@
     document.documentElement.style.setProperty('--answer-accent', accent);
   }
 
+  function formatAspectLabel(ratio) {
+    const rounded = Math.round(ratio * 10) / 10;
+    const str = Number.isInteger(rounded) ? String(rounded) : String(rounded).replace('.', ',');
+    return `${str} : 1`;
+  }
+
   function syncSettingsControls() {
     dom.optShowLabels.checked = renderer.options.showLabels;
     dom.optFontScale.value = String(renderer.options.fontScale);
     dom.lblFontScale.textContent = `${renderer.options.fontScale}%`;
+    dom.optShowAxes.checked = renderer.options.showAxes;
+    dom.optShowGrid.checked = renderer.options.showGrid;
+    dom.optShowTicks.checked = renderer.options.showTicks;
+    dom.optAspectRatio.value = String(renderer.options.aspectRatio);
+    dom.lblAspectRatio.textContent = formatAspectLabel(renderer.options.aspectRatio);
     dom.optStrokeScale.value = String(renderer.options.strokeScale);
     dom.lblStrokeScale.textContent = `${renderer.options.strokeScale}%`;
     dom.optPointScale.value = String(renderer.options.pointScale);
@@ -633,6 +649,14 @@
       const v = Number(dom.optFontScale.value);
       dom.lblFontScale.textContent = `${v}%`;
       renderer.setOptions({ fontScale: v });
+    });
+    dom.optShowAxes.addEventListener('change', () => renderer.setOptions({ showAxes: dom.optShowAxes.checked }));
+    dom.optShowGrid.addEventListener('change', () => renderer.setOptions({ showGrid: dom.optShowGrid.checked }));
+    dom.optShowTicks.addEventListener('change', () => renderer.setOptions({ showTicks: dom.optShowTicks.checked }));
+    dom.optAspectRatio.addEventListener('input', () => {
+      const v = Number(dom.optAspectRatio.value);
+      dom.lblAspectRatio.textContent = formatAspectLabel(v);
+      renderer.setOptions({ aspectRatio: v });
     });
     dom.optStrokeScale.addEventListener('input', () => {
       const v = Number(dom.optStrokeScale.value);

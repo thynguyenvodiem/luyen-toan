@@ -59,6 +59,10 @@
       this.defaultOptions = {
         showLabels: true,
         fontScale: 105,
+        showAxes: true,
+        showGrid: true,
+        showTicks: true,
+        aspectRatio: 1.0,
         primaryColor: '#7a1026',
         secondaryColor: '#1d4ed8',
         answerColor: '#1d4ed8',
@@ -99,12 +103,25 @@
     }
 
     setOptions(opts) {
+      const prevAspect = this.options.aspectRatio;
       this.options = { ...this.options, ...opts };
+      if (
+        opts.aspectRatio !== undefined &&
+        Math.abs(this.options.aspectRatio - prevAspect) > 1e-6 &&
+        this.analysis
+      ) {
+        // Re-scale horizontal span around current center so Ox : Oy ratio updates smoothly in real time
+        const ratioChange = prevAspect / Math.max(0.2, this.options.aspectRatio);
+        const cx = 0.5 * (this.view.xMin + this.view.xMax);
+        const halfW = 0.5 * (this.view.xMax - this.view.xMin) * ratioChange;
+        this.view = { ...this.view, xMin: cx - halfW, xMax: cx + halfW };
+      }
       this.render();
     }
 
     resetOptions() {
       this.options = { ...this.defaultOptions };
+      this.view = { ...this.defaultView };
       this.render();
     }
 
@@ -346,7 +363,7 @@
       const stepY = niceStep(yMax - yMin, Math.round(size.h / 68));
 
       // 3. Grid
-      if (!this.options.printBW) {
+      if (this.options.showGrid && !this.options.printBW) {
         const gridG = el('g');
         const startX = Math.ceil(xMin / stepX) * stepX;
         for (let gx = startX; gx <= xMax + 1e-9; gx += stepX) {
@@ -416,85 +433,87 @@
       const [ox, oy] = toScreen(0, 0);
       const axisPad = 14;
 
-      if (oy >= -20 && oy <= size.h + 20) {
-        axesG.appendChild(el('line', {
-          x1: axisPad, y1: oy.toFixed(1), x2: size.w - axisPad, y2: oy.toFixed(1),
-          stroke: colors.axis, 'stroke-width': (1.75 * sw).toFixed(2),
-          'marker-end': 'url(#axis-arrow)'
-        }));
-        if (this.options.showLabels) {
-          axesG.appendChild(el('text', {
-            x: (size.w - axisPad - 2).toFixed(1),
-            y: Math.min(size.h - 10, oy + 20).toFixed(1),
-            fill: colors.axis, 'font-size': fs(15), 'font-style': 'italic',
-            'font-weight': '700', 'font-family': 'Georgia, serif', 'text-anchor': 'end'
-          }, 'x'));
-        }
-      }
-
-      if (ox >= -20 && ox <= size.w + 20) {
-        axesG.appendChild(el('line', {
-          x1: ox.toFixed(1), y1: size.h - axisPad, x2: ox.toFixed(1), y2: axisPad,
-          stroke: colors.axis, 'stroke-width': (1.75 * sw).toFixed(2),
-          'marker-end': 'url(#axis-arrow)'
-        }));
-        if (this.options.showLabels) {
-          axesG.appendChild(el('text', {
-            x: Math.max(12, ox - 14).toFixed(1),
-            y: (axisPad + 12).toFixed(1),
-            fill: colors.axis, 'font-size': fs(15), 'font-style': 'italic',
-            'font-weight': '700', 'font-family': 'Georgia, serif', 'text-anchor': 'end'
-          }, 'y'));
-        }
-      }
-
-      if (this.options.showLabels && ox > 16 && ox < size.w - 16 && oy > 16 && oy < size.h - 16) {
-        axesG.appendChild(el('text', {
-          x: (ox - 10).toFixed(1), y: (oy + 18).toFixed(1),
-          fill: colors.axis, 'font-size': fs(13.5), 'font-style': 'italic',
-          'font-weight': '600', 'font-family': 'Georgia, serif', 'text-anchor': 'end'
-        }, 'O'));
-      }
-
-      const isNearRootX = (val) =>
-        this.step >= 1 && roots.some((r) => Math.abs(r.x - val) < stepX * 0.36);
-
-      if (oy >= 0 && oy <= size.h) {
-        const startX = Math.ceil(xMin / stepX) * stepX;
-        for (let gx = startX; gx <= xMax + 1e-9; gx += stepX) {
-          if (Math.abs(gx) < 1e-9) continue;
-          const [sx] = toScreen(gx, 0);
-          if (sx < 26 || sx > size.w - 28) continue;
+      if (this.options.showAxes) {
+        if (oy >= -20 && oy <= size.h + 20) {
           axesG.appendChild(el('line', {
-            x1: sx.toFixed(1), y1: (oy - 4).toFixed(1),
-            x2: sx.toFixed(1), y2: (oy + 4).toFixed(1),
-            stroke: colors.axis, 'stroke-width': (1.25 * sw).toFixed(2)
-          }));
-          if (this.options.showLabels && !isNearRootX(gx)) {
-            axesG.appendChild(el('text', {
-              x: sx.toFixed(1), y: (oy + 18).toFixed(1),
-              fill: colors.tickText, 'font-size': fs(11.5), 'font-weight': '500', 'text-anchor': 'middle'
-            }, formatCleanNum(gx)));
-          }
-        }
-      }
-
-      if (ox >= 0 && ox <= size.w) {
-        const startY = Math.ceil(yMin / stepY) * stepY;
-        for (let gy = startY; gy <= yMax + 1e-9; gy += stepY) {
-          if (Math.abs(gy) < 1e-9) continue;
-          const [, sy] = toScreen(0, gy);
-          if (sy < 26 || sy > size.h - 24) continue;
-          axesG.appendChild(el('line', {
-            x1: (ox - 4).toFixed(1), y1: sy.toFixed(1),
-            x2: (ox + 4).toFixed(1), y2: sy.toFixed(1),
-            stroke: colors.axis, 'stroke-width': (1.25 * sw).toFixed(2)
+            x1: axisPad, y1: oy.toFixed(1), x2: size.w - axisPad, y2: oy.toFixed(1),
+            stroke: colors.axis, 'stroke-width': (1.75 * sw).toFixed(2),
+            'marker-end': 'url(#axis-arrow)'
           }));
           if (this.options.showLabels) {
             axesG.appendChild(el('text', {
-              x: (ox - 9).toFixed(1), y: (sy + 4).toFixed(1),
-              fill: colors.tickText, 'font-size': fs(11.5), 'font-weight': '500', 'text-anchor': 'end'
-            }, formatCleanNum(gy)));
+              x: (size.w - axisPad - 2).toFixed(1),
+              y: Math.min(size.h - 10, oy + 20).toFixed(1),
+              fill: colors.axis, 'font-size': fs(15), 'font-style': 'italic',
+              'font-weight': '700', 'font-family': 'Georgia, serif', 'text-anchor': 'end'
+            }, 'x'));
+          }
+        }
+
+        if (ox >= -20 && ox <= size.w + 20) {
+          axesG.appendChild(el('line', {
+            x1: ox.toFixed(1), y1: size.h - axisPad, x2: ox.toFixed(1), y2: axisPad,
+            stroke: colors.axis, 'stroke-width': (1.75 * sw).toFixed(2),
+            'marker-end': 'url(#axis-arrow)'
+          }));
+          if (this.options.showLabels) {
+            axesG.appendChild(el('text', {
+              x: Math.max(12, ox - 14).toFixed(1),
+              y: (axisPad + 12).toFixed(1),
+              fill: colors.axis, 'font-size': fs(15), 'font-style': 'italic',
+              'font-weight': '700', 'font-family': 'Georgia, serif', 'text-anchor': 'end'
+            }, 'y'));
+          }
+        }
+
+        if (this.options.showLabels && ox > 16 && ox < size.w - 16 && oy > 16 && oy < size.h - 16) {
+          axesG.appendChild(el('text', {
+            x: (ox - 10).toFixed(1), y: (oy + 18).toFixed(1),
+            fill: colors.axis, 'font-size': fs(13.5), 'font-style': 'italic',
+            'font-weight': '600', 'font-family': 'Georgia, serif', 'text-anchor': 'end'
+          }, 'O'));
+        }
+
+        const isNearRootX = (val) =>
+          this.step >= 1 && roots.some((r) => Math.abs(r.x - val) < stepX * 0.36);
+
+        if (oy >= 0 && oy <= size.h) {
+          const startX = Math.ceil(xMin / stepX) * stepX;
+          for (let gx = startX; gx <= xMax + 1e-9; gx += stepX) {
+            if (Math.abs(gx) < 1e-9) continue;
+            const [sx] = toScreen(gx, 0);
+            if (sx < 26 || sx > size.w - 28) continue;
+            axesG.appendChild(el('line', {
+              x1: sx.toFixed(1), y1: (oy - 4).toFixed(1),
+              x2: sx.toFixed(1), y2: (oy + 4).toFixed(1),
+              stroke: colors.axis, 'stroke-width': (1.25 * sw).toFixed(2)
+            }));
+            if (this.options.showTicks && this.options.showLabels && !isNearRootX(gx)) {
+              axesG.appendChild(el('text', {
+                x: sx.toFixed(1), y: (oy + 18).toFixed(1),
+                fill: colors.tickText, 'font-size': fs(11.5), 'font-weight': '500', 'text-anchor': 'middle'
+              }, formatCleanNum(gx)));
+            }
+          }
+        }
+
+        if (ox >= 0 && ox <= size.w) {
+          const startY = Math.ceil(yMin / stepY) * stepY;
+          for (let gy = startY; gy <= yMax + 1e-9; gy += stepY) {
+            if (Math.abs(gy) < 1e-9) continue;
+            const [, sy] = toScreen(0, gy);
+            if (sy < 26 || sy > size.h - 24) continue;
+            axesG.appendChild(el('line', {
+              x1: (ox - 4).toFixed(1), y1: sy.toFixed(1),
+              x2: (ox + 4).toFixed(1), y2: sy.toFixed(1),
+              stroke: colors.axis, 'stroke-width': (1.25 * sw).toFixed(2)
+            }));
+            if (this.options.showTicks && this.options.showLabels) {
+              axesG.appendChild(el('text', {
+                x: (ox - 9).toFixed(1), y: (sy + 4).toFixed(1),
+                fill: colors.tickText, 'font-size': fs(11.5), 'font-weight': '500', 'text-anchor': 'end'
+              }, formatCleanNum(gy)));
+            }
           }
         }
       }
@@ -680,7 +699,7 @@
 
       // 9. Step 3: Reserve & render Bold Area Badge on top in center of shaded region
       let areaBadgeEl = null;
-      if (this.step === 3 && bestRegionCentroid) {
+      if (this.step === 3 && this.options.showLabels && bestRegionCentroid) {
         const [bx, by] = toScreen(bestRegionCentroid.x, bestRegionCentroid.y);
         const fontSize = fs(17);
         const textStr = `S = ${areaBadgeText}`;
