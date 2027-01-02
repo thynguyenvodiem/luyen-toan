@@ -603,34 +603,209 @@
 </head>
 <body>
 
-  <header class="header">
-    <div class="header-inner">
-      <a class="brand" href="index.html">
-        <div class="brand-mark">
+  
+  <style>
+    .thy-header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e8f0;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .thy-header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+    .thy-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      min-width: 0;
+      justify-self: start;
+    }
+    .thy-brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #f3cdd5;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(107, 15, 38, 0.08);
+    }
+    .thy-brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .thy-brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .thy-brand-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #7a1026;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .thy-brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .thy-nav {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 3px;
+    }
+    .thy-nav-tab {
+      text-decoration: none;
+      color: #475569;
+      font-size: 13.5px;
+      font-weight: 700;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .thy-nav-tab:hover {
+      color: #7a1026;
+    }
+    .thy-nav-tab.active {
+      background: #7a1026;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(122, 16, 38, 0.22);
+    }
+    .thy-header-right {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .thy-btn-teacher {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      background: #ffffff;
+      border: 1.5px solid #7a1026;
+      color: #7a1026;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .thy-btn-teacher:hover {
+      background: #7a1026;
+      color: #ffffff;
+    }
+    .thy-ico-sm {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    @media (max-width: 960px) {
+      .thy-brand-sub { display: none; }
+      .thy-nav-tab { padding: 0 10px; font-size: 12.5px; }
+    }
+    @media (max-width: 720px) {
+      .thy-header-inner {
+        padding: 0 8px;
+        gap: 5px;
+        grid-template-columns: auto 1fr auto;
+      }
+      .thy-brand-mark { width: 29px; height: 29px; border-radius: 8px; padding: 2px; }
+      .thy-brand-text { display: none; }
+      .thy-nav {
+        gap: 1px;
+        padding: 2px;
+        max-width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .thy-nav::-webkit-scrollbar { display: none; }
+      .thy-nav-tab {
+        padding: 0 4.5px;
+        height: 28px;
+        font-size: 10px;
+        letter-spacing: -0.02em;
+      }
+      .thy-btn-teacher {
+        padding: 0 8px;
+        height: 30px;
+        font-size: 11px;
+      }
+      .thy-teacher-txt { display: none; }
+    }
+  </style>
+  <header class="thy-header">
+    <div class="thy-header-inner">
+      <a class="thy-brand" href="index.html">
+        <div class="thy-brand-mark">
           <img src="assets/logo-mark.png" alt="THYOREM Mathematics" />
         </div>
-        <div>
-          <span class="brand-name" style="letter-spacing:0.4px;">THYOREM Mathematics</span>
-          <span class="brand-sub">Lớp Toán Cô Nguyễn Võ Diễm Thy</span>
+        <div class="thy-brand-text">
+          <span class="thy-brand-name">THYOREM Mathematics</span>
+          <span class="thy-brand-sub">Lớp Toán Cô Nguyễn Võ Diễm Thy</span>
         </div>
       </a>
 
-      <nav class="main-nav" aria-label="Điều hướng chính">
-        <a class="nav-tab" href="index.html">Phòng thi</a>
-        <a class="nav-tab" href="quicktest.html">Test nhanh</a>
-        <a class="nav-tab active" href="lab.html" onclick="closeToolIfOpen(event)">Vọc Toán</a>
-        <a class="nav-tab" href="docs.html">Tài liệu</a>
-        <a class="nav-tab" href="bank.html">Ngân hàng</a>
+      <nav class="thy-nav" aria-label="Điều hướng chính">
+        <a class="thy-nav-tab" href="index.html">Phòng thi</a>
+        <a class="thy-nav-tab" href="quicktest.html">Test nhanh</a>
+        <a class="thy-nav-tab active" href="lab.html" onclick="closeToolIfOpen(event)">Vọc Toán</a>
+        <a class="thy-nav-tab" href="docs.html">Tài liệu</a>
+        <a class="thy-nav-tab" href="bank.html">Ngân hàng</a>
       </nav>
-
-      <div class="header-right">
-        <a class="btn-cart" href="bank.html" title="Khu vực Giáo viên">
-          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span class="cart-txt">Giáo viên</span>
+      
+      <div class="thy-header-right">
+        <a class="thy-btn-teacher" href="bank.html" title="Khu vực Giáo viên">
+          <svg class="thy-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span class="thy-teacher-txt">Giáo viên</span>
         </a>
       </div>
     </div>
   </header>
+
 
   <!-- Catalog View -->
   <main class="page-container" id="lab-catalog">
@@ -688,7 +863,7 @@
     .thy-footer-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 28px 20px 24px;
+      padding: 26px 20px 24px;
       display: grid;
       grid-template-columns: minmax(0, 1.45fr) auto minmax(0, 1fr);
       align-items: center;
@@ -701,12 +876,12 @@
       min-width: 0;
     }
     .thy-footer-logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
       background: #ffffff;
       border: 1px solid #f3cdd5;
-      padding: 4px;
+      padding: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -793,9 +968,10 @@
       box-shadow: 0 6px 16px rgba(122, 16, 38, 0.18);
     }
     .thy-footer-copy {
-      font-size: 11.5px;
+      font-size: 12px;
       color: #94a3b8;
       font-weight: 500;
+      white-space: nowrap;
     }
     @media (max-width: 900px) {
       .thy-footer-inner {
@@ -846,14 +1022,14 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span>ĐT / Zalo: 0937 251 099</span>
         </a>
-        <div class="thy-footer-copy">© 2026 THYOREM Mathematics • Học Toán trực quan</div>
+        <div class="thy-footer-copy">© 2026 THYOREM Mathematics</div>
       </div>
     </div>
   </footer>
 
 
   <script>
-    const BUILD_VER = '20270102153744';
+    const BUILD_VER = '20270102154130';
     const GRADES_ORDER = ['Toán 10', 'Toán 11', 'Toán 12'];
     window.LAB_TOOLS = [{"id": "goc-duong-mat", "title": "Góc giữa đường thẳng và mặt phẳng", "description": "Mô phỏng 3D trực quan hiệu ứng hạ hình chiếu vuông góc (rơi điểm + quét bóng), tự động xử lý nét đứt/liền khi xoay 360°, gồm 6 bài mẫu kinh điển Hình học không gian 11.", "grade": "Toán 11", "chapter": "Quan hệ vuông góc trong không gian", "lesson": "Góc giữa đường thẳng và mặt phẳng", "path": "cong-cu/goc-duong-mat/index.html", "tags": ["6 hình mẫu 3D", "Hiệu ứng hạ hình chiếu", "Xoay 3D tự do", "Lưu ảnh PNG"], "thumb": "angle-line-plane"}, {"id": "dien-tich-truc-hoanh", "title": "Viết công thức diện tích hình vẽ với trục hoành", "description": "Minh họa trực quan từng bước đọc dấu đồ thị, tách khoảng tích phân theo giao điểm với trục Ox và phá dấu giá trị tuyệt đối. Hỗ trợ tự sửa cận, nghiệm, hàm số và vẽ ghi chú trực tiếp.", "grade": "Toán 12", "chapter": "Nguyên hàm và tích phân", "lesson": "Ứng dụng hình học của tích phân", "path": "cong-cu/dien-tich-truc-hoanh/index.html", "tags": ["4 dạng bài mẫu", "Sửa số liệu tự động", "Bút vẽ & Trình chiếu", "Lưu ảnh PNG"], "thumb": "area-ox"}, {"id": "the-tich-thiet-dien", "title": "Thể tích vật thể khi biết diện tích thiết diện S(x)", "description": "Mô phỏng 3D vật thể dọc trục Ox với mặt phẳng cắt di động theo thanh trượt x, hiển thị diện tích thiết diện S(x), tuỳ chỉnh phép chiếu song song/phối cảnh và công thức tính thể tích.", "grade": "Toán 12", "chapter": "Nguyên hàm và tích phân", "lesson": "Ứng dụng hình học của tích phân", "path": "cong-cu/the-tich-thiet-dien/index.html", "tags": ["6 bài mẫu 3D", "Thanh trượt mặt cắt x", "Tự nhập S(x)", "Lưu ảnh PNG"], "thumb": "volume-slice"}, {"id": "quay-quanh-truc-ox", "title": "Quay hình phẳng quanh trục Ox", "description": "Mô phỏng 3D khối tròn xoay khi quay hình phẳng (H) quanh trục Ox theo góc quay θ từ 0° đến 360° kèm nút Play/Pause, xoay 3D tự do và công thức V = π∫[f(x)]² dx.", "grade": "Toán 12", "chapter": "Nguyên hàm và tích phân", "lesson": "Ứng dụng hình học của tích phân", "path": "cong-cu/quay-quanh-truc-ox/index.html", "tags": ["Hoạt ảnh 0° → 360°", "Xoay 3D tự do", "Tự nhập f(x)", "Lưu ảnh PNG"], "thumb": "revolve-ox"}, {"id": "dien-tich-hai-do-thi", "title": "Diện tích hình phẳng giữa hai đồ thị", "description": "Tự động tìm hoành độ giao điểm, xét đồ thị nằm trên, kéo dải mỏng dx trực quan giữa f(x) và g(x), và tính diện tích chính xác dạng phân số kèm đáp số nổi bật.", "grade": "Toán 12", "chapter": "Nguyên hàm và tích phân", "lesson": "Ứng dụng hình học của tích phân", "path": "cong-cu/dien-tich-hai-do-thi/index.html", "tags": ["4 bài mẫu chuẩn", "Dải mỏng dx", "Tự nhập f(x), g(x)", "Lưu ảnh PNG"], "thumb": "two-curves"}];
 
