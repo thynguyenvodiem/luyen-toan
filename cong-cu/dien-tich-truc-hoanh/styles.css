@@ -889,6 +889,7 @@ body {
   max-width: 540px;
   max-height: 90vh;
   overflow-y: auto;
+  overflow-x: hidden;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -944,14 +945,14 @@ body {
 
 .form-grid-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
 .form-grid-4 {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
 }
 
 .form-field {
@@ -959,6 +960,7 @@ body {
   flex-direction: column;
   gap: 5px;
   margin-bottom: 10px;
+  min-width: 0;
 }
 
 .form-field label {
@@ -968,6 +970,8 @@ body {
 }
 
 .form-field input {
+  width: 100%;
+  min-width: 0;
   height: 38px;
   padding: 0 11px;
   border-radius: var(--radius-sm);
@@ -986,6 +990,7 @@ body {
 
 .mode-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   padding: 4px;
   border-radius: var(--radius-sm);
@@ -994,8 +999,9 @@ body {
 }
 
 .mode-tab {
-  flex: 1;
-  height: 32px;
+  flex: 1 1 140px;
+  min-height: 32px;
+  padding: 4px 8px;
   border: none;
   border-radius: 6px;
   background: transparent;
