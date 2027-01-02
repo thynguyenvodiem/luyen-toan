@@ -1276,6 +1276,9 @@
   <!-- Unified Sticky Header -->
   
   <style>
+    body {
+      padding-top: 0 !important;
+    }
     .thy-header {
       position: sticky;
       top: 0;
@@ -1628,6 +1631,7 @@
 
         <div class="result-actions">
           <button id="btn-retry-exam" class="btn-nav btn-nav-primary" type="button">Làm lại bài này</button>
+          <button id="btn-choose-other-test" class="btn-nav" type="button">Chọn bài test khác</button>
           <button id="btn-view-leaderboard" class="btn-nav" type="button">Bảng xếp hạng</button>
           <button id="btn-teacher-unlock-sol" class="btn-nav" type="button">Giáo viên mở đáp án</button>
           <button id="btn-new-test" class="btn-nav" type="button">Làm bài mới (GV)</button>
@@ -3250,6 +3254,24 @@
       dom.btnForceSubmitCheat.addEventListener('click', () => finalizeAndSubmit(true));
 
       dom.btnRetryExam.addEventListener('click', retryCurrentExam);
+      const btnChooseOther = document.getElementById('btn-choose-other-test');
+      if (btnChooseOther) {
+        btnChooseOther.addEventListener('click', () => {
+          if (session) {
+            if (session.fullName) dom.inputName.value = session.fullName;
+            if (session.className && dom.inputClass) {
+              const hasOpt = Array.from(dom.inputClass.options).some((o) => o.value === session.className);
+              if (hasOpt) dom.inputClass.value = session.className;
+            }
+          }
+          clearSession();
+          session = null;
+          dom.inputCode.value = '';
+          updateLobbyCodePreview();
+          showView('lobby');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
       dom.btnTeacherUnlockSol.addEventListener('click', () => openTeacherPassModal('unlock-solutions'));
       dom.btnNewTest.addEventListener('click', () => openTeacherPassModal('new-test'));
       dom.tabGotoLb.addEventListener('click', () => openLeaderboard(dom.inputCode.value));
