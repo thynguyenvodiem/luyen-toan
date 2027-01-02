@@ -53,8 +53,15 @@
     optShowLabels: document.getElementById('opt-show-labels'),
     optFontScale: document.getElementById('opt-font-scale'),
     lblFontScale: document.getElementById('lbl-font-scale'),
+    optStrokeScale: document.getElementById('opt-stroke-scale'),
+    lblStrokeScale: document.getElementById('lbl-stroke-scale'),
+    optPointScale: document.getElementById('opt-point-scale'),
+    lblPointScale: document.getElementById('lbl-point-scale'),
     optParallel: document.getElementById('opt-parallel'),
     optShowSlices: document.getElementById('opt-show-slices'),
+    optPrintBw: document.getElementById('opt-print-bw'),
+    optTransparentBg: document.getElementById('opt-transparent-bg'),
+    swatchGroups: Array.from(document.querySelectorAll('.swatch-group')),
     btnResetSettings: document.getElementById('btn-reset-settings'),
 
     annotationCanvas: document.getElementById('annotation-canvas'),
@@ -419,12 +426,33 @@
     return false;
   }
 
+  function applyAnswerAccent() {
+    const accent = scene.options.printBW ? '#111827' : scene.options.answerColor;
+    document.documentElement.style.setProperty('--answer-accent', accent);
+  }
+
   function syncSettingsControls() {
     dom.optShowLabels.checked = scene.options.showLabels;
     dom.optFontScale.value = String(scene.options.fontScale);
     dom.lblFontScale.textContent = `${scene.options.fontScale}%`;
+    dom.optStrokeScale.value = String(scene.options.strokeScale);
+    dom.lblStrokeScale.textContent = `${scene.options.strokeScale}%`;
+    dom.optPointScale.value = String(scene.options.pointScale);
+    dom.lblPointScale.textContent = `${scene.options.pointScale}%`;
     dom.optParallel.checked = scene.options.parallelProjection;
     dom.optShowSlices.checked = scene.options.showSlices;
+    dom.optPrintBw.checked = scene.options.printBW;
+    dom.optTransparentBg.checked = scene.options.transparentBg;
+
+    dom.swatchGroups.forEach((group) => {
+      const target = group.getAttribute('data-color-target');
+      const curHex = scene.options[target];
+      group.querySelectorAll('.swatch-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-hex') === curHex);
+      });
+    });
+
+    applyAnswerAccent();
   }
 
   function bindEvents() {
@@ -551,11 +579,38 @@
       dom.lblFontScale.textContent = `${val}%`;
       scene.setOptions({ fontScale: val });
     });
+    dom.optStrokeScale.addEventListener('input', () => {
+      const val = Number(dom.optStrokeScale.value);
+      dom.lblStrokeScale.textContent = `${val}%`;
+      scene.setOptions({ strokeScale: val });
+    });
+    dom.optPointScale.addEventListener('input', () => {
+      const val = Number(dom.optPointScale.value);
+      dom.lblPointScale.textContent = `${val}%`;
+      scene.setOptions({ pointScale: val });
+    });
+    dom.swatchGroups.forEach((group) => {
+      const target = group.getAttribute('data-color-target');
+      group.querySelectorAll('.swatch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const hex = btn.getAttribute('data-hex');
+          scene.setOptions({ [target]: hex });
+          syncSettingsControls();
+        });
+      });
+    });
     dom.optParallel.addEventListener('change', () => {
       scene.setOptions({ parallelProjection: dom.optParallel.checked });
     });
     dom.optShowSlices.addEventListener('change', () => {
       scene.setOptions({ showSlices: dom.optShowSlices.checked });
+    });
+    dom.optPrintBw.addEventListener('change', () => {
+      scene.setOptions({ printBW: dom.optPrintBw.checked });
+      applyAnswerAccent();
+    });
+    dom.optTransparentBg.addEventListener('change', () => {
+      scene.setOptions({ transparentBg: dom.optTransparentBg.checked });
     });
     dom.btnResetSettings.addEventListener('click', () => {
       scene.resetOptions();

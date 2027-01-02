@@ -12,6 +12,16 @@
 
   const { formatViNum } = global.VolumeMathEngine;
 
+  function hexToRgba(hex, alpha) {
+    const clean = String(hex || '#7a1026').replace('#', '');
+    const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+    const num = parseInt(full, 16);
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
   class VolumeScene3D {
     constructor(canvas) {
       this.canvas = canvas;
@@ -23,7 +33,14 @@
         showLabels: true,
         fontScale: 105,
         parallelProjection: true,
-        showSlices: true
+        showSlices: true,
+        primaryColor: '#7a1026',
+        secondaryColor: '#1d4ed8',
+        answerColor: '#9a6b00',
+        strokeScale: 100,
+        pointScale: 100,
+        printBW: false,
+        transparentBg: false
       };
       this.options = { ...this.defaultOptions };
 
@@ -148,23 +165,54 @@
       const cs = getComputedStyle(document.documentElement);
       const get = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+      if (this.options.printBW) {
+        return {
+          isDark: false,
+          bg: '#ffffff',
+          brand: '#111827',
+          axis: '#111827',
+          text: '#111827',
+          labelBg: '#ffffff',
+          slabLight: 'rgba(229, 231, 235, 0.72)',
+          slabDark: 'rgba(156, 163, 175, 0.50)',
+          capFill: 'rgba(249, 250, 251, 0.85)',
+          rimStroke: '#111827',
+          rimSoft: 'rgba(17, 24, 39, 0.42)',
+          planeFill: 'rgba(17, 24, 39, 0.06)',
+          planeStroke: 'rgba(17, 24, 39, 0.55)',
+          sliceFill: 'rgba(209, 213, 219, 0.55)',
+          sliceHatch: '#111827',
+          sliceStroke: '#111827',
+          answerColor: '#111827',
+          answerBg: '#ffffff',
+          shadow: 'rgba(0, 0, 0, 0.07)'
+        };
+      }
+
+      const pHex = this.options.primaryColor || '#7a1026';
+      const sHex = this.options.secondaryColor || '#1d4ed8';
+      const aHex = this.options.answerColor || '#9a6b00';
+
       return {
         isDark,
         bg: get('--graph-bg', '#ffffff'),
-        brand: get('--brand', '#7a1026'),
+        brand: pHex,
         axis: get('--graph-axis', '#334155'),
         text: get('--text-primary', '#111827'),
         labelBg: get('--graph-label-bg', '#ffffff'),
-        slabLight: isDark ? 'rgba(225, 29, 72, 0.24)' : 'rgba(244, 198, 207, 0.72)',
-        slabDark: isDark ? 'rgba(136, 19, 55, 0.42)' : 'rgba(186, 98, 118, 0.42)',
-        capFill: isDark ? 'rgba(244, 114, 146, 0.22)' : 'rgba(253, 232, 236, 0.72)',
-        rimStroke: isDark ? '#fb7185' : '#881337',
-        rimSoft: isDark ? 'rgba(251, 113, 133, 0.42)' : 'rgba(136, 19, 55, 0.36)',
-        planeFill: isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(100, 116, 139, 0.09)',
-        planeStroke: isDark ? 'rgba(148, 163, 184, 0.48)' : 'rgba(71, 85, 105, 0.38)',
-        sliceFill: isDark ? 'rgba(217, 155, 38, 0.38)' : 'rgba(217, 155, 38, 0.32)',
-        sliceHatch: isDark ? 'rgba(250, 204, 21, 0.78)' : 'rgba(146, 64, 14, 0.65)',
-        sliceStroke: isDark ? '#facc15' : '#92400e',
+        slabLight: hexToRgba(pHex, isDark ? 0.28 : 0.19),
+        slabDark: hexToRgba(pHex, isDark ? 0.46 : 0.34),
+        capFill: hexToRgba(pHex, isDark ? 0.18 : 0.10),
+        rimStroke: pHex,
+        rimSoft: hexToRgba(pHex, isDark ? 0.44 : 0.36),
+        planeFill: hexToRgba(sHex, isDark ? 0.13 : 0.08),
+        planeStroke: hexToRgba(sHex, isDark ? 0.58 : 0.45),
+        sliceFill: hexToRgba(sHex, isDark ? 0.30 : 0.22),
+        sliceHatch: hexToRgba(sHex, isDark ? 0.78 : 0.62),
+        sliceStroke: sHex,
+        answerColor: aHex,
+        answerBg: isDark ? '#1e2430' : '#ffffff',
         shadow: isDark ? 'rgba(0, 0, 0, 0.28)' : 'rgba(15, 23, 42, 0.08)'
       };
     }
@@ -273,35 +321,47 @@
       ctx.restore();
     }
 
-    render() {
+    render(renderOpts = {}) {
       if (!this.analysis) return;
 
+      const targetCtx = renderOpts.ctx || this.ctx;
+      const transparent = Boolean(renderOpts.transparent);
       const rect = this.canvas.getBoundingClientRect();
-      const w = Math.max(300, Math.round(rect.width) || 680);
-      const h = Math.max(240, Math.round(rect.height) || 460);
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = renderOpts.width || Math.max(300, Math.round(rect.width) || 680);
+      const h = renderOpts.height || Math.max(240, Math.round(rect.height) || 460);
+      const dpr = renderOpts.dpr || Math.min(2, window.devicePixelRatio || 1);
 
-      if (this.canvas.width !== Math.round(w * dpr) || this.canvas.height !== Math.round(h * dpr)) {
-        this.canvas.width = Math.round(w * dpr);
-        this.canvas.height = Math.round(h * dpr);
+      if (!renderOpts.ctx) {
+        if (this.canvas.width !== Math.round(w * dpr) || this.canvas.height !== Math.round(h * dpr)) {
+          this.canvas.width = Math.round(w * dpr);
+          this.canvas.height = Math.round(h * dpr);
+        }
       }
 
-      const ctx = this.ctx;
+      const ctx = targetCtx;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const colors = this._readThemeColors();
+      const sw = (this.options.strokeScale || 100) / 100;
+      const ps = (this.options.pointScale || 100) / 100;
       const { a, b, aLabel, bLabel, fn, maxS, shape } = this.analysis;
       const span = b - a;
       const midX = (a + b) / 2;
 
-      // 1. Background + subtle dot grid
-      ctx.fillStyle = colors.bg;
-      ctx.fillRect(0, 0, w, h);
+      // 1. Background + subtle dot grid (skipped when exporting transparent PNG)
+      if (transparent) {
+        ctx.clearRect(0, 0, w, h);
+      } else {
+        ctx.fillStyle = colors.bg;
+        ctx.fillRect(0, 0, w, h);
 
-      ctx.fillStyle = colors.isDark ? 'rgba(148, 163, 184, 0.08)' : 'rgba(100, 116, 139, 0.08)';
-      for (let gx = 28; gx < w; gx += 28) {
-        for (let gy = 28; gy < h; gy += 28) {
-          ctx.fillRect(gx, gy, 1.3, 1.3);
+        if (!this.options.printBW) {
+          ctx.fillStyle = colors.isDark ? 'rgba(148, 163, 184, 0.08)' : 'rgba(100, 116, 139, 0.08)';
+          for (let gx = 28; gx < w; gx += 28) {
+            for (let gy = 28; gy < h; gy += 28) {
+              ctx.fillRect(gx, gy, 1.3, 1.3);
+            }
+          }
         }
       }
 
@@ -350,7 +410,7 @@
           proj(sliceWX, planeHalf, planeHalf),
           proj(sliceWX, -planeHalf, planeHalf)
         ];
-        this._drawPoly2D(ctx, plane2d, colors.planeFill, colors.planeStroke, 1.3);
+        this._drawPoly2D(ctx, plane2d, colors.planeFill, colors.planeStroke, 1.3 * sw);
 
         const sliceR = radiusAt(this.sliceX);
         if (sliceR > 0.008) {
@@ -358,7 +418,7 @@
             proj(sliceWX, pt.y, pt.z)
           );
           const hatch = this._makeHatchPattern(ctx, colors.sliceFill, colors.sliceHatch);
-          this._drawPoly2D(ctx, slice2d, hatch, colors.sliceStroke, 2.3);
+          this._drawPoly2D(ctx, slice2d, hatch, colors.sliceStroke, 2.3 * sw);
         }
       };
 
@@ -389,17 +449,17 @@
         const nearRing = bIsCloser ? ring1 : ring0;
         const farRing = bIsCloser ? ring0 : ring1;
 
-        this._drawPoly2D(ctx, farRing, null, colors.rimSoft, 0.9);
+        this._drawPoly2D(ctx, farRing, null, colors.rimSoft, 0.9 * sw);
 
         // Draw side quads back-to-front
         for (let k = 0; k < quads.length; k++) {
           const { q, avgWz } = quads[k];
           const fill = avgWz >= 0 ? colors.slabLight : colors.slabDark;
-          this._drawPoly2D(ctx, q, fill, shape === 'circle' ? null : colors.rimSoft, 0.9);
+          this._drawPoly2D(ctx, q, fill, shape === 'circle' ? null : colors.rimSoft, 0.9 * sw);
         }
 
-        // Draw near cap with crisp burgundy rim
-        this._drawPoly2D(ctx, nearRing, colors.capFill, colors.rimStroke, 1.55);
+        // Draw near cap with crisp rim
+        this._drawPoly2D(ctx, nearRing, colors.capFill, colors.rimStroke, 1.55 * sw);
       };
 
       // 4. Draw Ox axis segment behind solid (farther end)
@@ -432,9 +492,9 @@
 
       // Draw far outer axis ray BEFORE the solid
       if (bIsCloser) {
-        this._drawPoly2D(ctx, [pAxisStart, pEndA], null, colors.axis, 1.8);
+        this._drawPoly2D(ctx, [pAxisStart, pEndA], null, colors.axis, 1.8 * sw);
       } else {
-        drawArrow(pEndB, pAxisEnd, colors.axis, 1.85);
+        drawArrow(pEndB, pAxisEnd, colors.axis, 1.85 * sw);
       }
 
       // 5. Render 3D Solid (Z-sorted back-to-front with cutting plane inserted at exact depth!)
@@ -558,7 +618,7 @@
           // Outline
           ctx.save();
           ctx.strokeStyle = colors.rimStroke;
-          ctx.lineWidth = 2.1;
+          ctx.lineWidth = 2.1 * sw;
           ctx.lineJoin = 'round';
           ctx.beginPath();
           topEnv.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
@@ -577,7 +637,7 @@
           const r = radiusAt(xEnd);
           if (r < 0.012) return;
           const pts2d = this._crossSectionPoints(r, shape, 72).map((pt) => proj(toWorldX(xEnd), pt.y, pt.z));
-          this._drawPoly2D(ctx, pts2d, colors.capFill, colors.rimStroke, 1.85);
+          this._drawPoly2D(ctx, pts2d, colors.capFill, colors.rimStroke, 1.85 * sw);
         };
 
         if (bIsCloser) {
@@ -599,7 +659,7 @@
       // 6. Dashed interior Ox axis + solid near outer Ox ray + arrowhead
       ctx.save();
       ctx.strokeStyle = colors.axis;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.5 * sw;
       ctx.globalAlpha = 0.72;
       ctx.setLineDash([6, 5]);
       ctx.beginPath();
@@ -609,21 +669,22 @@
       ctx.restore();
 
       if (bIsCloser) {
-        drawArrow(pEndB, pAxisEnd, colors.axis, 1.85);
+        drawArrow(pEndB, pAxisEnd, colors.axis, 1.85 * sw);
       } else {
-        this._drawPoly2D(ctx, [pAxisStart, pEndA], null, colors.axis, 1.8);
+        this._drawPoly2D(ctx, [pAxisStart, pEndA], null, colors.axis, 1.8 * sw);
       }
 
-      // Key dots on Ox
+      // Key dots on Ox (scaled by pointScale)
       const drawAxisDot = (xVal, color, radius = 4) => {
         const pp = proj(toWorldX(xVal), 0, 0);
+        const rScaled = Math.max(1.8, radius * ps);
         ctx.save();
         ctx.beginPath();
-        ctx.arc(pp.sx, pp.sy, radius, 0, Math.PI * 2);
+        ctx.arc(pp.sx, pp.sy, rScaled, 0, Math.PI * 2);
         ctx.fillStyle = color;
         ctx.fill();
         ctx.strokeStyle = colors.labelBg;
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = Math.max(1.1, 1.6 * sw);
         ctx.stroke();
         ctx.restore();
         return pp;
@@ -720,27 +781,35 @@
         const topSlicePt = proj(sliceWX, 0, Math.max(sliceR, 0.30) + 0.32);
         drawPill(`S(x) ≈ ${formatViNum(sVal, 2)}`, topSlicePt.sx, topSlicePt.sy - 10, {
           size: 13,
-          color: colors.brand,
-          bg: colors.labelBg,
-          border: colors.brand
+          color: colors.answerColor,
+          bg: colors.answerBg,
+          border: colors.answerColor
         });
       }
     }
 
     exportPNG(annotationCanvas, filename = 'the-tich-thiet-dien.png') {
       const rect = this.canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.round(rect.width) || 680);
+      const h = Math.max(240, Math.round(rect.height) || 460);
       const scale = 2;
       const out = document.createElement('canvas');
-      out.width = Math.round(rect.width * scale);
-      out.height = Math.round(rect.height * scale);
+      out.width = w * scale;
+      out.height = h * scale;
       const ctx = out.getContext('2d');
-      ctx.drawImage(this.canvas, 0, 0, out.width, out.height);
+
+      if (this.options.transparentBg) {
+        this.render({ ctx, width: w, height: h, dpr: scale, transparent: true });
+      } else {
+        ctx.drawImage(this.canvas, 0, 0, out.width, out.height);
+      }
 
       if (annotationCanvas && annotationCanvas.width > 0 && annotationCanvas.height > 0) {
         const annRect = annotationCanvas.getBoundingClientRect();
         const offsetX = rect.left - annRect.left;
         const offsetY = rect.top - annRect.top;
         const dpr = annotationCanvas.width / Math.max(1, annRect.width);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.drawImage(
           annotationCanvas,
           offsetX * dpr,

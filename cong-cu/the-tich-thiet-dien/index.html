@@ -204,6 +204,61 @@
                 </div>
 
                 <div class="popover-section">
+                  <div class="popover-section-label">Màu sắc đối tượng</div>
+                  <div class="color-row">
+                    <span class="color-row-label">Đối tượng chính</span>
+                    <div class="swatch-group" data-color-target="primaryColor">
+                      <button type="button" class="swatch-btn is-active" data-hex="#7a1026" style="--c:#7a1026" title="Đỏ đô"></button>
+                      <button type="button" class="swatch-btn" data-hex="#2d5a43" style="--c:#2d5a43" title="Xanh lá đậm"></button>
+                      <button type="button" class="swatch-btn" data-hex="#9a6b00" style="--c:#9a6b00" title="Vàng nâu"></button>
+                      <button type="button" class="swatch-btn" data-hex="#1d4ed8" style="--c:#1d4ed8" title="Xanh dương"></button>
+                      <button type="button" class="swatch-btn" data-hex="#6d28d9" style="--c:#6d28d9" title="Tím"></button>
+                      <button type="button" class="swatch-btn" data-hex="#8b4513" style="--c:#8b4513" title="Nâu đất"></button>
+                    </div>
+                  </div>
+                  <div class="color-row">
+                    <span class="color-row-label">Đối tượng phụ</span>
+                    <div class="swatch-group" data-color-target="secondaryColor">
+                      <button type="button" class="swatch-btn" data-hex="#7a1026" style="--c:#7a1026" title="Đỏ đô"></button>
+                      <button type="button" class="swatch-btn" data-hex="#2d5a43" style="--c:#2d5a43" title="Xanh lá đậm"></button>
+                      <button type="button" class="swatch-btn" data-hex="#9a6b00" style="--c:#9a6b00" title="Vàng nâu"></button>
+                      <button type="button" class="swatch-btn is-active" data-hex="#1d4ed8" style="--c:#1d4ed8" title="Xanh dương"></button>
+                      <button type="button" class="swatch-btn" data-hex="#6d28d9" style="--c:#6d28d9" title="Tím"></button>
+                      <button type="button" class="swatch-btn" data-hex="#8b4513" style="--c:#8b4513" title="Nâu đất"></button>
+                    </div>
+                  </div>
+                  <div class="color-row">
+                    <span class="color-row-label">Đáp số</span>
+                    <div class="swatch-group" data-color-target="answerColor">
+                      <button type="button" class="swatch-btn" data-hex="#7a1026" style="--c:#7a1026" title="Đỏ đô"></button>
+                      <button type="button" class="swatch-btn" data-hex="#2d5a43" style="--c:#2d5a43" title="Xanh lá đậm"></button>
+                      <button type="button" class="swatch-btn is-active" data-hex="#9a6b00" style="--c:#9a6b00" title="Vàng nâu"></button>
+                      <button type="button" class="swatch-btn" data-hex="#1d4ed8" style="--c:#1d4ed8" title="Xanh dương"></button>
+                      <button type="button" class="swatch-btn" data-hex="#6d28d9" style="--c:#6d28d9" title="Tím"></button>
+                      <button type="button" class="swatch-btn" data-hex="#8b4513" style="--c:#8b4513" title="Nâu đất"></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="popover-section">
+                  <div class="popover-section-label">Nét và điểm</div>
+                  <div class="range-setting" style="margin-top:0;">
+                    <div class="range-setting-head">
+                      <span>Độ dày nét</span>
+                      <strong id="lbl-stroke-scale">100%</strong>
+                    </div>
+                    <input type="range" id="opt-stroke-scale" min="50" max="200" step="5" value="100" />
+                  </div>
+                  <div class="range-setting">
+                    <div class="range-setting-head">
+                      <span>Cỡ điểm</span>
+                      <strong id="lbl-point-scale">100%</strong>
+                    </div>
+                    <input type="range" id="opt-point-scale" min="50" max="200" step="5" value="100" />
+                  </div>
+                </div>
+
+                <div class="popover-section">
                   <div class="popover-section-label">Phép chiếu &amp; Khối 3D</div>
                   <label class="toggle-switch-row">
                     <span>Chiếu song song</span>
@@ -217,7 +272,15 @@
 
                 <div class="popover-section popover-section-last">
                   <div class="popover-section-label">In và lưu ảnh</div>
-                  <button type="button" id="btn-reset-settings" class="btn-reset-default">Về mặc định</button>
+                  <label class="toggle-switch-row">
+                    <span>In đen trắng</span>
+                    <input type="checkbox" id="opt-print-bw" />
+                  </label>
+                  <label class="toggle-switch-row">
+                    <span>Lưu ảnh nền trong suốt</span>
+                    <input type="checkbox" id="opt-transparent-bg" />
+                  </label>
+                  <button type="button" id="btn-reset-settings" class="btn-reset-default" style="margin-top:10px;">Về mặc định</button>
                 </div>
               </div>
             </div>
