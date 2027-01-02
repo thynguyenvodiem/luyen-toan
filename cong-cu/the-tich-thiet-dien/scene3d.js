@@ -343,7 +343,7 @@
       // Helper to render the translucent cutting plane + hatched cross-section at sliceX
       const drawCuttingPlaneAndSlice = () => {
         const sliceWX = toWorldX(this.sliceX);
-        const planeHalf = maxR * 1.16;
+        const planeHalf = maxR * 0.98;
         const plane2d = [
           proj(sliceWX, -planeHalf, -planeHalf),
           proj(sliceWX, planeHalf, -planeHalf),
@@ -354,7 +354,7 @@
 
         const sliceR = radiusAt(this.sliceX);
         if (sliceR > 0.008) {
-          const slice2d = this._crossSectionPoints(sliceR, shape, 72).map((pt) =>
+          const slice2d = this._crossSectionPoints(sliceR, shape, 96).map((pt) =>
             proj(sliceWX, pt.y, pt.z)
           );
           const hatch = this._makeHatchPattern(ctx, colors.sliceFill, colors.sliceHatch);
@@ -486,26 +486,59 @@
         const sliceWX = toWorldX(this.sliceX);
         const pSlice = proj(sliceWX, 0, 0);
 
+        // Exact continuous silhouette finder for circles (eliminates discrete vertex jumps in perspective!)
+        const { yaw, pitch } = this.camera;
+        const orthoTopTheta = Math.atan2(Math.cos(pitch), Math.sin(pitch) * Math.cos(yaw));
+        const orthoBotTheta = orthoTopTheta + Math.PI;
+
+        const findExactCircleExtremum = (wx, r, centerTheta, findMin) => {
+          if (r < 1e-5) return proj(wx, 0, 0);
+          if (this._perspBlend < 1e-4) {
+            return proj(wx, r * Math.cos(centerTheta), r * Math.sin(centerTheta));
+          }
+          let lo = centerTheta - 0.65;
+          let hi = centerTheta + 0.65;
+          const phi = 0.61803398875;
+          for (let it = 0; it < 16; it++) {
+            const m1 = hi - (hi - lo) * phi;
+            const m2 = lo + (hi - lo) * phi;
+            const y1 = proj(wx, r * Math.cos(m1), r * Math.sin(m1)).sy;
+            const y2 = proj(wx, r * Math.cos(m2), r * Math.sin(m2)).sy;
+            if (findMin ? y1 < y2 : y1 > y2) {
+              hi = m2;
+            } else {
+              lo = m1;
+            }
+          }
+          const best = 0.5 * (lo + hi);
+          return proj(wx, r * Math.cos(best), r * Math.sin(best));
+        };
+
         const drawSmoothHalf = (startIdx, endIdx) => {
           if (endIdx <= startIdx) return;
           const topEnv = [];
           const botEnv = [];
-          const segs = shape === 'circle' ? 64 : shape === 'square' ? 4 : 3;
+          const segs = shape === 'square' ? 4 : 3;
 
           for (let i = startIdx; i <= endIdx; i++) {
             const x = xs[i];
             const wx = toWorldX(x);
             const r = radiusAt(x);
-            const prof = this._crossSectionPoints(r, shape, segs);
-            let minP = null;
-            let maxP = null;
-            for (let j = 0; j < prof.length; j++) {
-              const pp = proj(wx, prof[j].y, prof[j].z);
-              if (!minP || pp.sy < minP.sy) minP = pp;
-              if (!maxP || pp.sy > maxP.sy) maxP = pp;
+            if (shape === 'circle') {
+              topEnv.push(findExactCircleExtremum(wx, r, orthoTopTheta, true));
+              botEnv.push(findExactCircleExtremum(wx, r, orthoBotTheta, false));
+            } else {
+              const prof = this._crossSectionPoints(r, shape, segs);
+              let minP = null;
+              let maxP = null;
+              for (let j = 0; j < prof.length; j++) {
+                const pp = proj(wx, prof[j].y, prof[j].z);
+                if (!minP || pp.sy < minP.sy) minP = pp;
+                if (!maxP || pp.sy > maxP.sy) maxP = pp;
+              }
+              if (minP) topEnv.push(minP);
+              if (maxP) botEnv.push(maxP);
             }
-            if (minP) topEnv.push(minP);
-            if (maxP) botEnv.push(maxP);
           }
 
           const grad = ctx.createLinearGradient(0, cy - maxR * scale, 0, cy + maxR * scale);

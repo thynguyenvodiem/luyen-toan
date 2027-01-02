@@ -95,4 +95,4 @@ window.EXAMS_INDEX = [
     "totalQuestions": 22
   }
 ];
-window.SITE_META = {"updatedAt": "02/01/2027 12:53", "totalExams": 5, "totalQuestions": 108};
+window.SITE_META = {"updatedAt": "02/01/2027 12:59", "totalExams": 5, "totalQuestions": 108};
