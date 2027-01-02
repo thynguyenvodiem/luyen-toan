@@ -1020,6 +1020,36 @@
       margin-top: 8px;
     }
 
+    .lb-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 11px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .lb-mode-btn {
+      height: 36px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .lb-mode-btn.is-active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
     /* Top 3 Podium */
     .podium-grid {
       display: grid;
@@ -1448,6 +1478,10 @@
             <button id="btn-lb-back" class="btn-nav btn-nav-primary" type="button">← Quay lại</button>
           </div>
         </div>
+        <div class="lb-mode-tabs" role="tablist" aria-label="Chọn bảng xếp hạng">
+          <button id="btn-lb-tab-first" type="button" class="lb-mode-btn is-active" role="tab" aria-selected="true">Bảng xếp hạng Lần đầu</button>
+          <button id="btn-lb-tab-retry" type="button" class="lb-mode-btn" role="tab" aria-selected="false">Bảng xếp hạng Làm lại</button>
+        </div>
         <div id="lb-meta-note" class="lb-meta-note"></div>
       </div>
 
@@ -1549,19 +1583,24 @@
     // Dữ liệu mẫu fallback để xem trước giao diện Bảng xếp hạng khi chưa cập nhật Apps Script doGet
     const SAMPLE_LEADERBOARD = {
       TP12: [
-        { fullName: "Trần Gia Huy", className: "12A1", examCode: "TP12", score: 10, durationSeconds: 438, tabSwitches: 0, attempt: 1 },
-        { fullName: "Lê Ngọc Khánh Vy", className: "12A1", examCode: "TP12", score: 9.5, durationSeconds: 512, tabSwitches: 0, attempt: 1 },
-        { fullName: "Phạm Quốc Bảo", className: "12A2", examCode: "TP12", score: 9.5, durationSeconds: 589, tabSwitches: 0, attempt: 1 },
-        { fullName: "Phạm Quốc Bảo", className: "12A2", examCode: "TP12", score: 10, durationSeconds: 410, tabSwitches: 0, attempt: 2 },
-        { fullName: "Nguyễn Hoàng Phúc", className: "12A1", examCode: "TP12", score: 8.75, durationSeconds: 615, tabSwitches: 1, attempt: 1 },
-        { fullName: "Võ Thị Thanh Trúc", className: "12A2", examCode: "TP12", score: 8.5, durationSeconds: 640, tabSwitches: 0, attempt: 1 },
-        { fullName: "Đặng Minh Khoa", className: "12A3", examCode: "TP12", score: 7.5, durationSeconds: 705, tabSwitches: 2, attempt: 1 }
+        { fullName: "Trần Gia Huy", className: "12A17", examCode: "TP12", score: 10, durationSeconds: 438, tabSwitches: 0, attempt: 1 },
+        { fullName: "Lê Ngọc Khánh Vy", className: "Học thêm 12", examCode: "TP12", score: 9.5, durationSeconds: 512, tabSwitches: 0, attempt: 1 },
+        { fullName: "Phạm Quốc Bảo", className: "12A17", examCode: "TP12", score: 9.5, durationSeconds: 589, tabSwitches: 0, attempt: 1 },
+        { fullName: "Nguyễn Hoàng Phúc", className: "Học thêm 12", examCode: "TP12", score: 8.75, durationSeconds: 615, tabSwitches: 1, attempt: 1 },
+        { fullName: "Võ Thị Thanh Trúc", className: "12A17", examCode: "TP12", score: 8.5, durationSeconds: 640, tabSwitches: 0, attempt: 1 },
+        { fullName: "Đặng Minh Khoa", className: "Học thêm 12", examCode: "TP12", score: 7.5, durationSeconds: 705, tabSwitches: 2, attempt: 1 },
+        // Dữ liệu mẫu lần làm lại (attempt >= 2)
+        { fullName: "Phạm Quốc Bảo", className: "12A17", examCode: "TP12", score: 10, durationSeconds: 365, tabSwitches: 0, attempt: 2 },
+        { fullName: "Nguyễn Hoàng Phúc", className: "Học thêm 12", examCode: "TP12", score: 9.5, durationSeconds: 420, tabSwitches: 0, attempt: 2 },
+        { fullName: "Đặng Minh Khoa", className: "Học thêm 12", examCode: "TP12", score: 9.5, durationSeconds: 488, tabSwitches: 0, attempt: 3 },
+        { fullName: "Võ Thị Thanh Trúc", className: "12A17", examCode: "TP12", score: 9.0, durationSeconds: 510, tabSwitches: 0, attempt: 2 }
       ],
       KS12: [
-        { fullName: "Nguyễn Thảo Nhi", className: "12A1", examCode: "KS12", score: 10, durationSeconds: 390, tabSwitches: 0, attempt: 1 },
-        { fullName: "Huỳnh Tấn Phát", className: "12A2", examCode: "KS12", score: 9.0, durationSeconds: 475, tabSwitches: 0, attempt: 1 },
-        { fullName: "Bùi Anh Thư", className: "12A1", examCode: "KS12", score: 8.75, durationSeconds: 520, tabSwitches: 0, attempt: 1 },
-        { fullName: "Lý Hoàng Nam", className: "12A3", examCode: "KS12", score: 7.5, durationSeconds: 610, tabSwitches: 1, attempt: 1 }
+        { fullName: "Nguyễn Thảo Nhi", className: "12A17", examCode: "KS12", score: 10, durationSeconds: 390, tabSwitches: 0, attempt: 1 },
+        { fullName: "Huỳnh Tấn Phát", className: "Học thêm 12", examCode: "KS12", score: 9.0, durationSeconds: 475, tabSwitches: 0, attempt: 1 },
+        { fullName: "Bùi Anh Thư", className: "12A17", examCode: "KS12", score: 8.75, durationSeconds: 520, tabSwitches: 0, attempt: 1 },
+        { fullName: "Lý Hoàng Nam", className: "Học thêm 12", examCode: "KS12", score: 7.5, durationSeconds: 610, tabSwitches: 1, attempt: 1 },
+        { fullName: "Lý Hoàng Nam", className: "Học thêm 12", examCode: "KS12", score: 9.5, durationSeconds: 405, tabSwitches: 0, attempt: 2 }
       ]
     };
 
@@ -1766,6 +1805,8 @@
     let timerInterval = null;
     let lastBlurAt = 0;
     let pendingPassAction = null;
+    let activeLbTab = 'first'; // 'first' | 'retry'
+    let cachedLbRaw = { rows: [], source: 'sample' };
 
     const $ = (id) => document.getElementById(id);
 
@@ -1782,6 +1823,8 @@
       lbCodeSelect: $('lb-code-select'),
       btnLbRefresh: $('btn-lb-refresh'),
       btnLbBack: $('btn-lb-back'),
+      btnLbTabFirst: $('btn-lb-tab-first'),
+      btnLbTabRetry: $('btn-lb-tab-retry'),
       lbMetaNote: $('lb-meta-note'),
       lbHiddenNotice: $('lb-hidden-notice'),
       lbContent: $('lb-content'),
@@ -2004,44 +2047,60 @@
     }
 
     // =========================================================================
-    // BẢNG XẾP HẠNG (LEADERBOARD) — fetchLeaderboard(examCode) + RANKING_MODE
+    // BẢNG XẾP HẠNG (LEADERBOARD) — 2 bảng riêng: Lần đầu (attempt = 1) & Làm lại (attempt >= 2)
+    // Quy tắc xếp hạng: Điểm cao hơn xếp trên; bằng điểm thì thời gian làm nhanh hơn xếp trên.
     // =========================================================================
-    function applyRankingMode(rows) {
+    function buildBoardRows(rows, boardType) {
+      const normalized = rows.map((r, idx) => ({
+        ...r,
+        attempt: Number(r.attempt) || 1,
+        score: Number(r.score) || 0,
+        durationSeconds: Number(r.durationSeconds) || 99999,
+        tabSwitches: Number(r.tabSwitches) || 0,
+        _order: idx
+      }));
+
+      // Count total attempts per student across all submissions
+      const maxAttByStudent = new Map();
+      normalized.forEach((r) => {
+        const key = `${String(r.fullName || '').trim().toLowerCase()}|${String(r.className || '').trim().toLowerCase()}`;
+        maxAttByStudent.set(key, Math.max(maxAttByStudent.get(key) || 0, r.attempt));
+      });
+
       const byStudent = new Map();
-      rows.forEach((r, idx) => {
+      normalized.forEach((r) => {
+        if (boardType === 'first' && r.attempt !== 1) return;
+        if (boardType === 'retry' && r.attempt < 2) return;
         const key = `${String(r.fullName || '').trim().toLowerCase()}|${String(r.className || '').trim().toLowerCase()}`;
         if (!byStudent.has(key)) byStudent.set(key, []);
-        byStudent.get(key).push({
-          ...r,
-          attempt: Number(r.attempt) || 1,
-          _order: idx
-        });
+        byStudent.get(key).push(r);
       });
 
       const picked = [];
-      byStudent.forEach((entries) => {
-        const totalAttempts = Math.max(entries.length, ...entries.map((e) => e.attempt));
+      byStudent.forEach((entries, key) => {
         let chosen;
-        if (RANKING_MODE === 'best') {
-          chosen = entries.slice().sort((a, b) => {
-            const d = (Number(b.score) || 0) - (Number(a.score) || 0);
-            if (Math.abs(d) > 1e-6) return d;
-            return (Number(a.durationSeconds) || 99999) - (Number(b.durationSeconds) || 99999);
-          })[0];
+        if (boardType === 'first') {
+          // Lấy đúng lần đầu tiên (nộp sớm nhất nếu trùng)
+          chosen = entries.slice().sort((a, b) => a._order - b._order)[0];
         } else {
-          // Default "first": chỉ lấy lần làm đầu tiên (attempt nhỏ nhất / nộp sớm nhất)
+          // Ở bảng Làm lại: lấy lượt làm lại đạt điểm cao nhất (bằng điểm thì thời gian nhanh nhất)
           chosen = entries.slice().sort((a, b) => {
-            if (a.attempt !== b.attempt) return a.attempt - b.attempt;
-            return a._order - b._order;
+            const d = b.score - a.score;
+            if (Math.abs(d) > 1e-6) return d;
+            return a.durationSeconds - b.durationSeconds;
           })[0];
         }
-        picked.push({ ...chosen, totalAttempts });
+        picked.push({
+          ...chosen,
+          totalAttempts: maxAttByStudent.get(key) || chosen.attempt
+        });
       });
 
+      // Xếp hạng: Điểm cao hơn xếp trên; nếu bằng điểm thì thời gian làm nhanh hơn xếp trên
       return picked.sort((a, b) => {
-        const diffScore = (Number(b.score) || 0) - (Number(a.score) || 0);
+        const diffScore = b.score - a.score;
         if (Math.abs(diffScore) > 1e-6) return diffScore;
-        return (Number(a.durationSeconds) || 99999) - (Number(b.durationSeconds) || 99999);
+        return a.durationSeconds - b.durationSeconds;
       });
     }
 
@@ -2095,8 +2154,7 @@
 
       const { rows, source } = await fetchLeaderboard(code);
 
-      // Merge current student's local history for this examCode so RANKING_MODE ("first" / "best") works immediately
-      const myName = session && session.fullName ? session.fullName.trim() : '';
+      // Merge current student's local history for this examCode so both tabs update immediately
       const localHist = loadLocalHistory().filter((h) => String(h.examCode || '').toUpperCase() === code);
       localHist.forEach((h) => {
         const exists = rows.some(
@@ -2107,27 +2165,42 @@
         if (!exists) rows.push({ ...h });
       });
 
-      const sorted = applyRankingMode(rows);
-      renderLeaderboardUI(sorted, myName, source);
+      cachedLbRaw = { rows, source };
+      renderActiveLeaderboardTab();
 
       dom.btnLbRefresh.disabled = false;
       dom.btnLbRefresh.textContent = 'Làm mới';
     }
 
+    function setLeaderboardTab(tabName) {
+      activeLbTab = tabName === 'retry' ? 'retry' : 'first';
+      dom.btnLbTabFirst.classList.toggle('is-active', activeLbTab === 'first');
+      dom.btnLbTabFirst.setAttribute('aria-selected', String(activeLbTab === 'first'));
+      dom.btnLbTabRetry.classList.toggle('is-active', activeLbTab === 'retry');
+      dom.btnLbTabRetry.setAttribute('aria-selected', String(activeLbTab === 'retry'));
+      renderActiveLeaderboardTab();
+    }
+
+    function renderActiveLeaderboardTab() {
+      const myName = session && session.fullName ? session.fullName.trim() : '';
+      const sorted = buildBoardRows(cachedLbRaw.rows, activeLbTab);
+      renderLeaderboardUI(sorted, myName, cachedLbRaw.source);
+    }
+
     function renderLeaderboardUI(sorted, myName, source) {
       const isMe = (name) => myName && String(name || '').trim().toLowerCase() === myName.toLowerCase();
-      const modeText =
-        RANKING_MODE === 'best'
-          ? 'Chế độ: Điểm cao nhất'
-          : 'Chế độ: Chỉ tính lần làm đầu tiên (Lần 1)';
+      const boardDesc =
+        activeLbTab === 'first'
+          ? 'Bảng xếp hạng Lần làm đầu tiên (bằng điểm xếp theo thời gian nhanh hơn)'
+          : 'Bảng xếp hạng Lần làm lại (lấy lượt làm lại cao nhất; bằng điểm xếp theo thời gian nhanh hơn)';
 
       dom.lbMetaNote.textContent =
         source === 'live'
-          ? `Đã đồng bộ Google Sheets • ${sorted.length} học sinh • ${modeText}.`
-          : `Dữ liệu mẫu minh họa (${sorted.length} học sinh) • ${modeText}.`;
+          ? `${boardDesc} • ${sorted.length} học sinh (đồng bộ Google Sheets).`
+          : `${boardDesc} • ${sorted.length} học sinh (dữ liệu mẫu minh họa).`;
 
       const attemptTag = (item) =>
-        item.totalAttempts > 1 || item.attempt > 1
+        activeLbTab === 'retry' || item.totalAttempts > 1
           ? `<span class="attempt-pill">Lần ${item.attempt}</span>`
           : '';
 
@@ -2135,7 +2208,11 @@
       const top3 = sorted.slice(0, 3);
       if (top3.length === 0) {
         dom.podiumGrid.innerHTML = '';
-        dom.lbTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">Chưa có học sinh nào nộp bài cho mã đề này.</td></tr>`;
+        const emptyMsg =
+          activeLbTab === 'retry'
+            ? 'Chưa có học sinh nào làm lại bài kiểm tra này.'
+            : 'Chưa có học sinh nào nộp bài lần đầu cho mã đề này.';
+        dom.lbTableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">${emptyMsg}</td></tr>`;
         return;
       }
 
@@ -2817,6 +2894,8 @@
       dom.btnViewLeaderboard.addEventListener('click', () => openLeaderboard(session ? session.examCode : 'TP12'));
       dom.lbCodeSelect.addEventListener('change', refreshLeaderboard);
       dom.btnLbRefresh.addEventListener('click', refreshLeaderboard);
+      dom.btnLbTabFirst.addEventListener('click', () => setLeaderboardTab('first'));
+      dom.btnLbTabRetry.addEventListener('click', () => setLeaderboardTab('retry'));
       dom.btnLbBack.addEventListener('click', () => {
         if (session && session.submitted) enterResultView();
         else showView('lobby');
