@@ -2154,7 +2154,7 @@
       }
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/bank.json?v=20270102112623');
+          const res = await fetch('data/bank.json?v=20270102112800');
           if (res.ok) {
             encryptedBundle = await res.json();
             return encryptedBundle;
@@ -2163,7 +2163,7 @@
       }
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/bank.js?v=20270102112623';
+        s.src = 'data/bank.js?v=20270102112800';
         s.onload = () => {
           encryptedBundle = window.BANK_ENCRYPTED || null;
           resolve(encryptedBundle);
@@ -3189,205 +3189,6 @@
     function openBrowserPrintPdf(uids, title, gradeLabel, mode) {
       renderA4Preview();
       window.print();
-      return;
-    }
-      const selected = uids.map(uid => questionMap.get(uid)).filter(Boolean);
-      const mcQs = selected.filter(q => q.type === 'mc');
-      const tfQs = selected.filter(q => q.type === 'tf');
-      const saQs = selected.filter(q => q.type === 'sa');
-      const tlQs = selected.filter(q => q.type === 'tl');
-      const showSol = mode === 'loigiai_ans' || mode === 'loigiai';
-      const showAns = mode !== 'dethi_only';
-      const mcLabels = ['A', 'B', 'C', 'D'];
-      const tfLabels = ['a)', 'b)', 'c)', 'd)'];
-
-      function renderSection(roman, heading, items, renderItem) {
-        if (!items.length) return '';
-        return `
-          <div class="noc-phan">
-            <span class="p-num">${roman}</span>
-            <span class="p-sep">|</span>
-            <span class="p-title">${heading}</span>
-          </div>
-          ${items.map((q, i) => renderItem(q, i + 1)).join('')}
-        `;
-      }
-
-      function renderSol(q) {
-        if (!showSol) return '';
-        return `<div class="noc-sol"><div class="noc-sol-head"><span>LỜI GIẢI</span><span class="line"></span></div><div>${q.solution}</div></div>`;
-      }
-
-      const bodyHtml = [
-        renderSection('PHẦN I', 'Câu hỏi trắc nghiệm nhiều phương án lựa chọn', mcQs, (q, n) => `
-          <div class="noc-q">
-            <div class="noc-stem"><strong class="q-lbl">Câu ${n}.</strong> ${q.question}</div>
-            <div class="noc-mc">${(q.options || []).map((o, i) => `<div><strong>${mcLabels[i]}.</strong> ${o}</div>`).join('')}</div>
-            ${renderSol(q)}
-          </div>
-        `),
-        renderSection('PHẦN II', 'Câu hỏi trắc nghiệm đúng sai', tfQs, (q, n) => `
-          <div class="noc-q">
-            <div class="noc-stem"><strong class="q-lbl">Câu ${n}.</strong> ${q.question}</div>
-            <div class="noc-tf">${(q.options || []).map((o, i) => `<div><strong>${tfLabels[i]}</strong> ${o}</div>`).join('')}</div>
-            ${renderSol(q)}
-          </div>
-        `),
-        renderSection('PHẦN III', 'Câu hỏi trắc nghiệm trả lời ngắn', saQs, (q, n) => `
-          <div class="noc-q">
-            <div class="noc-stem"><strong class="q-lbl">Câu ${n}.</strong> ${q.question}</div>
-            <div class="noc-kq">KQ: <span class="kq-box"></span></div>
-            ${renderSol(q)}
-          </div>
-        `),
-        renderSection('PHẦN IV', 'Câu hỏi tự luận', tlQs, (q, n) => `
-          <div class="noc-q">
-            <div class="noc-stem"><strong class="q-lbl">Câu ${n}.</strong> ${q.question}</div>
-            ${renderSol(q)}
-          </div>
-        `),
-      ].join('');
-
-      let ansHtml = '';
-      if (showAns && (mcQs.length || tfQs.length || saQs.length)) {
-        ansHtml = `
-          <div class="ans-page">
-            <div class="ans-banner">BẢNG ĐÁP ÁN</div>
-            ${mcQs.length ? `
-              <div class="ans-sub"><strong>PHẦN I</strong> | Trắc nghiệm nhiều phương án lựa chọn</div>
-              <div class="ans-grid">${mcQs.map((q, i) => `<div class="ans-cell"><div class="h">${i + 1}</div><div class="v">${mcLabels[q.correct] || ''}</div></div>`).join('')}</div>
-            ` : ''}
-            ${tfQs.length ? `
-              <div class="ans-sub"><strong>PHẦN II</strong> | Trắc nghiệm đúng sai</div>
-              <table class="ans-tf-tbl">
-                <thead><tr><th>CÂU</th><th>a</th><th>b</th><th>c</th><th>d</th></tr></thead>
-                <tbody>${tfQs.map((q, i) => `<tr><td class="c-idx">${i + 1}</td>${(q.correct || []).map(v => `<td class="${v ? 't' : 'f'}">${v ? 'ĐÚNG' : 'SAI'}</td>`).join('')}</tr>`).join('')}</tbody>
-              </table>
-            ` : ''}
-            ${saQs.length ? `
-              <div class="ans-sub"><strong>PHẦN III</strong> | Trắc nghiệm trả lời ngắn</div>
-              <div class="ans-grid sa">${saQs.map((q, i) => `<div class="ans-cell"><div class="h">Câu ${i + 1}</div><div class="v">${escapeHtml(q.correct)}</div></div>`).join('')}</div>
-            ` : ''}
-          </div>
-        `;
-      }
-
-      const printWin = window.open('', '_blank');
-      if (!printWin) {
-        showToast('Trình duyệt đang chặn cửa sổ bật lên (pop-up). Hãy cho phép pop-up để in PDF.');
-        return;
-      }
-
-      const baseHref = window.location.href.replace(/[^/]*$/, '');
-      const docHtml = `<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <base href="${baseHref}" />
-  <title>${escapeHtml(title)} - ${escapeHtml(gradeLabel)}</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"><\/script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"><\/script>
-  <style>
-    @page { size: A4; margin: 14mm 12mm 14mm 12mm; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Times New Roman', Times, serif; font-size: 11.5pt; color: #111; line-height: 1.5; background: #fff; }
-    .print-bar { position: sticky; top: 0; background: #7A0C24; color: #fff; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; font-family: system-ui, sans-serif; font-size: 13px; z-index: 99; }
-    .print-bar button { background: #fff; color: #7A0C24; border: none; border-radius: 7px; padding: 7px 14px; font-weight: 700; cursor: pointer; }
-    .sheet { max-width: 210mm; margin: 0 auto; padding: 10mm 10mm 14mm; }
-    .noc-top { display: flex; justify-content: space-between; align-items: center; background: #F6F1F2; border-bottom: 1.5px solid #7A0C24; padding: 6px 12px; font-size: 9.5pt; color: #7A0C24; font-weight: 700; margin-bottom: 10px; }
-    .noc-box { border: 1.2px solid #7A0C24; border-radius: 6px; padding: 8px 12px; display: grid; grid-template-columns: 35% 65%; align-items: center; text-align: center; margin-bottom: 8px; }
-    .noc-box-l { border-right: 1px solid #DFC8CD; padding-right: 8px; }
-    .noc-box-l .sode { color: #7A0C24; font-weight: 700; font-size: 11pt; }
-    .noc-box-l .gv { font-size: 9.5pt; margin-top: 2px; }
-    .noc-box-r .ttl { color: #7A0C24; font-weight: 700; font-size: 13pt; text-transform: uppercase; }
-    .noc-box-r .sub { font-size: 10pt; margin-top: 2px; }
-    .noc-stu { font-size: 10.5pt; margin: 6px 0 12px; display: flex; justify-content: space-between; gap: 16px; }
-    .noc-stu span { flex: 1; border-bottom: 1px dotted #555; }
-    .noc-phan { background: #F6F1F2; border-left: 4px solid #7A0C24; padding: 5px 10px; margin: 14px 0 8px; font-weight: 700; font-size: 11pt; page-break-after: avoid; }
-    .noc-phan .p-num { color: #7A0C24; }
-    .noc-phan .p-sep { color: #A95E6D; margin: 0 8px; }
-    .noc-q { margin-bottom: 11px; page-break-inside: avoid; }
-    .q-lbl { color: #7A0C24; }
-    .noc-mc { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin-top: 4px; padding-left: 12px; }
-    .noc-tf { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; padding-left: 12px; }
-    .noc-kq { margin-top: 6px; text-align: right; font-weight: 700; }
-    .kq-box { display: inline-block; width: 42mm; height: 8mm; border: 1px solid #333; border-radius: 3px; vertical-align: middle; margin-left: 4px; }
-    .noc-sol { margin-top: 6px; padding-top: 4px; font-size: 10.5pt; }
-    .noc-sol-head { display: flex; align-items: center; gap: 8px; color: #7A0C24; font-weight: 700; font-size: 9.5pt; margin-bottom: 3px; }
-    .noc-sol-head .line { flex: 1; height: 1px; background: #DFC8CD; }
-    figure.tikz-figure { margin: 6px auto; text-align: center; }
-    figure.tikz-figure img { max-width: 72%; max-height: 65mm; height: auto; }
-    .math-table { border-collapse: collapse; margin: 6px auto; font-size: 10pt; }
-    .math-table th, .math-table td { border: 1px solid #444; padding: 3px 8px; text-align: center; }
-    .ans-page { page-break-before: always; padding-top: 6px; }
-    .ans-banner { background: #7A0C24; color: #fff; text-align: center; font-weight: 700; font-size: 13pt; padding: 6px; border-radius: 5px; letter-spacing: 2px; margin-bottom: 12px; }
-    .ans-sub { font-size: 10.5pt; color: #222; margin: 10px 0 6px; }
-    .ans-sub strong { color: #7A0C24; }
-    .ans-grid { display: flex; flex-wrap: wrap; gap: 6px; }
-    .ans-cell { min-width: 44px; text-align: center; border-radius: 4px; overflow: hidden; border: 1px solid #DFC8CD; }
-    .ans-grid.sa .ans-cell { min-width: 82px; }
-    .ans-cell .h { background: #7A0C24; color: #fff; font-weight: 700; font-size: 9.5pt; padding: 2px 6px; }
-    .ans-cell .v { background: #F6F1F2; color: #7A0C24; font-weight: 700; font-size: 10pt; padding: 3px 6px; }
-    .ans-tf-tbl { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 10pt; text-align: center; }
-    .ans-tf-tbl th { background: #7A0C24; color: #fff; padding: 4px; border-radius: 3px; }
-    .ans-tf-tbl td.c-idx { background: #F6F1F2; color: #7A0C24; font-weight: 700; padding: 4px; border-radius: 3px; }
-    .ans-tf-tbl td.t { background: #7A0C24; color: #fff; font-weight: 700; padding: 4px; border-radius: 3px; }
-    .ans-tf-tbl td.f { background: #fff; color: #7A0C24; border: 1px solid #7A0C24; font-weight: 700; padding: 4px; border-radius: 3px; }
-    @media print { .print-bar { display: none !important; } .sheet { padding: 0; max-width: none; } }
-  </style>
-</head>
-<body>
-  <div class="print-bar">
-    <span>📄 Bản xem trước in PDF (mẫu mainnoc.tex) — Chọn <strong>Lưu dưới dạng PDF (Save as PDF)</strong> trong hộp thoại In</span>
-    <button onclick="window.print()">🖨 In / Lưu PDF</button>
-  </div>
-  <div class="sheet" id="print-root">
-    <div class="noc-top">
-      <span>GV: Nguyễn Võ Diễm Thy</span>
-      <span>${escapeHtml(gradeLabel)}</span>
-    </div>
-    <div class="noc-box">
-      <div class="noc-box-l">
-        <img src="assets/logo-full.png" alt="THYOREM" style="height:46px; width:auto; margin:0 auto 3px; display:block;" />
-        <div class="sode">ĐỀ SỐ 1</div>
-        <div class="gv">Biên soạn: Nguyễn Võ Diễm Thy</div>
-      </div>
-      <div class="noc-box-r">
-        <div class="ttl">${escapeHtml(title)}</div>
-        <div class="sub"><strong>Môn: TOÁN</strong> — <em>Thời gian làm bài: 90 phút</em></div>
-      </div>
-    </div>
-    <div class="noc-stu">
-      <div><strong>Họ và tên thí sinh:</strong></div><span></span>
-      <div><strong>Số báo danh:</strong></div><span style="max-width:34mm;"></span>
-    </div>
-    ${bodyHtml}
-    ${ansHtml}
-  </div>
-  <script>
-    window.addEventListener('load', function() {
-      if (window.renderMathInElement) {
-        renderMathInElement(document.getElementById('print-root'), {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '\\\\[', right: '\\\\]', display: true },
-            { left: '$', right: '$', display: false },
-            { left: '\\\\(', right: '\\\\)', display: false }
-          ],
-          throwOnError: false
-        });
-      }
-      setTimeout(function() { window.print(); }, 450);
-    });
-  <\/script>
-</body>
-</html>`;
-
-      printWin.document.open();
-      printWin.document.write(docHtml);
-      printWin.document.close();
-      showToast('Đã mở cửa sổ In / Lưu file PDF!');
     }
 
     /* Sidebar & Filtering */
