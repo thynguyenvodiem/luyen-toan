@@ -1540,7 +1540,7 @@
     async function loadExamsIndexData() {
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/exams-index.json?v=20270102150708');
+          const res = await fetch('data/exams-index.json?v=20270102150900');
           if (res.ok) {
             const arr = await res.json();
             if (Array.isArray(arr)) return arr;
@@ -1550,7 +1550,7 @@
       if (Array.isArray(window.EXAMS_INDEX)) return window.EXAMS_INDEX;
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/exams-index.js?v=20270102150708';
+        s.src = 'data/exams-index.js?v=20270102150900';
         s.onload = () => {
           buildMeta = window.SITE_META || buildMeta;
           resolve(Array.isArray(window.EXAMS_INDEX) ? window.EXAMS_INDEX : []);
