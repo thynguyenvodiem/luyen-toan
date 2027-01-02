@@ -351,8 +351,13 @@
         }
       });
 
-      // Draw dashed (hidden) edges first, then solid (visible) edges
-      edgeVisibility.forEach(({ u, v, visible }) => {
+      const targetEdgeKey = edgeKey(qInt, pTop);
+      const targetEdgeInfo = edgeVisibility.get(targetEdgeKey);
+      const isTargetVisible = targetEdgeInfo ? targetEdgeInfo.visible : false;
+
+      // Draw dashed (hidden) edges first, then solid (visible) edges (skip target edge to avoid grey overlap)
+      edgeVisibility.forEach(({ u, v, visible }, ek) => {
+        if (ek === targetEdgeKey) return;
         if (!visible) drawSeg(centered[u], centered[v], colors.edgeDash, 1.4 * sw, [6, 4]);
       });
 
@@ -361,7 +366,8 @@
         drawSeg(centered[u], centered[v], colors.edgeDash, 1.2 * sw, [4, 4]);
       });
 
-      edgeVisibility.forEach(({ u, v, visible }) => {
+      edgeVisibility.forEach(({ u, v, visible }, ek) => {
+        if (ek === targetEdgeKey) return;
         if (visible) drawSeg(centered[u], centered[v], colors.edgeSolid, 1.85 * sw);
       });
 
@@ -521,8 +527,12 @@
         }
       }
 
-      // Draw bold target line Q -> P_top on top so it always stands out cleanly
-      drawSeg(Q, P, colors.primary, 3.0 * sw);
+      // Draw target line Q -> P_top: solid red when visible, dashed red when occluded or interior
+      if (isTargetVisible) {
+        drawSeg(Q, P, colors.primary, 3.0 * sw);
+      } else {
+        drawSeg(Q, P, colors.primary, 2.6 * sw, [8, 5]);
+      }
 
       // 6. Vertices & Upright Labels
       vKeys.forEach((k) => {
