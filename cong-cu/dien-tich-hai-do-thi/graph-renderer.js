@@ -537,7 +537,28 @@
       drawCurve(fFn, colors.primary, colors.primaryGlow);
       drawCurve(gFn, colors.secondary, colors.secondaryGlow);
 
-      // 7. Step 2: Vertical Thin Strip (dải mỏng dx) at stripX + dynamic height label
+      // Track occupied screen-space rectangles so labels NEVER collide with nodes, roots, axes, or controls
+      const occupied = [
+        { x: size.w - 118, y: 0, w: 118, h: 66 } // top-right gear & Home buttons
+      ];
+      const boxesOverlap = (aBox, bBox, pad = 6) => !(
+        aBox.x + aBox.w + pad <= bBox.x ||
+        bBox.x + bBox.w + pad <= aBox.x ||
+        aBox.y + aBox.h + pad <= bBox.y ||
+        bBox.y + bBox.h + pad <= aBox.y
+      );
+      const isFree = (box) =>
+        box.x >= 10 &&
+        box.y >= 10 &&
+        box.x + box.w <= size.w - 10 &&
+        box.y + box.h <= size.h - 10 &&
+        !occupied.some((ob) => boxesOverlap(box, ob));
+
+      if (ox > 16 && ox < size.w - 16 && oy > 16 && oy < size.h - 16) {
+        occupied.push({ x: ox - 28, y: oy - 4, w: 32, h: 28 }); // Origin O area
+      }
+
+      // 7. Step 2: Vertical Thin Strip (dải mỏng dx) at stripX + non-overlapping dynamic height readout
       if (this.step === 2) {
         const fy = fFn(this.stripX);
         const gy = gFn(this.stripX);
@@ -560,32 +581,37 @@
             rx: '2'
           }));
 
-          // Vertical dashed guide to Ox
-          stripG.appendChild(el('line', {
-            x1: sx.toFixed(1), y1: syLo.toFixed(1),
-            x2: sx.toFixed(1), y2: oy.toFixed(1),
+          // Subtle white center dot on strip (matching textbook strip visual)
+          stripG.appendChild(el('circle', {
+            cx: sx.toFixed(1),
+            cy: ((syHi + syLo) / 2).toFixed(1),
+            r: Math.max(2.2, 3.6 * ps).toFixed(1),
+            fill: '#ffffff',
             stroke: colors.stripStroke,
-            'stroke-width': (1.2 * sw).toFixed(2),
-            'stroke-dasharray': '4 3',
-            'stroke-opacity': '0.75'
+            'stroke-width': (1.8 * sw).toFixed(2)
           }));
+
+          // Reserve strip bounding box
+          occupied.push({ x: sx - 10, y: syHi - 6, w: 20, h: Math.max(12, syLo - syHi + 12) });
 
           if (this.options.showLabels) {
             const diffVal = Math.abs(gy - fy);
             const labelStr = gy >= fy
               ? `g(x) − f(x) = ${formatViNum(diffVal, 2)}`
               : `f(x) − g(x) = ${formatViNum(diffVal, 2)}`;
-            const fontSize = fs(12);
-            const boxW = labelStr.length * (fontSize * 0.58) + 16;
-            const boxH = fontSize + 10;
-            const midY = (syHi + syLo) / 2;
-            const bx = Math.min(size.w - boxW - 10, Math.max(10, sx + 14));
-            const by = Math.min(size.h - boxH - 10, Math.max(10, midY - boxH / 2));
+            const fontSize = fs(13);
+            const boxW = labelStr.length * (fontSize * 0.56) + 20;
+            const boxH = fontSize + 12;
+
+            // Place cleanly in upper-right whitespace right below the gear/Home buttons (never overlaps roots/axes!)
+            const bx = Math.max(14, size.w - boxW - 16);
+            const by = 64;
+            occupied.push({ x: bx, y: by, w: boxW, h: boxH });
 
             stripG.appendChild(el('rect', {
               x: bx.toFixed(1), y: by.toFixed(1),
-              width: boxW.toFixed(1), height: boxH.toFixed(1), rx: '6',
-              fill: colors.labelBg, stroke: colors.stripStroke, 'stroke-width': '1.3'
+              width: boxW.toFixed(1), height: boxH.toFixed(1), rx: '8',
+              fill: colors.labelBg, stroke: colors.stripStroke, 'stroke-width': '1.5'
             }));
             stripG.appendChild(el('text', {
               x: (bx + boxW / 2).toFixed(1), y: (by + boxH / 2 + fontSize * 0.34).toFixed(1),
@@ -601,6 +627,9 @@
         const ptsG = el('g');
         roots.forEach((r) => {
           const [sx, sy] = toScreen(r.x, r.y);
+          // Reserve intersection dot area
+          occupied.push({ x: sx - 12, y: sy - 12, w: 24, h: 24 });
+
           // Dashed drop line to Ox
           if (Math.abs(sy - oy) > 3) {
             ptsG.appendChild(el('line', {
@@ -630,9 +659,13 @@
             const fontSize = fs(12);
             const boxW = Math.max(24, r.label.length * (fontSize * 0.65) + 12);
             const boxH = fontSize + 8;
-            const ly = r.y < 0 ? oy - 16 : oy + 19;
+            const ly = r.y < 0 ? oy - 18 : oy + 20;
+            const rxBox = sx - boxW / 2;
+            const ryBox = ly - boxH / 2;
+            occupied.push({ x: rxBox, y: ryBox, w: boxW, h: boxH });
+
             ptsG.appendChild(el('rect', {
-              x: (sx - boxW / 2).toFixed(1), y: (ly - boxH / 2).toFixed(1),
+              x: rxBox.toFixed(1), y: ryBox.toFixed(1),
               width: boxW.toFixed(1), height: boxH.toFixed(1), rx: '5',
               fill: colors.labelBg, stroke: colors.axis, 'stroke-width': '1.2'
             }));
@@ -645,20 +678,17 @@
         this.svg.appendChild(ptsG);
       }
 
-      // 9. Curve labels y = f(x) and y = g(x) placed outside enclosed region & away from top-right controls
-      if (this.options.showLabels) {
-        this._renderCurveLabels(size, colors, toScreen, fs);
-      }
-
-      // 10. Step 3: Bold Area Badge rendered on top in center of shaded region
+      // 9. Step 3: Reserve & render Bold Area Badge on top in center of shaded region
+      let areaBadgeEl = null;
       if (this.step === 3 && bestRegionCentroid) {
         const [bx, by] = toScreen(bestRegionCentroid.x, bestRegionCentroid.y);
         const fontSize = fs(17);
         const textStr = `S = ${areaBadgeText}`;
         const boxW = Math.max(66, textStr.length * (fontSize * 0.6) + 22);
         const boxH = fontSize + 14;
-        const badgeG = el('g');
+        occupied.push({ x: bx - boxW / 2, y: by - boxH / 2, w: boxW, h: boxH });
 
+        const badgeG = el('g');
         badgeG.appendChild(el('rect', {
           x: (bx - boxW / 2).toFixed(1), y: (by - boxH / 2).toFixed(1),
           width: boxW.toFixed(1), height: boxH.toFixed(1), rx: '10',
@@ -668,55 +698,82 @@
           x: bx.toFixed(1), y: (by + fontSize * 0.35).toFixed(1),
           fill: '#ffffff', 'font-size': fontSize, 'font-weight': '800', 'text-anchor': 'middle'
         }, textStr));
-        this.svg.appendChild(badgeG);
+        areaBadgeEl = badgeG;
+      }
+
+      // 10. Collision-free curve labels y = f(x) and y = g(x)
+      if (this.options.showLabels) {
+        this._renderCurveLabels(size, colors, toScreen, fs, occupied, isFree);
+      }
+
+      if (areaBadgeEl) {
+        this.svg.appendChild(areaBadgeEl);
       }
     }
 
-    _renderCurveLabels(size, colors, toScreen, fs) {
+    _renderCurveLabels(size, colors, toScreen, fs, occupied, isFree) {
       const { a, b, fFn, gFn } = this.analysis;
       const { xMin, xMax } = this.view;
+      const [, oy] = toScreen(0, 0);
 
-      const placeLabel = (fn, text, color, offsetY, candidates) => {
-        for (let i = 0; i < candidates.length; i++) {
-          const cx = candidates[i];
+      const placeLabel = (fn, text, color, xCandidates, offsets) => {
+        const fontSize = fs(13);
+        const pillW = 76;
+        const pillH = fontSize + 12;
+
+        for (let i = 0; i < xCandidates.length; i++) {
+          const cx = xCandidates[i];
           const cy = fn(cx);
           if (!Number.isFinite(cy)) continue;
           const [sx, sy] = toScreen(cx, cy);
-          const fontSize = fs(13);
-          const pillW = 74;
-          const pillH = fontSize + 12;
-          const px = Math.min(size.w - pillW - 14, Math.max(14, sx + 8));
-          const py = Math.min(size.h - pillH - 14, Math.max(14, sy + offsetY));
+          if (sx < 18 || sx > size.w - 18 || sy < 18 || sy > size.h - 18) continue;
 
-          // Avoid top-right floating gear/Home control buttons (108x58px zone)
-          if (px + pillW > size.w - 110 && py < 62) continue;
-          if (sx < 24 || sx > size.w - 24 || sy < 24 || sy > size.h - 24) continue;
+          for (let j = 0; j < offsets.length; j++) {
+            const [oxOff, oyOff] = offsets[j];
+            const box = { x: sx + oxOff, y: sy + oyOff, w: pillW, h: pillH };
+            // Avoid sitting right on top of Ox axis line
+            if (Math.abs(box.y + box.h / 2 - oy) < 16) continue;
+            if (!isFree(box)) continue;
 
-          const g = el('g', { 'pointer-events': 'none' });
-          g.appendChild(el('rect', {
-            x: px.toFixed(1), y: py.toFixed(1), width: pillW, height: pillH, rx: '7',
-            fill: colors.labelBg, stroke: color, 'stroke-width': '1.4'
-          }));
-          g.appendChild(el('text', {
-            x: (px + pillW / 2).toFixed(1), y: (py + pillH / 2 + fontSize * 0.34).toFixed(1),
-            fill: color, 'font-size': fontSize, 'font-style': 'italic', 'font-weight': '700',
-            'font-family': 'Georgia, serif', 'text-anchor': 'middle'
-          }, text));
-          this.svg.appendChild(g);
-          return;
+            occupied.push(box);
+            const g = el('g', { 'pointer-events': 'none' });
+            g.appendChild(el('rect', {
+              x: box.x.toFixed(1), y: box.y.toFixed(1), width: pillW, height: pillH, rx: '7',
+              fill: colors.labelBg, stroke: color, 'stroke-width': '1.5'
+            }));
+            g.appendChild(el('text', {
+              x: (box.x + pillW / 2).toFixed(1), y: (box.y + pillH / 2 + fontSize * 0.34).toFixed(1),
+              fill: color, 'font-size': fontSize, 'font-style': 'italic', 'font-weight': '700',
+              'font-family': 'Georgia, serif', 'text-anchor': 'middle'
+            }, text));
+            this.svg.appendChild(g);
+            return;
+          }
         }
       };
 
-      placeLabel(fFn, 'y = f(x)', colors.primary, -34, [
-        b + (xMax - b) * 0.20,
+      const offsets = [
+        [12, -32],
+        [-88, -32],
+        [12, 12],
+        [-88, 12]
+      ];
+
+      placeLabel(fFn, 'y = f(x)', colors.primary, [
         a - (a - xMin) * 0.28,
-        b - (b - a) * 0.12
-      ]);
-      placeLabel(gFn, 'y = g(x)', colors.secondary, 12, [
-        a - (a - xMin) * 0.32,
-        b + (xMax - b) * 0.34,
-        a + (b - a) * 0.10
-      ]);
+        b + (xMax - b) * 0.16,
+        a - (a - xMin) * 0.12,
+        b + (xMax - b) * 0.30,
+        a + (b - a) * 0.20
+      ], offsets);
+
+      placeLabel(gFn, 'y = g(x)', colors.secondary, [
+        b + (xMax - b) * 0.26,
+        b + (xMax - b) * 0.45,
+        a - (a - xMin) * 0.36,
+        b + (xMax - b) * 0.14,
+        a + (b - a) * 0.72
+      ], offsets);
     }
 
     async exportPNG(annotationCanvas, filename = 'dien-tich-hai-do-thi.png') {
