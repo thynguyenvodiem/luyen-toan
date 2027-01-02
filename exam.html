@@ -1306,6 +1306,7 @@
       <h1 id="gate-title">Đang tải đề...</h1>
       <p class="start-sub" id="gate-subtitle"></p>
       <div class="start-meta-row" id="gate-meta"></div>
+      <div id="gate-essay-notice" style="display:none; margin:0 0 14px; padding:10px 13px; border-radius:10px; background:#fffbeb; border:1px solid #fcd34d; color:#92400e; font-size:13px; line-height:1.5; text-align:left;"></div>
       <div class="start-rules">
         • Sau khi bấm <strong>Bắt đầu làm bài</strong>, đồng hồ sẽ bắt đầu <strong>đếm ngược</strong> và <strong>tự động thu bài khi hết giờ</strong>.<br />
         • Bài làm và thời gian được <strong>tự động lưu tạm</strong> nếu em lỡ tải lại trang (F5) hoặc chuyển sang Zalo.
@@ -1375,6 +1376,7 @@
           <div>
             <div class="score-big" id="score-total">0,00 / 10 điểm</div>
             <div class="score-sub" id="score-summary"></div>
+            <div id="result-essay-notice" style="display:none; margin-top:10px; padding:9px 12px; border-radius:9px; background:rgba(255,251,235,0.16); border:1px solid rgba(253,230,138,0.55); color:#fef3c7; font-size:13px; line-height:1.45;"></div>
             <div class="sync-badge" id="sync-status" style="display:none;"></div>
           </div>
           <div class="result-controls">
@@ -2369,9 +2371,22 @@
       const timeoutPrefix = isAutoTimeout ? '⏰ ĐÃ HẾT GIỜ (Tự động thu bài) • ' : '';
       const stuLabel = info.name ? `👤 ${info.name}${info.cls ? ' • Lớp ' + info.cls : ''}${info.email ? ' • ' + info.email : ''} — ` : '';
 
-      document.getElementById('score-total').textContent = `${fmt(totalScore)} / ${fmt(maxTotalScore)} điểm`;
+      document.getElementById('score-total').textContent = tlTotal > 0
+        ? `${fmt(totalScore)} / ${fmt(maxTotalScore)} điểm (Trắc nghiệm)`
+        : `${fmt(totalScore)} / ${fmt(maxTotalScore)} điểm`;
       document.getElementById('score-summary').textContent =
         `${timeoutPrefix}${stuLabel}Thời gian làm bài: ${formatTime(spentSeconds)}${tlNote}`;
+
+      const resEssayEl = document.getElementById('result-essay-notice');
+      if (resEssayEl) {
+        if (tlTotal > 0) {
+          resEssayEl.style.display = 'block';
+          resEssayEl.innerHTML = `<strong>⚠ Lưu ý phần Tự luận:</strong> Hệ thống chỉ chấm tự động phần Trắc nghiệm (tổng điểm tối đa hệ thống chấm: <strong>${fmt(maxTotalScore)} điểm</strong>). <strong>${tlTotal} câu Tự luận không chấm tự động</strong> — các em bấm <em>Mở tất cả lời giải</em> để tự đối chiếu bài làm.`;
+        } else {
+          resEssayEl.style.display = 'none';
+          resEssayEl.innerHTML = '';
+        }
+      }
 
       let breakdown = '';
       if (mcTotal) breakdown += `<div class="result-card">Phần I (Trắc nghiệm)<strong>${mcRight}/${mcTotal} câu đúng (${fmt(mcScore)}đ)</strong></div>`;
@@ -2485,6 +2500,20 @@
       if (c.tl) metaChips.push(`<span class="start-meta-chip">${c.tl} Tự luận</span>`);
       document.getElementById('gate-meta').innerHTML = metaChips.join('');
 
+      const gateEssayEl = document.getElementById('gate-essay-notice');
+      if (gateEssayEl) {
+        const tlCnt = Number(c.tl || 0);
+        if (tlCnt > 0) {
+          const autoMax = Number(c.mc || 0) * 0.25 + Number(c.tf || 0) * 1.0 + Number(c.sa || 0) * 0.5;
+          const autoMaxStr = autoMax.toFixed(2).replace('.', ',');
+          gateEssayEl.style.display = 'block';
+          gateEssayEl.innerHTML = `<strong>⚠ Lưu ý chấm điểm:</strong> Đề thi này có <strong>${tlCnt} câu Tự luận</strong>. Hệ thống chỉ chấm tự động phần Trắc nghiệm với tổng điểm tối đa là <strong>${autoMaxStr} điểm</strong>; phần Tự luận <strong>không chấm tự động</strong> (các em tự làm ra giấy và đối chiếu lời giải chi tiết sau khi nộp bài).`;
+        } else {
+          gateEssayEl.style.display = 'none';
+          gateEssayEl.innerHTML = '';
+        }
+      }
+
       if (isCustomPractice) {
         const stuCard = document.getElementById('student-card');
         if (stuCard) stuCard.style.display = 'none';
@@ -2532,7 +2561,7 @@
       }
 
       const script = document.createElement('script');
-      script.src = `data/${safeId}.js?v=20270102152807`;
+      script.src = `data/${safeId}.js?v=20270102153438`;
       script.onload = () => {
         if (!window.EXAM_DATA) {
           showLoadError('File dữ liệu đề thi không hợp lệ.');

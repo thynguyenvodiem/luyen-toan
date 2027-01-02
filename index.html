@@ -537,6 +537,19 @@
       font-weight: 600;
     }
 
+    .tag-essay-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+
     .tag-done {
       font-size: 11.5px;
       font-weight: 700;
@@ -1368,6 +1381,13 @@
         const typeLabel = EXAM_TYPE_LABELS[item.examType] || item.examType;
         const sourceText = formatSourceTag(item);
         const btnText = draft ? 'Tiếp tục' : 'Mở đề';
+        const counts = item.counts || {};
+        const tlCount = Number(counts.tl || 0);
+        const autoMax = Number(counts.mc || 0) * 0.25 + Number(counts.tf || 0) * 1.0 + Number(counts.sa || 0) * 0.5;
+        const autoMaxStr = autoMax.toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1').replace('.', ',');
+        const essayBadgeHtml = tlCount > 0
+          ? `<span class="tag-essay-note" title="Hệ thống chỉ chấm tự động phần trắc nghiệm; câu Tự luận học sinh tự đối chiếu lời giải">Chấm tối đa ${autoMaxStr}đ TN • ${tlCount} câu Tự luận không chấm</span>`
+          : '';
 
         return `
           <article class="exam-card">
@@ -1381,6 +1401,7 @@
                 <span class="tag-source">${escapeHtml(sourceText)}</span>
                 ${query ? `<span class="tag-source">Lớp ${item.grade}</span>` : ''}
                 <span class="tag-meta">${item.totalQuestions || 0} câu · ${item.durationMinutes || 90} phút</span>
+                ${essayBadgeHtml}
               </div>
               <div class="card-actions">
                 ${editable ? `<button type="button" class="btn-edit-exam" onclick="openEditExamModal('${escapeHtml(item.id)}')"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Sửa</button>` : ''}
@@ -1540,7 +1561,7 @@
     async function loadExamsIndexData() {
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/exams-index.json?v=20270102152807');
+          const res = await fetch('data/exams-index.json?v=20270102153438');
           if (res.ok) {
             const arr = await res.json();
             if (Array.isArray(arr)) return arr;
@@ -1550,7 +1571,7 @@
       if (Array.isArray(window.EXAMS_INDEX)) return window.EXAMS_INDEX;
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/exams-index.js?v=20270102152807';
+        s.src = 'data/exams-index.js?v=20270102153438';
         s.onload = () => {
           buildMeta = window.SITE_META || buildMeta;
           resolve(Array.isArray(window.EXAMS_INDEX) ? window.EXAMS_INDEX : []);
