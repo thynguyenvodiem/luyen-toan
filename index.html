@@ -849,7 +849,7 @@
 
       <nav class="main-nav" aria-label="Điều hướng chính">
         <a class="nav-tab active" href="index.html" onclick="resetFilters(event)">Phòng thi</a>
-        <a class="nav-tab" href="lab.html"><span class="nav-label-full">Phòng thí nghiệm Toán học</span><span class="nav-label-short">Thí nghiệm</span></a>
+        <a class="nav-tab" href="lab.html">Vọc Toán</a>
         <a class="nav-tab" href="bank.html">Ngân hàng</a>
       </nav>
 
@@ -1536,7 +1536,7 @@
     async function loadExamsIndexData() {
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/exams-index.json?v=20270102121505');
+          const res = await fetch('data/exams-index.json?v=20270102122042');
           if (res.ok) {
             const arr = await res.json();
             if (Array.isArray(arr)) return arr;
@@ -1546,7 +1546,7 @@
       if (Array.isArray(window.EXAMS_INDEX)) return window.EXAMS_INDEX;
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/exams-index.js?v=20270102121505';
+        s.src = 'data/exams-index.js?v=20270102122042';
         s.onload = () => {
           buildMeta = window.SITE_META || buildMeta;
           resolve(Array.isArray(window.EXAMS_INDEX) ? window.EXAMS_INDEX : []);

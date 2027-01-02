@@ -552,8 +552,19 @@
         s: state.step
       };
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-      const shareUrl = `${window.location.origin}${window.location.pathname}#s=${encoded}`;
+      let shareUrl = `${window.location.origin}${window.location.pathname}#s=${encoded}`;
       window.history.replaceState(null, '', `#s=${encoded}`);
+
+      // When embedded inside lab.html, share the clean parent URL with ?tool=...#s=...
+      try {
+        if (window.parent && window.parent !== window && window.parent.location.origin === window.location.origin) {
+          const pUrl = new URL(window.parent.location.href);
+          pUrl.hash = `s=${encoded}`;
+          shareUrl = pUrl.toString();
+        }
+      } catch (_) {
+        // cross-origin fallback keeps direct tool URL
+      }
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(shareUrl);
