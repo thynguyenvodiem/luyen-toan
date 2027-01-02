@@ -1,17 +1,16 @@
 /**
  * scene3d.js
- * High-precision 3D Canvas renderer for "Thể tích vật thể khi biết diện tích thiết diện S(x)":
- * - Cosine-clustered 140-slice sampling along [a, b] for silky-smooth tips even where S'(x) -> infinity
- * - Exact analytical silhouette for circular cross-sections (zero polygonal kinks)
- * - Correct silhouette & hidden-edge detection for square and equilateral triangle cross-sections
- * - Seamless 45-degree diagonal hatching on the active cross-section
- * - Generous auto-framing so solid, cutting plane, and labels never clip
- * - Supports parallel (orthographic) vs perspective projection, drag-to-orbit, Home reset, and 2x PNG export
+ * True 3D Canvas renderer for "Thể tích vật thể khi biết diện tích thiết diện S(x)":
+ * - Full 3D (x, y, z) coordinates rotated by interactive yaw (360°) & pitch
+ * - Animated lerp transition between Orthographic ("Chiếu song song") and Perspective ("Phối cảnh": fov / (fov + z))
+ * - True Z-order depth sorting (painter's algorithm) for 3D Riemann-sliced disks/slabs AND smooth solid mode
+ * - Soft 3D drop shadow, dashed interior Ox axis, translucent cutting plane, and crisp hatched cross-section
+ * - Upright projected labels supporting symbolic bounds (O, π, π/2, x = ..., S(x) ≈ ...)
  */
 (function (global) {
   'use strict';
 
-  const { formatViNum, formatCleanViNum } = global.VolumeMathEngine;
+  const { formatViNum } = global.VolumeMathEngine;
 
   class VolumeScene3D {
     constructor(canvas) {
@@ -23,12 +22,18 @@
       this.defaultOptions = {
         showLabels: true,
         fontScale: 105,
-        parallelProjection: true
+        parallelProjection: true,
+        showSlices: true
       };
       this.options = { ...this.defaultOptions };
 
-      // Balanced 3/4 view angle so base cross-sections show clear 3D depth
-      this.defaultCamera = { yaw: -0.58, pitch: 0.24 };
+      // Perspective animation blend: 0 = pure orthographic, 1 = full perspective
+      this._perspBlend = 0;
+      this._perspTarget = 0;
+      this._animRaf = null;
+
+      // Default 3/4 camera angle (radians)
+      this.defaultCamera = { yaw: -0.52, pitch: 0.28 };
       this.camera = { ...this.defaultCamera };
 
       this._isDragging = false;
@@ -53,19 +58,56 @@
     }
 
     setOptions(opts) {
+      const prevParallel = this.options.parallelProjection;
       this.options = { ...this.options, ...opts };
-      this.render();
+
+      if (this.options.parallelProjection !== prevParallel) {
+        this._perspTarget = this.options.parallelProjection ? 0 : 1;
+        this._startProjectionAnimation();
+      } else {
+        this.render();
+      }
     }
 
     resetOptions() {
+      const needAnim = !this.options.parallelProjection;
       this.options = { ...this.defaultOptions };
       this.camera = { ...this.defaultCamera };
-      this.render();
+      this._perspTarget = 0;
+      if (needAnim) {
+        this._startProjectionAnimation();
+      } else {
+        this._perspBlend = 0;
+        this.render();
+      }
     }
 
     resetCamera() {
       this.camera = { ...this.defaultCamera };
       this.render();
+    }
+
+    _startProjectionAnimation() {
+      if (this._animRaf) cancelAnimationFrame(this._animRaf);
+      const startBlend = this._perspBlend;
+      const targetBlend = this._perspTarget;
+      const duration = 320;
+      const t0 = performance.now();
+
+      const step = (now) => {
+        const raw = Math.min(1, (now - t0) / duration);
+        // Smooth cubic easeInOut
+        const ease = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+        this._perspBlend = startBlend + (targetBlend - startBlend) * ease;
+        this.render();
+        if (raw < 1) {
+          this._animRaf = requestAnimationFrame(step);
+        } else {
+          this._perspBlend = targetBlend;
+          this._animRaf = null;
+        }
+      };
+      this._animRaf = requestAnimationFrame(step);
     }
 
     _bindInteractions() {
@@ -86,8 +128,9 @@
         if (!this._isDragging || !this._dragStart) return;
         const dx = e.clientX - this._dragStart.x;
         const dy = e.clientY - this._dragStart.y;
-        this.camera.yaw = Math.max(-1.05, Math.min(0.45, this._dragStart.yaw + dx * 0.0055));
-        this.camera.pitch = Math.max(-0.15, Math.min(0.70, this._dragStart.pitch + dy * 0.0055));
+        // Unrestricted smooth 360° horizontal orbit & generous vertical tilt
+        this.camera.yaw = this._dragStart.yaw + dx * 0.0075;
+        this.camera.pitch = Math.max(-1.05, Math.min(1.05, this._dragStart.pitch + dy * 0.0075));
         this.render();
       });
 
@@ -111,27 +154,23 @@
         brand: get('--brand', '#7a1026'),
         axis: get('--graph-axis', '#334155'),
         text: get('--text-primary', '#111827'),
-        muted: get('--text-muted', '#64748b'),
         labelBg: get('--graph-label-bg', '#ffffff'),
-        solidTop: isDark ? 'rgba(185, 28, 60, 0.28)' : 'rgba(122, 16, 38, 0.19)',
-        solidMid: isDark ? 'rgba(185, 28, 60, 0.10)' : 'rgba(122, 16, 38, 0.06)',
-        solidBot: isDark ? 'rgba(185, 28, 60, 0.24)' : 'rgba(122, 16, 38, 0.16)',
-        solidStroke: isDark ? '#e11d48' : '#7a1026',
-        solidBackStroke: isDark ? 'rgba(225, 29, 72, 0.44)' : 'rgba(122, 16, 38, 0.36)',
-        ribStroke: isDark ? 'rgba(225, 29, 72, 0.18)' : 'rgba(122, 16, 38, 0.14)',
-        planeFill: isDark ? 'rgba(148, 163, 184, 0.11)' : 'rgba(100, 116, 139, 0.09)',
-        planeStroke: isDark ? 'rgba(148, 163, 184, 0.50)' : 'rgba(71, 85, 105, 0.42)',
-        sliceFill: isDark ? 'rgba(217, 155, 38, 0.32)' : 'rgba(217, 155, 38, 0.28)',
-        sliceHatch: isDark ? 'rgba(250, 204, 21, 0.70)' : 'rgba(146, 64, 14, 0.58)',
-        sliceStroke: isDark ? '#facc15' : '#92400e'
+        slabLight: isDark ? 'rgba(225, 29, 72, 0.24)' : 'rgba(244, 198, 207, 0.72)',
+        slabDark: isDark ? 'rgba(136, 19, 55, 0.42)' : 'rgba(186, 98, 118, 0.42)',
+        capFill: isDark ? 'rgba(244, 114, 146, 0.22)' : 'rgba(253, 232, 236, 0.72)',
+        rimStroke: isDark ? '#fb7185' : '#881337',
+        rimSoft: isDark ? 'rgba(251, 113, 133, 0.42)' : 'rgba(136, 19, 55, 0.36)',
+        planeFill: isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(100, 116, 139, 0.09)',
+        planeStroke: isDark ? 'rgba(148, 163, 184, 0.48)' : 'rgba(71, 85, 105, 0.38)',
+        sliceFill: isDark ? 'rgba(217, 155, 38, 0.38)' : 'rgba(217, 155, 38, 0.32)',
+        sliceHatch: isDark ? 'rgba(250, 204, 21, 0.78)' : 'rgba(146, 64, 14, 0.65)',
+        sliceStroke: isDark ? '#facc15' : '#92400e',
+        shadow: isDark ? 'rgba(0, 0, 0, 0.28)' : 'rgba(15, 23, 42, 0.08)'
       };
     }
 
-    /**
-     * Seamless 45-degree continuous diagonal hatch pattern (zero broken dashes).
-     */
     _makeHatchPattern(ctx, fillColor, lineColor) {
-      const size = 12;
+      const size = 11;
       const pCanvas = document.createElement('canvas');
       pCanvas.width = size;
       pCanvas.height = size;
@@ -141,7 +180,6 @@
       pCtx.strokeStyle = lineColor;
       pCtx.lineWidth = 1.3;
       pCtx.beginPath();
-      // Main diagonal + wrapped corners for seamless tiling
       pCtx.moveTo(-size, size);
       pCtx.lineTo(size, -size);
       pCtx.moveTo(0, size);
@@ -152,10 +190,7 @@
       return ctx.createPattern(pCanvas, 'repeat');
     }
 
-    /**
-     * Generate 2D cross-section profile points (y, z) in local units for radius r.
-     */
-    _crossSectionPoints(r, shape, segments = 96) {
+    _crossSectionPoints(r, shape, segments = 56) {
       const pts = [];
       if (shape === 'square') {
         const s = r * 0.84;
@@ -166,8 +201,7 @@
         return pts;
       }
       if (shape === 'triangle') {
-        // Centered equilateral triangle (fits neatly inside [-0.95r, +0.95r])
-        const R = r * 0.98;
+        const R = r * 0.96;
         const angles = [Math.PI / 2, Math.PI / 2 + (2 * Math.PI) / 3, Math.PI / 2 + (4 * Math.PI) / 3];
         for (let i = 0; i < 3; i++) {
           pts.push({ y: R * Math.cos(angles[i]), z: R * Math.sin(angles[i]) });
@@ -181,6 +215,14 @@
       return pts;
     }
 
+    /**
+     * True 3D projection of point (wx, wy, wz):
+     * - Rotates around Z by yaw, then around X by pitch
+     * - zCam > 0 is farther from camera; zCam < 0 is closer to camera
+     * - Orthographic: scale = 1
+     * - Perspective:  scale = fov / (fov + zCam) with fov = 3.45 (vivid visible difference!)
+     * - Blended smoothly via this._perspBlend in [0, 1]
+     */
     _project(wx, wy, wz, cx, cy, scale) {
       const { yaw, pitch } = this.camera;
       const cosY = Math.cos(yaw);
@@ -192,26 +234,22 @@
       const y1 = wx * sinY + wy * cosY;
       const z1 = wz;
 
-      const y2 = y1 * cosP - z1 * sinP;
-      const z2 = y1 * sinP + z1 * cosP;
+      // Positive zCam = deeper into screen (away from viewer)
+      const zCam = -(y1 * cosP - z1 * sinP);
+      const yScreen = y1 * sinP + z1 * cosP;
 
-      let persp = 1;
-      if (!this.options.parallelProjection) {
-        const camDist = 6.8;
-        persp = camDist / Math.max(1.8, camDist - y2);
-      }
+      const fov = 3.45;
+      const perspOnly = fov / Math.max(1.15, fov + zCam);
+      const projFactor = 1 + (perspOnly - 1) * this._perspBlend;
 
       return {
-        sx: cx + x1 * scale * persp,
-        sy: cy - z2 * scale * persp,
-        depth: y2
+        sx: cx + x1 * scale * projFactor,
+        sy: cy - yScreen * scale * projFactor,
+        zCam
       };
     }
 
-    /**
-     * Draw a smooth closed or open polyline with rounded joins.
-     */
-    _strokePath(ctx, pts2d, color, width, dash = [], closed = false) {
+    _drawPoly2D(ctx, pts2d, fillStyle, strokeStyle, lineWidth = 1.5, dash = []) {
       if (pts2d.length < 2) return;
       ctx.save();
       ctx.beginPath();
@@ -219,13 +257,19 @@
       for (let i = 1; i < pts2d.length; i++) {
         ctx.lineTo(pts2d[i].sx, pts2d[i].sy);
       }
-      if (closed) ctx.closePath();
+      ctx.closePath();
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      if (dash.length) ctx.setLineDash(dash);
-      ctx.stroke();
+      if (fillStyle) {
+        ctx.fillStyle = fillStyle;
+        ctx.fill();
+      }
+      if (strokeStyle) {
+        if (dash.length) ctx.setLineDash(dash);
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+      }
       ctx.restore();
     }
 
@@ -246,274 +290,125 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const colors = this._readThemeColors();
-      const { a, b, fn, maxS, shape } = this.analysis;
+      const { a, b, aLabel, bLabel, fn, maxS, shape } = this.analysis;
       const span = b - a;
       const midX = (a + b) / 2;
 
-      // Clear & paint opaque background
+      // 1. Background + subtle dot grid
       ctx.fillStyle = colors.bg;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle background dot grid
-      ctx.fillStyle = colors.isDark ? 'rgba(148, 163, 184, 0.08)' : 'rgba(100, 116, 139, 0.09)';
-      const gridStep = 28;
-      for (let gx = gridStep; gx < w; gx += gridStep) {
-        for (let gy = gridStep; gy < h; gy += gridStep) {
-          ctx.fillRect(gx, gy, 1.4, 1.4);
+      ctx.fillStyle = colors.isDark ? 'rgba(148, 163, 184, 0.08)' : 'rgba(100, 116, 139, 0.08)';
+      for (let gx = 28; gx < w; gx += 28) {
+        for (let gy = 28; gy < h; gy += 28) {
+          ctx.fillRect(gx, gy, 1.3, 1.3);
         }
       }
 
-      // World normalization & generous auto-framing (zero clipping on top/bottom/sides)
-      const worldLen = 2.85;
-      const maxR = 0.78;
+      // 2. World coordinates & projection helper
+      const worldLen = 2.75;
+      const maxR = 0.74;
       const toWorldX = (x) => ((x - midX) / span) * worldLen;
       const radiusAt = (x) => {
         const s = Math.max(0, fn(x));
         return maxS > 0 ? Math.sqrt(s / maxS) * maxR : 0;
       };
 
-      const scale = Math.min(w / 4.7, h / 3.35);
-      const cx = w * 0.49;
-      const cy = h * 0.54;
+      const scale = Math.min(w / 4.8, h / 3.45);
+      const cx = w * 0.50;
+      const cy = h * 0.52;
       const proj = (wx, wy, wz) => this._project(wx, wy, wz, cx, cy, scale);
 
-      const drawPoly = (pts3d, fillStyle, strokeStyle, lineWidth = 1.6, dash = []) => {
-        if (pts3d.length < 2) return;
-        ctx.save();
-        ctx.beginPath();
-        pts3d.forEach((p, idx) => {
-          const pp = proj(p.x, p.y, p.z);
-          if (idx === 0) ctx.moveTo(pp.sx, pp.sy);
-          else ctx.lineTo(pp.sx, pp.sy);
-        });
-        ctx.closePath();
-        ctx.lineJoin = 'round';
-        ctx.lineCap = 'round';
-        if (fillStyle) {
-          ctx.fillStyle = fillStyle;
-          ctx.fill();
+      // 3. Soft ambient drop shadow below solid
+      const shCenter = proj(0, 0, -maxR * 1.15);
+      ctx.save();
+      const shGrad = ctx.createRadialGradient(
+        shCenter.sx, shCenter.sy, scale * 0.15,
+        shCenter.sx, shCenter.sy, scale * 1.65
+      );
+      shGrad.addColorStop(0, colors.shadow);
+      shGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = shGrad;
+      ctx.beginPath();
+      ctx.ellipse(shCenter.sx, shCenter.sy, scale * 1.55, scale * 0.42, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Determine camera-facing direction along Ox:
+      // Compare zCam of a vs b -> smaller zCam is closer to viewer
+      const pEndA = proj(toWorldX(a), 0, 0);
+      const pEndB = proj(toWorldX(b), 0, 0);
+      const bIsCloser = pEndB.zCam < pEndA.zCam;
+
+      // Helper to render the translucent cutting plane + hatched cross-section at sliceX
+      const drawCuttingPlaneAndSlice = () => {
+        const sliceWX = toWorldX(this.sliceX);
+        const planeHalf = maxR * 1.16;
+        const plane2d = [
+          proj(sliceWX, -planeHalf, -planeHalf),
+          proj(sliceWX, planeHalf, -planeHalf),
+          proj(sliceWX, planeHalf, planeHalf),
+          proj(sliceWX, -planeHalf, planeHalf)
+        ];
+        this._drawPoly2D(ctx, plane2d, colors.planeFill, colors.planeStroke, 1.3);
+
+        const sliceR = radiusAt(this.sliceX);
+        if (sliceR > 0.008) {
+          const slice2d = this._crossSectionPoints(sliceR, shape, 72).map((pt) =>
+            proj(sliceWX, pt.y, pt.z)
+          );
+          const hatch = this._makeHatchPattern(ctx, colors.sliceFill, colors.sliceHatch);
+          this._drawPoly2D(ctx, slice2d, hatch, colors.sliceStroke, 2.3);
         }
-        if (strokeStyle) {
-          ctx.setLineDash(dash);
-          ctx.strokeStyle = strokeStyle;
-          ctx.lineWidth = lineWidth;
-          ctx.stroke();
-        }
-        ctx.restore();
       };
 
-      // 1. Subtle Ox axis line behind solid
-      const axisStartWX = toWorldX(a) - 0.52;
-      const axisEndWX = toWorldX(b) + 0.62;
+      // Helper to draw a single 3D slab (Riemann disk/prism) from x0 to x1 with radius r
+      const drawSlab = (x0, x1, r) => {
+        if (r < 0.01) return;
+        const wx0 = toWorldX(x0);
+        const wx1 = toWorldX(x1);
+        const segs = shape === 'circle' ? 48 : shape === 'square' ? 4 : 3;
+        const prof = this._crossSectionPoints(r, shape, segs);
+
+        const ring0 = prof.map((pt) => proj(wx0, pt.y, pt.z));
+        const ring1 = prof.map((pt) => proj(wx1, pt.y, pt.z));
+
+        // Build side quads and depth-sort them back-to-front
+        const quads = [];
+        for (let i = 0; i < segs; i++) {
+          const j = (i + 1) % segs;
+          const q = [ring0[i], ring0[j], ring1[j], ring1[i]];
+          const avgZ = (q[0].zCam + q[1].zCam + q[2].zCam + q[3].zCam) / 4;
+          // Simple top-down directional lighting based on average wz
+          const avgWz = (prof[i].z + prof[j].z) / 2;
+          quads.push({ q, avgZ, avgWz });
+        }
+        quads.sort((u, v) => v.avgZ - u.avgZ);
+
+        // Draw far cap first (subtle)
+        const nearRing = bIsCloser ? ring1 : ring0;
+        const farRing = bIsCloser ? ring0 : ring1;
+
+        this._drawPoly2D(ctx, farRing, null, colors.rimSoft, 0.9);
+
+        // Draw side quads back-to-front
+        for (let k = 0; k < quads.length; k++) {
+          const { q, avgWz } = quads[k];
+          const fill = avgWz >= 0 ? colors.slabLight : colors.slabDark;
+          this._drawPoly2D(ctx, q, fill, shape === 'circle' ? null : colors.rimSoft, 0.9);
+        }
+
+        // Draw near cap with crisp burgundy rim
+        this._drawPoly2D(ctx, nearRing, colors.capFill, colors.rimStroke, 1.55);
+      };
+
+      // 4. Draw Ox axis segment behind solid (farther end)
+      const axisStartWX = toWorldX(a) - 0.55;
+      const axisEndWX = toWorldX(b) + 0.65;
       const pAxisStart = proj(axisStartWX, 0, 0);
       const pAxisEnd = proj(axisEndWX, 0, 0);
 
-      ctx.save();
-      ctx.strokeStyle = colors.axis;
-      ctx.lineWidth = 1.5;
-      ctx.globalAlpha = 0.45;
-      ctx.beginPath();
-      ctx.moveTo(pAxisStart.sx, pAxisStart.sy);
-      ctx.lineTo(pAxisEnd.sx, pAxisEnd.sy);
-      ctx.stroke();
-      ctx.restore();
-
-      // 2. Cosine-clustered 140 slices along [a, b] for silky-smooth curved tips
-      const numSlices = 140;
-      const sliceXs = [];
-      for (let i = 0; i <= numSlices; i++) {
-        const u = 0.5 * (1 - Math.cos((Math.PI * i) / numSlices));
-        sliceXs.push(a + span * u);
-      }
-
-      // Compute exact analytical top/bottom silhouette angles for circular cross-sections
-      const { yaw, pitch } = this.camera;
-      const circleThetaTop = Math.atan2(Math.cos(pitch), Math.sin(pitch) * Math.cos(yaw));
-      const circleThetaBot = circleThetaTop + Math.PI;
-
-      const topEnv = [];
-      const botEnv = [];
-
-      if (shape === 'circle') {
-        for (let i = 0; i <= numSlices; i++) {
-          const x = sliceXs[i];
-          const wx = toWorldX(x);
-          const r = radiusAt(x);
-          topEnv.push(proj(wx, r * Math.cos(circleThetaTop), r * Math.sin(circleThetaTop)));
-          botEnv.push(proj(wx, r * Math.cos(circleThetaBot), r * Math.sin(circleThetaBot)));
-        }
-      } else {
-        // Polygon cross-section (square / triangle): track each vertex curve smoothly
-        const sampleMidProfile = this._crossSectionPoints(maxR, shape);
-        const vertCount = sampleMidProfile.length;
-        const vertexCurves = Array.from({ length: vertCount }, () => []);
-
-        for (let i = 0; i <= numSlices; i++) {
-          const x = sliceXs[i];
-          const wx = toWorldX(x);
-          const r = radiusAt(x);
-          const prof = this._crossSectionPoints(r, shape);
-          let bestTop = null;
-          let bestBot = null;
-          for (let v = 0; v < vertCount; v++) {
-            const pp = proj(wx, prof[v].y, prof[v].z);
-            vertexCurves[v].push(pp);
-            if (!bestTop || pp.sy < bestTop.sy) bestTop = pp;
-            if (!bestBot || pp.sy > bestBot.sy) bestBot = pp;
-          }
-          topEnv.push(bestTop);
-          botEnv.push(bestBot);
-        }
-
-        // Fill body gradient between top and bottom silhouette
-        const grad = ctx.createLinearGradient(0, cy - maxR * scale, 0, cy + maxR * scale);
-        grad.addColorStop(0, colors.solidTop);
-        grad.addColorStop(0.5, colors.solidMid);
-        grad.addColorStop(1, colors.solidBot);
-
-        ctx.save();
-        ctx.beginPath();
-        topEnv.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
-        for (let i = botEnv.length - 1; i >= 0; i--) {
-          ctx.lineTo(botEnv[i].sx, botEnv[i].sy);
-        }
-        ctx.closePath();
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.restore();
-
-        // Classify each longitudinal ridge: outermost top/bottom ridges are ALWAYS solid;
-        // interior ridges are dashed if behind the average depth, solid if in front.
-        const midIdx = Math.floor(numSlices / 2);
-        const midPts = vertexCurves.map((c) => c[midIdx]);
-        const minMidSy = Math.min(...midPts.map((p) => p.sy));
-        const maxMidSy = Math.max(...midPts.map((p) => p.sy));
-        const avgMidDepth = midPts.reduce((acc, p) => acc + p.depth, 0) / vertCount;
-
-        for (let v = 0; v < vertCount; v++) {
-          const mp = midPts[v];
-          const isOuterSilhouette = Math.abs(mp.sy - minMidSy) < 2 || Math.abs(mp.sy - maxMidSy) < 2;
-          const isHiddenBack = !isOuterSilhouette && mp.depth < avgMidDepth;
-          this._strokePath(
-            ctx,
-            vertexCurves[v],
-            isHiddenBack ? colors.solidBackStroke : colors.solidStroke,
-            isHiddenBack ? 1.45 : 2.15,
-            isHiddenBack ? [6, 4] : []
-          );
-        }
-      }
-
-      // For circular solid: fill gradient, draw subtle 3D ribs, and draw crisp analytical silhouette
-      if (shape === 'circle') {
-        const grad = ctx.createLinearGradient(0, cy - maxR * scale, 0, cy + maxR * scale);
-        grad.addColorStop(0, colors.solidTop);
-        grad.addColorStop(0.5, colors.solidMid);
-        grad.addColorStop(1, colors.solidBot);
-
-        ctx.save();
-        ctx.beginPath();
-        topEnv.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
-        for (let i = botEnv.length - 1; i >= 0; i--) {
-          ctx.lineTo(botEnv[i].sx, botEnv[i].sy);
-        }
-        ctx.closePath();
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.restore();
-
-        // Subtle interior latitude ellipses for clear 3D volume feel
-        [0.25, 0.5, 0.75].forEach((frac) => {
-          const rx = a + span * frac;
-          if (Math.abs(rx - this.sliceX) < span * 0.07) return;
-          const rr = radiusAt(rx);
-          if (rr < 0.06) return;
-          const rwx = toWorldX(rx);
-          const pts = this._crossSectionPoints(rr, 'circle', 64).map((pt) => proj(rwx, pt.y, pt.z));
-          this._strokePath(ctx, pts, colors.ribStroke, 1.0, [4, 4], true);
-        });
-
-        // Crisp smooth top & bottom silhouette curves
-        this._strokePath(ctx, topEnv, colors.solidStroke, 2.25);
-        this._strokePath(ctx, botEnv, colors.solidStroke, 2.25);
-      }
-
-      // Draw end caps at x = a and x = b with smooth front/back split
-      const drawEndCap = (xEnd) => {
-        const rEnd = radiusAt(xEnd);
-        if (rEnd < 0.015) return;
-        const wxEnd = toWorldX(xEnd);
-        const rawPts = this._crossSectionPoints(rEnd, shape, 96);
-        const pts3d = rawPts.map((pt) => ({ x: wxEnd, y: pt.y, z: pt.z }));
-        const projected = pts3d.map((p) => proj(p.x, p.y, p.z));
-
-        drawPoly(pts3d, colors.solidMid, null);
-
-        if (shape === 'circle') {
-          const avgDepth = projected.reduce((acc, p) => acc + p.depth, 0) / projected.length;
-          const frontArc = [];
-          const backArc = [];
-          // Group contiguous front/back segments cleanly
-          let curRun = [];
-          let curIsBack = projected[0].depth < avgDepth;
-          const runs = [];
-          for (let i = 0; i <= projected.length; i++) {
-            const p = projected[i % projected.length];
-            const isBack = p.depth < avgDepth;
-            if (isBack !== curIsBack && curRun.length > 0) {
-              curRun.push(p);
-              runs.push({ isBack: curIsBack, pts: curRun });
-              curRun = [p];
-              curIsBack = isBack;
-            } else {
-              curRun.push(p);
-            }
-          }
-          if (curRun.length > 1) runs.push({ isBack: curIsBack, pts: curRun });
-          runs.forEach((run) => {
-            this._strokePath(
-              ctx,
-              run.pts,
-              run.isBack ? colors.solidBackStroke : colors.solidStroke,
-              run.isBack ? 1.5 : 2.15,
-              run.isBack ? [5, 4] : []
-            );
-          });
-          void frontArc;
-          void backArc;
-        } else {
-          this._strokePath(ctx, projected, colors.solidStroke, 2.0, [], true);
-        }
-      };
-
-      drawEndCap(a);
-      drawEndCap(b);
-
-      // 3. Draw vertical translucent cutting plane at sliceX
-      const sliceWX = toWorldX(this.sliceX);
-      const planeHalf = maxR * 1.16;
-      const planeCorners = [
-        { x: sliceWX, y: -planeHalf, z: -planeHalf },
-        { x: sliceWX, y: planeHalf, z: -planeHalf },
-        { x: sliceWX, y: planeHalf, z: planeHalf },
-        { x: sliceWX, y: -planeHalf, z: planeHalf }
-      ];
-      drawPoly(planeCorners, colors.planeFill, colors.planeStroke, 1.35);
-
-      // 4. Draw smoothly hatched cross-section at sliceX
-      const sliceR = radiusAt(this.sliceX);
-      if (sliceR > 0.008) {
-        const slicePts = this._crossSectionPoints(sliceR, shape, 96).map((pt) => ({
-          x: sliceWX,
-          y: pt.y,
-          z: pt.z
-        }));
-        const hatch = this._makeHatchPattern(ctx, colors.sliceFill, colors.sliceHatch);
-        drawPoly(slicePts, hatch, colors.sliceStroke, 2.25);
-      }
-
-      // 5. Foreground Ox axis segments & arrowhead
-      const drawArrow = (from, to, color, width = 1.85) => {
+      const drawArrow = (from, to, color, width = 1.9) => {
         const angle = Math.atan2(to.sy - from.sy, to.sx - from.sx);
         const head = 9;
         ctx.save();
@@ -535,9 +430,158 @@
         ctx.restore();
       };
 
-      drawArrow(proj(toWorldX(b), 0, 0), pAxisEnd, colors.axis, 1.8);
-      this._strokePath(ctx, [pAxisStart, proj(toWorldX(a), 0, 0)], colors.axis, 1.7);
+      // Draw far outer axis ray BEFORE the solid
+      if (bIsCloser) {
+        this._drawPoly2D(ctx, [pAxisStart, pEndA], null, colors.axis, 1.8);
+      } else {
+        drawArrow(pEndB, pAxisEnd, colors.axis, 1.85);
+      }
 
+      // 5. Render 3D Solid (Z-sorted back-to-front with cutting plane inserted at exact depth!)
+      if (this.options.showSlices) {
+        const numSlabs = 16;
+        const dx = span / numSlabs;
+        const items = [];
+
+        for (let i = 0; i < numSlabs; i++) {
+          const x0 = a + i * dx;
+          const x1 = x0 + dx;
+          const xm = (x0 + x1) / 2;
+          const pMid = proj(toWorldX(xm), 0, 0);
+          items.push({
+            type: 'slab',
+            zCam: pMid.zCam,
+            x0,
+            x1,
+            r: radiusAt(xm)
+          });
+        }
+
+        // Insert active cutting plane at its exact 3D depth
+        const pSliceCenter = proj(toWorldX(this.sliceX), 0, 0);
+        items.push({
+          type: 'cut',
+          zCam: pSliceCenter.zCam - 0.001
+        });
+
+        // Painter's algorithm: farthest zCam first, nearest zCam last
+        items.sort((u, v) => v.zCam - u.zCam);
+
+        items.forEach((item) => {
+          if (item.type === 'slab') {
+            drawSlab(item.x0, item.x1, item.r);
+          } else {
+            drawCuttingPlaneAndSlice();
+          }
+        });
+      } else {
+        // Smooth continuous solid mode (120 cosine-clustered rings, Z-sorted)
+        const numRings = 120;
+        const xs = [];
+        for (let i = 0; i <= numRings; i++) {
+          const u = 0.5 * (1 - Math.cos((Math.PI * i) / numRings));
+          xs.push(a + span * u);
+        }
+
+        const sliceWX = toWorldX(this.sliceX);
+        const pSlice = proj(sliceWX, 0, 0);
+
+        const drawSmoothHalf = (startIdx, endIdx) => {
+          if (endIdx <= startIdx) return;
+          const topEnv = [];
+          const botEnv = [];
+          const segs = shape === 'circle' ? 64 : shape === 'square' ? 4 : 3;
+
+          for (let i = startIdx; i <= endIdx; i++) {
+            const x = xs[i];
+            const wx = toWorldX(x);
+            const r = radiusAt(x);
+            const prof = this._crossSectionPoints(r, shape, segs);
+            let minP = null;
+            let maxP = null;
+            for (let j = 0; j < prof.length; j++) {
+              const pp = proj(wx, prof[j].y, prof[j].z);
+              if (!minP || pp.sy < minP.sy) minP = pp;
+              if (!maxP || pp.sy > maxP.sy) maxP = pp;
+            }
+            if (minP) topEnv.push(minP);
+            if (maxP) botEnv.push(maxP);
+          }
+
+          const grad = ctx.createLinearGradient(0, cy - maxR * scale, 0, cy + maxR * scale);
+          grad.addColorStop(0, colors.slabLight);
+          grad.addColorStop(0.55, colors.capFill);
+          grad.addColorStop(1, colors.slabDark);
+
+          ctx.save();
+          ctx.beginPath();
+          topEnv.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
+          for (let i = botEnv.length - 1; i >= 0; i--) ctx.lineTo(botEnv[i].sx, botEnv[i].sy);
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.restore();
+
+          // Outline
+          ctx.save();
+          ctx.strokeStyle = colors.rimStroke;
+          ctx.lineWidth = 2.1;
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          topEnv.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
+          ctx.stroke();
+          ctx.beginPath();
+          botEnv.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
+          ctx.stroke();
+          ctx.restore();
+        };
+
+        // Find split index near sliceX
+        let splitIdx = xs.findIndex((v) => v >= this.sliceX);
+        if (splitIdx < 0) splitIdx = numRings;
+
+        const drawEndCapSmooth = (xEnd) => {
+          const r = radiusAt(xEnd);
+          if (r < 0.012) return;
+          const pts2d = this._crossSectionPoints(r, shape, 72).map((pt) => proj(toWorldX(xEnd), pt.y, pt.z));
+          this._drawPoly2D(ctx, pts2d, colors.capFill, colors.rimStroke, 1.85);
+        };
+
+        if (bIsCloser) {
+          drawEndCapSmooth(a);
+          drawSmoothHalf(0, splitIdx);
+          drawCuttingPlaneAndSlice();
+          drawSmoothHalf(splitIdx, numRings);
+          drawEndCapSmooth(b);
+        } else {
+          drawEndCapSmooth(b);
+          drawSmoothHalf(splitIdx, numRings);
+          drawCuttingPlaneAndSlice();
+          drawSmoothHalf(0, splitIdx);
+          drawEndCapSmooth(a);
+        }
+        void pSlice;
+      }
+
+      // 6. Dashed interior Ox axis + solid near outer Ox ray + arrowhead
+      ctx.save();
+      ctx.strokeStyle = colors.axis;
+      ctx.lineWidth = 1.5;
+      ctx.globalAlpha = 0.72;
+      ctx.setLineDash([6, 5]);
+      ctx.beginPath();
+      ctx.moveTo(pEndA.sx, pEndA.sy);
+      ctx.lineTo(pEndB.sx, pEndB.sy);
+      ctx.stroke();
+      ctx.restore();
+
+      if (bIsCloser) {
+        drawArrow(pEndB, pAxisEnd, colors.axis, 1.85);
+      } else {
+        this._drawPoly2D(ctx, [pAxisStart, pEndA], null, colors.axis, 1.8);
+      }
+
+      // Key dots on Ox
       const drawAxisDot = (xVal, color, radius = 4) => {
         const pp = proj(toWorldX(xVal), 0, 0);
         ctx.save();
@@ -558,7 +602,7 @@
       const hasOriginInside = a < 0 && b > 0;
       const dotO = hasOriginInside ? drawAxisDot(0, colors.axis, 3.5) : null;
 
-      // 6. On-canvas labels (respecting showLabels & fontScale %)
+      // 7. Upright projected labels (never flipped when rotating!)
       if (this.options.showLabels) {
         const fs = (base) => Math.round((base * this.options.fontScale) / 100);
 
@@ -590,26 +634,28 @@
           ctx.restore();
         };
 
+        // Axis arrow label x (offset slightly along arrow direction)
+        const axAngle = Math.atan2(pAxisEnd.sy - pEndB.sy, pAxisEnd.sx - pEndB.sx);
         ctx.save();
         ctx.font = `italic 700 ${fs(15)}px Georgia, "Times New Roman", serif`;
         ctx.fillStyle = colors.axis;
-        ctx.textAlign = 'left';
+        ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('x', pAxisEnd.sx + 7, pAxisEnd.sy + 1);
+        ctx.fillText('x', pAxisEnd.sx + Math.cos(axAngle) * 14, pAxisEnd.sy + Math.sin(axAngle) * 14);
         ctx.restore();
 
-        const labelA = Math.abs(a) < 1e-9 ? 'O' : formatCleanViNum(a);
-        drawPill(labelA, dotA.sx, dotA.sy + 20, {
+        const lblA = Math.abs(a) < 1e-9 ? 'O' : aLabel;
+        drawPill(lblA, dotA.sx, dotA.sy + 20, {
           size: 12.5,
-          italic: labelA === 'O',
+          italic: lblA === 'O',
           color: colors.axis,
           border: colors.planeStroke
         });
 
-        const labelB = Math.abs(b) < 1e-9 ? 'O' : formatCleanViNum(b);
-        drawPill(labelB, dotB.sx, dotB.sy + 20, {
+        const lblB = Math.abs(b) < 1e-9 ? 'O' : bLabel;
+        drawPill(lblB, dotB.sx, dotB.sy + 20, {
           size: 12.5,
-          italic: labelB === 'O',
+          italic: lblB === 'O',
           color: colors.axis,
           border: colors.planeStroke
         });
@@ -629,15 +675,17 @@
           Math.abs(dotX.sx - dotB.sx) < 46 ||
           (dotO && Math.abs(dotX.sx - dotO.sx) < 46);
         const xLabelY = dotX.sy + (nearEnd ? 46 : 24);
-        drawPill(`x = ${formatViNum(this.sliceX, 2)}`, dotX.sx, xLabelY, {
+        drawPill(`x ≈ ${formatViNum(this.sliceX, 2)}`, dotX.sx, xLabelY, {
           size: 12.5,
           color: colors.sliceStroke,
           bg: colors.isDark ? '#1e2430' : '#fffbeb',
           border: colors.sliceStroke
         });
 
-        const topPlanePt = proj(sliceWX, 0, Math.max(sliceR, 0.30) + 0.28);
-        drawPill(`S(x) = ${formatViNum(sVal, 2)}`, topPlanePt.sx, topPlanePt.sy - 10, {
+        const sliceWX = toWorldX(this.sliceX);
+        const sliceR = radiusAt(this.sliceX);
+        const topSlicePt = proj(sliceWX, 0, Math.max(sliceR, 0.30) + 0.32);
+        drawPill(`S(x) ≈ ${formatViNum(sVal, 2)}`, topSlicePt.sx, topSlicePt.sy - 10, {
           size: 13,
           color: colors.brand,
           bg: colors.labelBg,

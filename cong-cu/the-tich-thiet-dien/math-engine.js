@@ -1,10 +1,10 @@
 /**
  * math-engine.js
  * Pure frontend math engine for "Thể tích vật thể khi biết diện tích thiết diện S(x)":
+ * - Supports symbolic bounds like pi, pi/2, 2*pi, sqrt(2), e, fractions, and decimals
+ * - 6 curated textbook presets including sqrt(x) + 1 and sin(x) + 1 on [0; pi]
  * - Safe expression parser & evaluator for S(x)
- * - Exact polynomial antiderivative + fraction formatting (when S(x) is polynomial)
- * - High-precision composite Simpson integration fallback for general S(x)
- * - Automatic LaTeX formatting for S(x), V = \int_a^b S(x) dx, and final answer
+ * - High-precision Simpson integration + exact rational / (p + q*pi) recognition
  */
 (function (global) {
   'use strict';
@@ -12,43 +12,63 @@
   const PRESETS = {
     linear_cone: {
       id: 'linear_cone',
-      name: '1. S(x) = 6 - 2x trên [0; 3] (Mặc định)',
+      name: '1. S(x) = 6 - 2x trên đoạn [0; 3]',
       expr: '6 - 2*x',
       latexExpr: '6 - 2x',
-      a: 0,
-      b: 3,
+      aExpr: '0',
+      bExpr: '3',
       shape: 'circle',
       defaultX: 1.86
     },
-    square_parabola: {
-      id: 'square_parabola',
-      name: '2. S(x) = x² trên [0; 2] (Thiết diện hình vuông)',
+    cubic_poly: {
+      id: 'cubic_poly',
+      name: '2. S(x) = 3x² + 1 trên đoạn [0; 2]',
+      expr: '3*x^2 + 1',
+      latexExpr: '3x^2 + 1',
+      aExpr: '0',
+      bExpr: '2',
+      shape: 'circle',
+      defaultX: 1.25
+    },
+    parabola_arch: {
+      id: 'parabola_arch',
+      name: '3. S(x) = 4x - x² trên đoạn [0; 4]',
+      expr: '4*x - x^2',
+      latexExpr: '4x - x^2',
+      aExpr: '0',
+      bExpr: '4',
+      shape: 'circle',
+      defaultX: 2.25
+    },
+    sqrt_curve: {
+      id: 'sqrt_curve',
+      name: '4. S(x) = √x + 1 trên đoạn [0; 4]',
+      expr: 'sqrt(x) + 1',
+      latexExpr: '\\sqrt{x} + 1',
+      aExpr: '0',
+      bExpr: '4',
+      shape: 'circle',
+      defaultX: 2.10
+    },
+    sin_wave: {
+      id: 'sin_wave',
+      name: '5. S(x) = sin x + 1 trên đoạn [0; π]',
+      expr: 'sin(x) + 1',
+      latexExpr: '\\sin x + 1',
+      aExpr: '0',
+      bExpr: 'pi',
+      shape: 'circle',
+      defaultX: 1.95
+    },
+    square_slice: {
+      id: 'square_slice',
+      name: '6. S(x) = x² trên [0; 2] (Thiết diện hình vuông)',
       expr: 'x^2',
       latexExpr: 'x^2',
-      a: 0,
-      b: 2,
+      aExpr: '0',
+      bExpr: '2',
       shape: 'square',
       defaultX: 1.35
-    },
-    triangle_arch: {
-      id: 'triangle_arch',
-      name: '3. S(x) = 4 - x² trên [-2; 2] (Tam giác đều)',
-      expr: '4 - x^2',
-      latexExpr: '4 - x^2',
-      a: -2,
-      b: 2,
-      shape: 'triangle',
-      defaultX: 0.65
-    },
-    circle_frustum: {
-      id: 'circle_frustum',
-      name: '4. S(x) = 2x + 1 trên [1; 3] (Thiết diện hình tròn)',
-      expr: '2*x + 1',
-      latexExpr: '2x + 1',
-      a: 1,
-      b: 3,
-      shape: 'circle',
-      defaultX: 2.15
     }
   };
 
@@ -81,17 +101,14 @@
     return x || 1;
   }
 
-  /**
-   * Try converting a floating-point volume into an exact simple rational p/q (denom <= 60).
-   */
   function toNiceFraction(val) {
     if (!Number.isFinite(val)) return null;
-    if (Math.abs(val - Math.round(val)) < 1e-7) {
+    if (Math.abs(val - Math.round(val)) < 1e-6) {
       return { num: Math.round(val), den: 1 };
     }
     for (let den = 2; den <= 60; den++) {
       const num = Math.round(val * den);
-      if (Math.abs(val - num / den) < 1e-7) {
+      if (Math.abs(val - num / den) < 1e-6) {
         const g = gcd(num, den);
         return { num: num / g, den: den / g };
       }
@@ -100,27 +117,119 @@
   }
 
   /**
-   * Convert a user math expression string into clean LaTeX for display.
+   * Recognize clean exact forms like p/q, k*pi/q, or a + b*pi.
+   */
+  function recognizeExactVolume(val) {
+    const frac = toNiceFraction(val);
+    if (frac) {
+      if (frac.den === 1) return { latex: String(frac.num), isExactInt: true };
+      return { latex: `\\dfrac{${frac.num}}{${frac.den}}`, isExactInt: false };
+    }
+
+    // Check pure multiple of pi: (p/q) * pi
+    const piFrac = toNiceFraction(val / Math.PI);
+    if (piFrac && Math.abs(piFrac.num) <= 40 && piFrac.den <= 12) {
+      if (piFrac.den === 1) {
+        const coeff = piFrac.num === 1 ? '' : piFrac.num === -1 ? '-' : String(piFrac.num);
+        return { latex: `${coeff}\\pi`, isExactInt: false };
+      }
+      const numStr = piFrac.num === 1 ? '\\pi' : `${piFrac.num}\\pi`;
+      return { latex: `\\dfrac{${numStr}}{${piFrac.den}}`, isExactInt: false };
+    }
+
+    // Check simple linear combination: c + m*pi (e.g. 2 + pi)
+    for (let m = -6; m <= 6; m++) {
+      if (m === 0) continue;
+      const rem = val - m * Math.PI;
+      const remFrac = toNiceFraction(rem);
+      if (remFrac && Math.abs(remFrac.num) <= 30 && remFrac.den <= 6) {
+        const cStr = remFrac.den === 1 ? String(remFrac.num) : `\\dfrac{${remFrac.num}}{${remFrac.den}}`;
+        const absM = Math.abs(m) === 1 ? '' : String(Math.abs(m));
+        const sign = m > 0 ? '+' : '-';
+        if (remFrac.num === 0) return { latex: `${m < 0 ? '-' : ''}${absM}\\pi`, isExactInt: false };
+        return { latex: `${cStr} ${sign} ${absM}\\pi`, isExactInt: false };
+      }
+    }
+
+    return null;
+  }
+
+  /**
+   * Convert a user math expression string into clean LaTeX.
    */
   function exprToLatex(rawExpr) {
     let s = String(rawExpr || '').trim();
     if (!s) return 'S(x)';
+    s = s.replace(/π/g, 'pi').replace(/√\s*\(([^()]+)\)/g, 'sqrt($1)').replace(/√\s*([a-zA-Z0-9]+)/g, 'sqrt($1)');
     s = s.replace(/,/g, '.');
-    // Convert sqrt(...) -> \sqrt{...}
     s = s.replace(/\bsqrt\s*\(([^()]+)\)/gi, '\\sqrt{$1}');
-    // Convert pi -> \pi
     s = s.replace(/\bpi\b/gi, '\\pi');
-    // Convert trig/exp/ln functions
+    s = s.replace(/\b(sin|cos|tan|ln|log|exp)\s*\(\s*x\s*\)/gi, '\\$1 x');
     s = s.replace(/\b(sin|cos|tan|ln|log|exp)\b/gi, '\\$1');
-    // Remove * before x, (, \, or letters: 2*x -> 2x
     s = s.replace(/(\d|\))\s*\*\s*(?=[a-zA-Z\\(])/g, '$1');
     s = s.replace(/\*/g, ' \\cdot ');
-    // Wrap exponents with >1 char: x^12 -> x^{12}
     s = s.replace(/\^(\([^)]+\)|-?\d+(\.\d+)?)/g, (_, exp) => {
       const inner = exp.startsWith('(') && exp.endsWith(')') ? exp.slice(1, -1) : exp;
       return `^{${inner}}`;
     });
     return s;
+  }
+
+  /**
+   * Parse a symbolic bound input like "0", "3", "pi", "π", "pi/2", "2*pi", "sqrt(2)", "-1.5".
+   * Returns { value, latex, label } where label is nice Unicode for canvas display (e.g. "π", "π/2").
+   */
+  function parseBoundInput(raw) {
+    if (raw === undefined || raw === null) {
+      throw new Error('Cận tích phân không được để trống.');
+    }
+    const orig = String(raw).trim();
+    if (!orig) throw new Error('Cận tích phân không được để trống.');
+
+    // Normalize π and √
+    let norm = orig
+      .replace(/π/g, 'pi')
+      .replace(/√\s*\(([^()]+)\)/g, 'sqrt($1)')
+      .replace(/√\s*([0-9.]+)/g, 'sqrt($1)')
+      .replace(/,/g, '.');
+
+    if (!/^[0-9a-zA-Z+\-*/^().\s]+$/.test(norm)) {
+      throw new Error(`Cận "${orig}" chứa ký tự không hợp lệ.`);
+    }
+
+    const fn = compileExpression(norm);
+    const val = fn(0);
+    if (!Number.isFinite(val)) {
+      throw new Error(`Không thể tính giá trị số của cận "${orig}".`);
+    }
+
+    // Build nice LaTeX and short canvas Unicode label
+    const compact = norm.replace(/\s+/g, '');
+    let latex;
+    let label;
+
+    const fracMatch = compact.match(/^(-?)(\d*)\*?pi\/(\d+)$/i);
+    const mulPiMatch = compact.match(/^(-?)(\d*)\*?pi$/i);
+    if (fracMatch) {
+      const sign = fracMatch[1];
+      const coeff = fracMatch[2] === '' || fracMatch[2] === '1' ? '' : fracMatch[2];
+      const den = fracMatch[3];
+      latex = `${sign}\\dfrac{${coeff}\\pi}{${den}}`;
+      label = `${sign}${coeff}π/${den}`;
+    } else if (mulPiMatch) {
+      const sign = mulPiMatch[1];
+      const coeff = mulPiMatch[2] === '' || mulPiMatch[2] === '1' ? '' : mulPiMatch[2];
+      latex = `${sign}${coeff}\\pi`;
+      label = `${sign}${coeff}π`;
+    } else if (/^-?\d+(\.\d+)?$/.test(compact)) {
+      latex = formatCleanNum(val);
+      label = formatCleanViNum(val);
+    } else {
+      latex = exprToLatex(norm);
+      label = orig.replace(/\bpi\b/gi, 'π');
+    }
+
+    return { value: val, latex, label, raw: orig };
   }
 
   /**
@@ -131,15 +240,20 @@
       throw new Error('Biểu thức S(x) không được để trống.');
     }
 
-    let expr = rawExpr.trim();
+    let expr = rawExpr
+      .trim()
+      .replace(/π/g, 'pi')
+      .replace(/√\s*\(([^()]+)\)/g, 'sqrt($1)')
+      .replace(/√\s*([a-zA-Z0-9]+)/g, 'sqrt($1)');
+
     if (!/^[0-9a-zA-Z+\-*/^().,\s]+$/.test(expr)) {
-      throw new Error('Biểu thức S(x) chứa ký tự không hợp lệ.');
+      throw new Error('Biểu thức chứa ký tự không hợp lệ.');
     }
 
     expr = expr.replace(/,/g, '.');
     expr = expr.replace(/\^/g, '**');
 
-    // Implicit multiplication
+    // Implicit multiplication: 2x -> 2*x, 2pi -> 2*pi, (x+1)(x-2) -> (x+1)*(x-2)
     expr = expr.replace(/(\d)\s*(?=[a-zA-Z(])/g, '$1*');
     expr = expr.replace(/\)\s*(?=[0-9a-zA-Z(])/g, ')*');
     expr = expr.replace(/\bx\s*(?=\()/g, 'x*');
@@ -173,7 +287,7 @@
         throw new Error('Biểu thức không trả về giá trị số.');
       }
     } catch (_) {
-      throw new Error('Cú pháp biểu thức S(x) không hợp lệ. Vui lòng kiểm tra lại.');
+      throw new Error('Cú pháp biểu thức không hợp lệ. Vui lòng kiểm tra lại.');
     }
 
     return function safeFn(x) {
@@ -186,10 +300,7 @@
     };
   }
 
-  /**
-   * Composite Simpson's rule for accurate numerical integration of S(x) on [a, b].
-   */
-  function integrateSimpson(fn, a, b, n = 400) {
+  function integrateSimpson(fn, a, b, n = 600) {
     const steps = n % 2 === 0 ? n : n + 1;
     const h = (b - a) / steps;
     let sum = fn(a) + fn(b);
@@ -202,19 +313,18 @@
     return (sum * h) / 3;
   }
 
-  /**
-   * Analyze the volume problem: validate S(x) >= 0 on [a, b], compute V, maxS, and LaTeX steps.
-   */
   function analyzeProblem(config) {
-    const a = Number(config.a);
-    const b = Number(config.b);
+    const aParsed = parseBoundInput(config.aExpr !== undefined ? config.aExpr : config.a);
+    const bParsed = parseBoundInput(config.bExpr !== undefined ? config.bExpr : config.b);
+    const a = aParsed.value;
+    const b = bParsed.value;
+
     if (!Number.isFinite(a) || !Number.isFinite(b) || a >= b) {
       throw new Error('Cận tích phân không hợp lệ: cần thỏa mãn a < b.');
     }
 
     const fn = compileExpression(config.expr);
 
-    // Sample S(x) on [a, b] to check finiteness, non-negativity, and maxS
     let maxS = 0;
     let minS = Infinity;
     const samples = 240;
@@ -240,37 +350,39 @@
       throw new Error('Không thể tính tích phân trên đoạn [a; b].');
     }
 
-    const aL = formatCleanNum(a);
-    const bL = formatCleanNum(b);
+    const aL = aParsed.latex;
+    const bL = bParsed.latex;
     const exprLatex = config.latexExpr || exprToLatex(config.expr);
-
-    // Wrap multi-term expressions in parentheses inside integral
     const needsParens = /[+-]/.test(exprLatex.replace(/^[-+]/, ''));
     const integrandLatex = needsParens ? `\\left(${exprLatex}\\right)` : exprLatex;
 
-    const frac = toNiceFraction(volume);
-    let exactLatex;
+    const exact = recognizeExactVolume(volume);
+    let substitutedLatex;
     let answerLatex;
 
-    if (frac && frac.den === 1) {
-      exactLatex = String(frac.num);
-      answerLatex = `V = ${exactLatex}`;
-    } else if (frac && frac.den > 1) {
-      exactLatex = `\\dfrac{${frac.num}}{${frac.den}}`;
-      answerLatex = `V = ${exactLatex} \\approx ${formatViNum(volume, 2)}`;
+    if (exact && exact.isExactInt) {
+      substitutedLatex = `V = \\int_{${aL}}^{${bL}} ${integrandLatex}\\,dx = ${exact.latex}`;
+      answerLatex = `V = ${exact.latex}`;
+    } else if (exact) {
+      substitutedLatex = `V = \\int_{${aL}}^{${bL}} ${integrandLatex}\\,dx = ${exact.latex}`;
+      answerLatex = `V = ${exact.latex} \\approx ${formatViNum(volume, 2)}`;
     } else {
-      exactLatex = formatViNum(volume, 3);
-      answerLatex = `V \\approx ${exactLatex}`;
+      const approx = formatViNum(volume, 3);
+      substitutedLatex = `V = \\int_{${aL}}^{${bL}} ${integrandLatex}\\,dx \\approx ${approx}`;
+      answerLatex = `V \\approx ${approx}`;
     }
 
     const generalLatex = `V = \\int_{${aL}}^{${bL}} S(x)\\,dx`;
-    const substitutedLatex = `V = \\int_{${aL}}^{${bL}} ${integrandLatex}\\,dx = ${frac ? exactLatex : `\\approx ${exactLatex}`}`;
 
     return {
-      config: { ...config, a, b },
+      config: { ...config, aExpr: aParsed.raw, bExpr: bParsed.raw, a, b },
       fn,
       a,
       b,
+      aLatex: aL,
+      bLatex: bL,
+      aLabel: aParsed.label,
+      bLabel: bParsed.label,
       maxS,
       volume,
       shape: config.shape || 'circle',
@@ -287,6 +399,7 @@
     formatCleanNum,
     formatCleanViNum,
     exprToLatex,
+    parseBoundInput,
     compileExpression,
     analyzeProblem
   };

@@ -54,6 +54,7 @@
     optFontScale: document.getElementById('opt-font-scale'),
     lblFontScale: document.getElementById('lbl-font-scale'),
     optParallel: document.getElementById('opt-parallel'),
+    optShowSlices: document.getElementById('opt-show-slices'),
     btnResetSettings: document.getElementById('btn-reset-settings'),
 
     annotationCanvas: document.getElementById('annotation-canvas'),
@@ -112,17 +113,15 @@
   }
 
   function renderStepsContent() {
-    const { a, b, exprLatex, generalLatex, substitutedLatex, answerLatex } = state.analysis;
-    const aL = formatCleanNum(a);
-    const bL = formatCleanNum(b);
+    const { aLatex, bLatex, exprLatex, generalLatex, substitutedLatex, answerLatex } = state.analysis;
 
-    dom.problemBoundsTag.innerHTML = renderMath(`x \\in [${aL};\\,${bL}]`, false);
+    dom.problemBoundsTag.innerHTML = renderMath(`x \\in [${aLatex};\\,${bLatex}]`, false);
 
     dom.contentStep0.innerHTML = `
       <p>
-        Một vật thể nằm giữa hai mặt phẳng ${renderMath(`x = ${aL}`)} và ${renderMath(`x = ${bL}`)}.
+        Một vật thể nằm giữa hai mặt phẳng ${renderMath(`x = ${aLatex}`)} và ${renderMath(`x = ${bLatex}`)}.
         Mặt phẳng vuông góc với trục ${renderMath('Ox')} tại điểm có hoành độ ${renderMath('x')}
-        (${renderMath(`${aL} \\le x \\le ${bL}`)}) cắt vật thể theo thiết diện có diện tích
+        (${renderMath(`${aLatex} \\le x \\le ${bLatex}`)}) cắt vật thể theo thiết diện có diện tích
         ${renderMath(`S(x) = ${exprLatex}`)}. Tính thể tích của vật thể.
       </p>
     `;
@@ -195,8 +194,8 @@
   // =========================================================================
   function openEditModal() {
     dom.inputExpr.value = state.config.expr;
-    dom.inputA.value = state.config.a;
-    dom.inputB.value = state.config.b;
+    dom.inputA.value = state.config.aExpr !== undefined ? state.config.aExpr : state.config.a;
+    dom.inputB.value = state.config.bExpr !== undefined ? state.config.bExpr : state.config.b;
     const shapeRadio = dom.editForm.querySelector(`input[name="shape"][value="${state.config.shape || 'circle'}"]`);
     if (shapeRadio) shapeRadio.checked = true;
     dom.modalError.hidden = true;
@@ -213,8 +212,8 @@
     dom.modalError.hidden = true;
     try {
       const expr = dom.inputExpr.value.trim();
-      const a = Number(dom.inputA.value);
-      const b = Number(dom.inputB.value);
+      const aExpr = dom.inputA.value.trim();
+      const bExpr = dom.inputB.value.trim();
       const shapeEl = dom.editForm.querySelector('input[name="shape"]:checked');
       const shape = shapeEl ? shapeEl.value : 'circle';
 
@@ -222,13 +221,16 @@
         id: 'custom',
         expr,
         latexExpr: null,
-        a,
-        b,
-        shape,
-        defaultX: a + (b - a) * 0.6
+        aExpr,
+        bExpr,
+        shape
       };
 
-      analyzeProblem(nextConfig);
+      const checked = analyzeProblem(nextConfig);
+      nextConfig.a = checked.a;
+      nextConfig.b = checked.b;
+      nextConfig.defaultX = checked.a + (checked.b - checked.a) * 0.6;
+
       state.config = nextConfig;
       state.presetId = 'custom';
       dom.presetSelect.value = 'custom';
@@ -422,6 +424,7 @@
     dom.optFontScale.value = String(scene.options.fontScale);
     dom.lblFontScale.textContent = `${scene.options.fontScale}%`;
     dom.optParallel.checked = scene.options.parallelProjection;
+    dom.optShowSlices.checked = scene.options.showSlices;
   }
 
   function bindEvents() {
@@ -550,6 +553,9 @@
     });
     dom.optParallel.addEventListener('change', () => {
       scene.setOptions({ parallelProjection: dom.optParallel.checked });
+    });
+    dom.optShowSlices.addEventListener('change', () => {
+      scene.setOptions({ showSlices: dom.optShowSlices.checked });
     });
     dom.btnResetSettings.addEventListener('click', () => {
       scene.resetOptions();
