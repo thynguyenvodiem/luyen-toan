@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viết công thức diện tích hình vẽ với trục hoành</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Toolbar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button id="btn-back" class="btn-back" type="button" title="Quay lại danh sách công cụ">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Công cụ</span>
+        </button>
+
+        <div class="topbar-divider" aria-hidden="true"></div>
+
+        <h1 class="app-title" title="Viết công thức diện tích hình vẽ với trục hoành">
+          Viết công thức diện tích hình vẽ với trục hoành
+        </h1>
+      </div>
+
+      <div class="topbar-center">
+        <div class="preset-select-wrap">
+          <label for="preset-select" class="sr-only">Chọn dạng bài mẫu</label>
+          <select id="preset-select" class="preset-select" aria-label="Chọn dạng bài mẫu">
+            <option value="above">1. Phần tô nằm trên trục hoành</option>
+            <option value="below">2. Phần tô nằm dưới trục hoành</option>
+            <option value="one-cross">3. Đồ thị cắt trục hoành một lần</option>
+            <option value="two-cross">4. Đồ thị cắt trục hoành hai lần</option>
+            <option value="custom" hidden>Tùy chỉnh số liệu</option>
+          </select>
+          <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+
+        <button id="btn-edit-data" class="btn-toolbar btn-edit" type="button" title="Chỉnh sửa cận, nghiệm và hàm số">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span>Sửa số liệu</span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-draw" class="btn-icon-tool" type="button" title="Bút vẽ / ghi chú trên màn hình" aria-pressed="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+            <path d="m15 5 4 4"></path>
+          </svg>
+        </button>
+
+        <button id="btn-present" class="btn-toolbar" type="button" title="Chế độ trình chiếu toàn màn hình" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
+            <path d="M21 8V5a2 2 0 0 0-2-2h-3"></path>
+            <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
+            <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>
+          </svg>
+          <span>Chiếu</span>
+        </button>
+
+        <button id="btn-split" class="btn-toolbar is-active" type="button" title="Bật/tắt chế độ chia hai màn hình" aria-pressed="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="10" y1="3" x2="10" y2="21"></line>
+          </svg>
+          <span>Hai màn</span>
+        </button>
+
+        <button id="btn-share" class="btn-toolbar" type="button" title="Sao chép liên kết chia sẻ bài toán này">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>Chia sẻ</span>
+        </button>
+
+        <button id="btn-export" class="btn-toolbar" type="button" title="Lưu hình đồ thị ra ảnh PNG">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Lưu ảnh</span>
+        </button>
+
+        <button id="btn-theme" class="btn-icon-tool" type="button" title="Chuyển chế độ sáng / tối" aria-label="Chuyển chế độ sáng tối">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- Left Column: Problem & Steps -->
+      <section class="left-panel" id="left-panel" aria-label="Đề bài và hướng dẫn từng bước">
+        <div class="steps-scroll" id="steps-scroll">
+          <!-- Step 0: Đề -->
+          <article class="step-card" id="card-step-0" data-step="0">
+            <div class="step-badge-row">
+              <span class="step-pill step-pill-de">Đề.</span>
+              <span class="step-hint-tag" id="problem-bounds-tag"></span>
+            </div>
+            <div class="step-body" id="content-step-0"></div>
+          </article>
+
+          <!-- Step 1: Đọc hình -->
+          <article class="step-card is-hidden" id="card-step-1" data-step="1">
+            <div class="step-badge-row">
+              <span class="step-pill">1. Đọc hình</span>
+            </div>
+            <div class="step-body" id="content-step-1"></div>
+          </article>
+
+          <!-- Step 2: Công thức -->
+          <article class="step-card is-hidden" id="card-step-2" data-step="2">
+            <div class="step-badge-row">
+              <span class="step-pill">2. Công thức</span>
+            </div>
+            <div class="step-body" id="content-step-2"></div>
+          </article>
+        </div>
+
+        <!-- Bottom Step Navigation -->
+        <nav class="step-nav" aria-label="Điều hướng các bước giải">
+          <button id="btn-prev-step" class="step-nav-arrow" type="button" title="Bước trước (Phím ←)" aria-label="Bước trước">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="step-nav-pills" role="tablist" aria-label="Chọn nhanh bước">
+            <button class="step-num-btn is-active" type="button" data-goto="0" role="tab" aria-selected="true">Đề</button>
+            <button class="step-num-btn" type="button" data-goto="1" role="tab" aria-selected="false">1</button>
+            <button class="step-num-btn" type="button" data-goto="2" role="tab" aria-selected="false">2</button>
+          </div>
+
+          <button id="btn-next-step" class="step-nav-next" type="button" title="Bước tiếp theo (Phím →)" aria-label="Bước tiếp theo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </nav>
+      </section>
+
+      <!-- Right Column: SVG Coordinate System -->
+      <section class="right-panel" id="right-panel" aria-label="Đồ thị hàm số và miền diện tích">
+        <div class="graph-stage" id="graph-stage">
+          <svg id="graph-svg" class="graph-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị hàm số y = f(x) trên hệ trục tọa độ Oxy"></svg>
+
+          <!-- Legend pill synced with step -->
+          <div class="graph-legend" id="graph-legend" aria-live="polite"></div>
+
+          <!-- Top-right floating controls -->
+          <div class="graph-controls">
+            <div class="popover-anchor">
+              <button id="btn-graph-settings" class="graph-ctrl-btn" type="button" title="Cài đặt hiển thị đồ thị" aria-expanded="false" aria-controls="graph-settings-popover">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </button>
+
+              <div id="graph-settings-popover" class="settings-popover" hidden>
+                <div class="popover-title">Hiển thị đồ thị</div>
+                <label class="toggle-row">
+                  <input type="checkbox" id="opt-grid" checked />
+                  <span>Lưới ô vuông</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="opt-ticks" checked />
+                  <span>Số chia trên trục</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="opt-labels" checked />
+                  <span>Nhãn y = f(x) và cận</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="opt-signs" checked />
+                  <span>Ký hiệu dấu (+ / −) ở bước 1–2</span>
+                </label>
+              </div>
+            </div>
+
+            <button id="btn-graph-home" class="graph-ctrl-btn" type="button" title="Đưa khung nhìn về mặc định (Home)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Freehand Annotation Overlay -->
+      <canvas id="annotation-canvas" class="annotation-canvas" aria-hidden="true"></canvas>
+
+      <!-- Floating Drawing Toolbar -->
+      <div id="draw-toolbar" class="draw-toolbar" hidden role="toolbar" aria-label="Công cụ vẽ ghi chú">
+        <button class="draw-color is-active" data-color="#7a1026" style="--swatch:#7a1026" title="Đỏ đô" type="button"></button>
+        <button class="draw-color" data-color="#2563eb" style="--swatch:#2563eb" title="Xanh lam" type="button"></button>
+        <button class="draw-color" data-color="#d97706" style="--swatch:#d97706" title="Vàng cam" type="button"></button>
+        <button class="draw-color" data-color="#16a34a" style="--swatch:#16a34a" title="Xanh lá" type="button"></button>
+        <button class="draw-color" data-color="#111827" style="--swatch:#111827" title="Đen" type="button"></button>
+        <span class="draw-sep"></span>
+        <button id="btn-draw-pen" class="draw-tool-btn is-active" type="button" title="Bút thường">Bút</button>
+        <button id="btn-draw-highlighter" class="draw-tool-btn" type="button" title="Bút dạ quang">Dạ quang</button>
+        <button id="btn-draw-eraser" class="draw-tool-btn" type="button" title="Tẩy nét">Tẩy</button>
+        <span class="draw-sep"></span>
+        <button id="btn-draw-clear" class="draw-tool-btn draw-danger" type="button" title="Xóa toàn bộ nét vẽ">Xóa hết</button>
+        <button id="btn-draw-close" class="draw-tool-btn" type="button" title="Đóng chế độ vẽ">Xong</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Sửa số liệu -->
+  <div id="edit-modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Sửa số liệu bài toán</h2>
+        <button id="btn-modal-close" class="modal-close-btn" type="button" aria-label="Đóng">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="edit-data-form" class="modal-body" novalidate>
+        <!-- Bounds -->
+        <div class="form-section">
+          <div class="form-section-title">1. Khoảng lấy tích phân [a; b]</div>
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="input-a">Cận dưới a</label>
+              <input id="input-a" type="number" step="0.5" required />
+            </div>
+            <div class="form-field">
+              <label for="input-b">Cận trên b</label>
+              <input id="input-b" type="number" step="0.5" required />
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode tabs -->
+        <div class="form-section">
+          <div class="form-section-title">2. Cách thiết lập hàm số y = f(x)</div>
+          <div class="mode-tabs" role="tablist">
+            <button type="button" class="mode-tab is-active" data-mode="roots" role="tab">Theo nghiệm cắt Ox</button>
+            <button type="button" class="mode-tab" data-mode="poly" role="tab">Đa thức bậc 2 / 3</button>
+            <button type="button" class="mode-tab" data-mode="expr" role="tab">Biểu thức tự do</button>
+          </div>
+
+          <!-- Mode 1: By Roots -->
+          <div class="mode-panel" id="panel-mode-roots">
+            <p class="form-help">
+              Nhập các nghiệm cắt trục hoành (cách nhau bởi dấu phẩy, để trống nếu không cắt Ox).
+              Hệ số <strong>k</strong> quyết định dấu và độ cao đồ thị.
+            </p>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="input-roots">Các nghiệm giao trục Ox</label>
+                <input id="input-roots" type="text" placeholder="VD: 1 hoặc -1, 2 (để trống nếu không cắt)" />
+              </div>
+              <div class="form-field">
+                <label for="input-scale-k">Hệ số tỉ lệ k (đổi dấu để lật đồ thị)</label>
+                <input id="input-scale-k" type="number" step="0.1" value="-0.5" />
+              </div>
+            </div>
+            <div class="form-field" id="field-no-root-shift">
+              <label for="input-shift-c">Độ cao đỉnh / dịch chuyển dọc c (dùng khi không có nghiệm)</label>
+              <input id="input-shift-c" type="number" step="0.5" value="2.5" />
+            </div>
+          </div>
+
+          <!-- Mode 2: Polynomial -->
+          <div class="mode-panel" id="panel-mode-poly" hidden>
+            <p class="form-help">
+              Hàm số dạng <strong>f(x) = c₃x³ + c₂x² + c₁x + c₀</strong> (đặt c₃ = 0 cho hàm bậc hai).
+            </p>
+            <div class="form-grid-4">
+              <div class="form-field">
+                <label for="input-c3">c₃ (x³)</label>
+                <input id="input-c3" type="number" step="0.1" value="0" />
+              </div>
+              <div class="form-field">
+                <label for="input-c2">c₂ (x²)</label>
+                <input id="input-c2" type="number" step="0.1" value="-0.5" />
+              </div>
+              <div class="form-field">
+                <label for="input-c1">c₁ (x)</label>
+                <input id="input-c1" type="number" step="0.1" value="2" />
+              </div>
+              <div class="form-field">
+                <label for="input-c0">c₀</label>
+                <input id="input-c0" type="number" step="0.1" value="0.5" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode 3: Custom Expression -->
+          <div class="mode-panel" id="panel-mode-expr" hidden>
+            <p class="form-help">
+              Nhập biểu thức theo biến <code>x</code>. Hỗ trợ: <code>+ - * / ^</code>, <code>sin(x)</code>, <code>cos(x)</code>, <code>exp(x)</code>, <code>abs(x)</code>, <code>sqrt(x)</code>, <code>pi</code>.
+            </p>
+            <div class="form-field">
+              <label for="input-expr">Biểu thức f(x)</label>
+              <input id="input-expr" type="text" placeholder="VD: -0.5*(x-2)^2 + 2.5 hoặc sin(x)" />
+            </div>
+          </div>
+        </div>
+
+        <div id="modal-error" class="modal-error" hidden></div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-modal-cancel" class="btn-secondary">Hủy</button>
+          <button type="submit" class="btn-primary">Áp dụng & Cập nhật</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="math-engine.js"></script>
+  <script src="graph-renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
