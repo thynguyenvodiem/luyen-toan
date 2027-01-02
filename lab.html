@@ -677,9 +677,9 @@
   </footer>
 
   <script>
-    const BUILD_VER = '20270102130616';
+    const BUILD_VER = '20270102131412';
     const GRADES_ORDER = ['Toán 10', 'Toán 11', 'Toán 12'];
-    window.LAB_TOOLS = [{"id": "dien-tich-truc-hoanh", "title": "Viết công thức diện tích hình vẽ với trục hoành", "description": "Minh họa trực quan từng bước đọc dấu đồ thị, tách khoảng tích phân theo giao điểm với trục Ox và phá dấu giá trị tuyệt đối. Hỗ trợ tự sửa cận, nghiệm, hàm số và vẽ ghi chú trực tiếp.", "grade": "Toán 12", "chapter": "Nguyên hàm và tích phân", "lesson": "Ứng dụng hình học của tích phân", "path": "cong-cu/dien-tich-truc-hoanh/index.html", "tags": ["4 dạng bài mẫu", "Sửa số liệu tự động", "Bút vẽ & Trình chiếu", "Lưu ảnh PNG"], "thumb": "area-ox"}, {"id": "the-tich-thiet-dien", "title": "Thể tích vật thể khi biết diện tích thiết diện S(x)", "description": "Mô phỏng 3D vật thể dọc trục Ox với mặt phẳng cắt di động theo thanh trượt x, hiển thị diện tích thiết diện S(x), tuỳ chỉnh phép chiếu song song/phối cảnh và công thức tính thể tích.", "grade": "Toán 12", "chapter": "Nguyên hàm và tích phân", "lesson": "Ứng dụng hình học của tích phân", "path": "cong-cu/the-tich-thiet-dien/index.html", "tags": ["4 bài mẫu 3D", "Thanh trượt mặt cắt x", "Tự nhập S(x)", "Lưu ảnh PNG"], "thumb": "volume-slice"}];
+    window.LAB_TOOLS = [{"id": "dien-tich-truc-hoanh", "title": "Viết công thức diện tích hình vẽ với trục hoành", "description": "Minh họa trực quan từng bước đọc dấu đồ thị, tách khoảng tích phân theo giao điểm với trục Ox và phá dấu giá trị tuyệt đối. Hỗ trợ tự sửa cận, nghiệm, hàm số và vẽ ghi chú trực tiếp.", "grade": "Toán 12", "chapter": "Nguyên hàm và tích phân", "lesson": "Ứng dụng hình học của tích phân", "path": "cong-cu/dien-tich-truc-hoanh/index.html", "tags": ["4 dạng bài mẫu", "Sửa số liệu tự động", "Bút vẽ & Trình chiếu", "Lưu ảnh PNG"], "thumb": "area-ox"}, {"id": "the-tich-thiet-dien", "title": "Thể tích vật thể khi biết diện tích thiết diện S(x)", "description": "Mô phỏng 3D vật thể dọc trục Ox với mặt phẳng cắt di động theo thanh trượt x, hiển thị diện tích thiết diện S(x), tuỳ chỉnh phép chiếu song song/phối cảnh và công thức tính thể tích.", "grade": "Toán 12", "chapter": "Nguyên hàm và tích phân", "lesson": "Ứng dụng hình học của tích phân", "path": "cong-cu/the-tich-thiet-dien/index.html", "tags": ["6 bài mẫu 3D", "Thanh trượt mặt cắt x", "Tự nhập S(x)", "Lưu ảnh PNG"], "thumb": "volume-slice"}, {"id": "quay-quanh-truc-ox", "title": "Quay hình phẳng quanh trục Ox", "description": "Mô phỏng 3D khối tròn xoay khi quay hình phẳng (H) quanh trục Ox theo góc quay θ từ 0° đến 360° kèm nút Play/Pause, xoay 3D tự do và công thức V = π∫[f(x)]² dx.", "grade": "Toán 12", "chapter": "Nguyên hàm và tích phân", "lesson": "Ứng dụng hình học của tích phân", "path": "cong-cu/quay-quanh-truc-ox/index.html", "tags": ["Hoạt ảnh 0° → 360°", "Xoay 3D tự do", "Tự nhập f(x)", "Lưu ảnh PNG"], "thumb": "revolve-ox"}];
 
     const filterState = {
       grade: 'ALL',
@@ -702,6 +702,29 @@
     }
 
     function renderThumbSvg(type) {
+      if (type === 'revolve-ox') {
+        return `
+          <svg width="240" height="128" viewBox="0 0 240 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="0" y="0" width="240" height="128" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+            <!-- Swept 3D paraboloid around Ox -->
+            <path d="M52 66 Q116 18 190 24 L190 108 Q116 114 52 66 Z" fill="rgba(29,78,216,0.16)" stroke="rgba(29,78,216,0.45)" stroke-width="1.4"/>
+            <!-- Meridians / latitude ellipses -->
+            <ellipse cx="116" cy="66" rx="10" ry="30" fill="none" stroke="rgba(29,78,216,0.28)" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <ellipse cx="154" cy="66" rx="12" ry="38" fill="none" stroke="rgba(29,78,216,0.28)" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <ellipse cx="190" cy="66" rx="14" ry="42" fill="rgba(29,78,216,0.12)" stroke="#1d4ed8" stroke-width="1.8"/>
+            <!-- Flat region (H) highlight -->
+            <path d="M52 66 Q116 18 190 24 L190 66 Z" fill="rgba(29,78,216,0.24)"/>
+            <!-- Ox axis -->
+            <line x1="20" y1="66" x2="218" y2="66" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polygon points="222,66 213,62 213,70" fill="#334155"/>
+            <!-- Primary curve y = f(x) -->
+            <path d="M52 66 Q116 18 190 24" stroke="#7a1026" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Rotation arrow -->
+            <path d="M188 14 A14 14 0 0 1 206 32" stroke="#9a6b00" stroke-width="1.8" fill="none"/>
+            <polygon points="208,35 201,30 208,27" fill="#9a6b00"/>
+          </svg>
+        `;
+      }
       if (type === 'volume-slice') {
         return `
           <svg width="240" height="128" viewBox="0 0 240 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
