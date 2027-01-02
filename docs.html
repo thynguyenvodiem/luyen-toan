@@ -546,6 +546,97 @@
       background: var(--primary-soft);
     }
 
+    /* Teacher Manage Mode Controls */
+    .head-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .btn-teacher-manage {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-teacher-manage:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-teacher-manage.is-active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .manage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary-border);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .manage-bar[hidden] { display: none; }
+    .manage-bar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    .btn-danger-sm {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-danger-sm:hover { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+
+    .doc-manage-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+    }
+    .btn-card-edit, .btn-card-del {
+      height: 32px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn-card-edit {
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .btn-card-edit:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-card-del {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+    .btn-card-del:hover { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+
     .empty-state {
       background: var(--surface);
       border: 1px dashed var(--border-strong);
@@ -843,11 +934,27 @@
         <p>Hệ thống tài liệu PDF phân loại theo <strong>Lớp → Chương → Chủ đề</strong> do <strong>Cô Nguyễn Võ Diễm Thy</strong> biên soạn và tuyển chọn. Xem trực tiếp trên web hoặc tải nhanh qua Google Drive.</p>
       </div>
 
-      <button type="button" id="btn-open-builder" class="btn-teacher-add" title="Chế độ Giáo viên: tạo nhanh JSON tài liệu mới">
-        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Thêm tài liệu
-      </button>
+      <div class="head-actions">
+        <button type="button" id="btn-toggle-manage" class="btn-teacher-manage" title="Bật chế độ Giáo viên để sửa, thay thế hoặc xóa tài liệu cũ">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Quản lý (Sửa/Xóa)
+        </button>
+        <button type="button" id="btn-open-builder" class="btn-teacher-add" title="Chế độ Giáo viên: tạo nhanh JSON tài liệu mới">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Thêm tài liệu
+        </button>
+      </div>
     </section>
+
+    <!-- Teacher Management Bar (visible when Manage Mode is ON) -->
+    <div id="manage-bar" class="manage-bar" hidden>
+      <div><strong>Chế độ Quản lý Giáo viên:</strong> Bấm <em>Sửa / Thay thế</em> hoặc <em>Xóa</em> trên từng thẻ, sau đó bấm <strong>Tải documents.json mới</strong> để chép vào <code>data/documents.json</code>.</div>
+      <div class="manage-bar-actions">
+        <button type="button" id="btn-export-current-json" class="btn-primary-sm">Tải documents.json mới</button>
+        <button type="button" id="btn-delete-all-docs" class="btn-danger-sm">Xóa hết tài liệu cũ</button>
+        <button type="button" id="btn-restore-origin" class="btn-modal-act">Khôi phục bản gốc</button>
+      </div>
+    </div>
 
     <!-- Search & Hierarchical Filters -->
     <section class="filter-card" aria-label="Bộ lọc tài liệu">
@@ -991,12 +1098,16 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
-    const BUILD_VER = '20270102150003';
+    const BUILD_VER = '20270102150425';
     const FALLBACK_DOCS = [{"id": "toan12-nguyen-ham-tich-phan-ly-thuyet", "title": "Chuyên đề Nguyên hàm – Tích phân & Ứng dụng hình học (Tóm tắt Lý thuyết)", "grade": 12, "chapter": "Nguyên hàm và tích phân", "topic": "Ứng dụng hình học của tích phân", "type": "Lý thuyết", "driveUrl": "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs/view?usp=sharing", "description": "Tổng hợp đầy đủ công thức nguyên hàm, tích phân, diện tích hình phẳng và thể tích khối tròn xoay kèm ví dụ minh họa.", "pages": 14, "updatedAt": "2026-09-15"}, {"id": "toan12-tich-phan-25-cau-trac-nghiem", "title": "Tuyển tập 25 câu Trắc nghiệm & Đúng/Sai Ứng dụng Tích phân", "grade": 12, "chapter": "Nguyên hàm và tích phân", "topic": "Diện tích hình phẳng & Thể tích", "type": "Bài tập", "driveUrl": "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs/view?usp=sharing", "description": "25 câu trắc nghiệm + câu hỏi Đúng/Sai và Trả lời ngắn bám sát cấu trúc đề minh họa mới, có lời giải chi tiết.", "pages": 18, "updatedAt": "2026-09-20"}, {"id": "toan12-de-on-tap-giua-ki-2", "title": "Bộ 5 Đề ôn tập Giữa học kì II Toán 12 (Có đáp án chi tiết)", "grade": 12, "chapter": "Đề tổng hợp & Ôn thi", "topic": "Ôn tập Giữa kì II", "type": "Đề thi", "driveUrl": "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs/view?usp=sharing", "description": "5 đề luyện tập chuẩn cấu trúc 2025–2026 gồm 12 câu TN, 4 câu Đúng/Sai và 6 câu Trả lời ngắn.", "pages": 32, "updatedAt": "2026-10-01"}, {"id": "toan11-quan-he-vuong-goc-goc-duong-mat", "title": "Phương pháp xác định Góc giữa đường thẳng và mặt phẳng", "grade": 11, "chapter": "Quan hệ vuông góc trong không gian", "topic": "Góc giữa đường thẳng và mặt phẳng", "type": "Lý thuyết", "driveUrl": "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs/view?usp=sharing", "description": "Quy trình 3 bước hạ hình chiếu vuông góc kèm 6 mô hình hình chóp – lăng trụ – lập phương thường gặp trong đề thi.", "pages": 12, "updatedAt": "2026-09-18"}, {"id": "toan11-bai-tap-khoang-cach-hinh-khong-gian", "title": "30 bài tập Khoảng cách và Góc trong không gian (Từ cơ bản đến VDC)", "grade": 11, "chapter": "Quan hệ vuông góc trong không gian", "topic": "Góc và Khoảng cách", "type": "Bài tập", "driveUrl": "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs/view?usp=sharing", "description": "Phân dạng bài tập từ nhận biết đến vận dụng cao, kèm hình vẽ 3D và hướng dẫn giải nhanh trắc nghiệm.", "pages": 22, "updatedAt": "2026-09-25"}, {"id": "toan10-vecto-he-thuc-luong-tam-giac", "title": "Sổ tay công thức Hệ thức lượng trong tam giác & Vectơ Toán 10", "grade": 10, "chapter": "Hệ thức lượng trong tam giác", "topic": "Định lí Côsin, Định lí Sin & Diện tích", "type": "Tham khảo", "driveUrl": "https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs/view?usp=sharing", "description": "Bảng tóm tắt ngắn gọn công thức giải tam giác, bán kính đường tròn nội/ngoại tiếp và bài toán thực tế đo đạc.", "pages": 8, "updatedAt": "2026-09-10"}];
     const DOC_TYPES = ['ALL', 'Lý thuyết', 'Bài tập', 'Đề thi', 'Tham khảo'];
     const GRADES = ['ALL', 12, 11, 10];
+    const DRAFT_STORAGE_KEY = 'thyorem_docs_teacher_draft_v1';
 
-    let allDocs = Array.isArray(FALLBACK_DOCS) ? [...FALLBACK_DOCS] : [];
+    let originDocs = Array.isArray(FALLBACK_DOCS) ? [...FALLBACK_DOCS] : [];
+    let allDocs = [...originDocs];
+    let manageMode = false;
+    let editingDocId = null;
     const filterState = {
       query: '',
       grade: 'ALL',
@@ -1006,6 +1117,33 @@
 
     let localBlobUrl = null;
     let toastTimer = null;
+
+    function saveDraftToStorage() {
+      try {
+        const clean = allDocs.map((d) => {
+          const copy = { ...d };
+          delete copy._previewBlob;
+          return copy;
+        });
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(clean));
+      } catch (_) {}
+    }
+
+    function exportAllDocsJson() {
+      const cleanList = allDocs.map((d) => {
+        const copy = { ...d };
+        delete copy._isDraft;
+        delete copy._previewBlob;
+        return copy;
+      });
+      const blob = new Blob([JSON.stringify(cleanList, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'documents.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast(`Đã tải documents.json (${cleanList.length} tài liệu) — chép đè vào thư mục data/.`);
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1213,6 +1351,18 @@
                   ${urls.isDrive ? 'Mở Drive' : 'Tải PDF'}
                 </a>
               </div>
+              ${manageMode ? `
+                <div class="doc-manage-row">
+                  <button type="button" class="btn-card-edit" onclick="openEditDoc('${escapeHtml(doc.id)}')">
+                    <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    Sửa / Thay thế
+                  </button>
+                  <button type="button" class="btn-card-del" onclick="deleteDoc('${escapeHtml(doc.id)}')">
+                    <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                    Xóa
+                  </button>
+                </div>
+              ` : ''}
             </article>
           `;
         }).join('');
@@ -1301,10 +1451,58 @@
       document.getElementById('json-output').textContent = JSON.stringify(obj, null, 2);
     }
 
-    function openBuilder() {
+    function openBuilder(docToEdit = null) {
+      editingDocId = docToEdit ? docToEdit.id : null;
+      localBlobUrl = null;
+      document.getElementById('f-local-pdf').value = '';
+      if (docToEdit) {
+        document.getElementById('builder-title').textContent = 'Sửa / Thay thế tài liệu';
+        document.getElementById('btn-test-add').textContent = 'Lưu thay thế trên trang';
+        document.getElementById('f-title').value = docToEdit.title || '';
+        document.getElementById('f-grade').value = String(docToEdit.grade || 12);
+        document.getElementById('f-type').value = docToEdit.type || 'Lý thuyết';
+        document.getElementById('f-chapter').value = docToEdit.chapter || '';
+        document.getElementById('f-topic').value = docToEdit.topic || '';
+        document.getElementById('f-drive').value = docToEdit.driveUrl || '';
+        document.getElementById('f-pages').value = docToEdit.pages || '';
+        document.getElementById('f-desc').value = docToEdit.description || '';
+      } else {
+        document.getElementById('builder-title').textContent = 'Thêm tài liệu mới (Chế độ Giáo viên)';
+        document.getElementById('btn-test-add').textContent = 'Thêm vào danh sách';
+        document.getElementById('f-title').value = '';
+        document.getElementById('f-grade').value = '12';
+        document.getElementById('f-type').value = 'Lý thuyết';
+        document.getElementById('f-chapter').value = '';
+        document.getElementById('f-topic').value = '';
+        document.getElementById('f-drive').value = '';
+        document.getElementById('f-pages').value = '';
+        document.getElementById('f-desc').value = '';
+      }
       refreshJsonOutput();
       document.getElementById('builder-backdrop').hidden = false;
       document.body.style.overflow = 'hidden';
+    }
+
+    function openEditDoc(docId) {
+      const doc = allDocs.find((d) => d.id === docId);
+      if (doc) openBuilder(doc);
+    }
+
+    function deleteDoc(docId) {
+      const doc = allDocs.find((d) => d.id === docId);
+      if (!doc) return;
+      if (!confirm(`Xóa tài liệu "${doc.title}" khỏi danh sách?`)) return;
+      allDocs = allDocs.filter((d) => d.id !== docId);
+      saveDraftToStorage();
+      renderAll();
+      showToast('Đã xóa tài liệu. Bấm "Tải documents.json mới" để lưu vĩnh viễn.');
+    }
+
+    function setManageMode(on) {
+      manageMode = Boolean(on);
+      document.getElementById('btn-toggle-manage').classList.toggle('is-active', manageMode);
+      document.getElementById('manage-bar').hidden = !manageMode;
+      renderDocsList();
     }
 
     function closeBuilder() {
@@ -1313,6 +1511,22 @@
     }
 
     // Bind events
+    document.getElementById('btn-toggle-manage').addEventListener('click', () => setManageMode(!manageMode));
+    document.getElementById('btn-export-current-json').addEventListener('click', exportAllDocsJson);
+    document.getElementById('btn-delete-all-docs').addEventListener('click', () => {
+      if (allDocs.length === 0) return;
+      if (!confirm(`Xóa toàn bộ ${allDocs.length} tài liệu cũ/mẫu hiện có để tạo danh sách mới?`)) return;
+      allDocs = [];
+      saveDraftToStorage();
+      renderAll();
+      showToast('Đã xóa hết tài liệu cũ. Bấm "Thêm tài liệu" để nạp tài liệu mới của cô.');
+    });
+    document.getElementById('btn-restore-origin').addEventListener('click', () => {
+      try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (_) {}
+      allDocs = [...originDocs];
+      renderAll();
+      showToast('Đã khôi phục danh sách gốc từ data/documents.json.');
+    });
     document.getElementById('doc-search').addEventListener('input', (e) => {
       filterState.query = e.target.value;
       renderDocsList();
@@ -1327,7 +1541,7 @@
       if (e.target.id === 'preview-backdrop') closePreview();
     });
 
-    document.getElementById('btn-open-builder').addEventListener('click', openBuilder);
+    document.getElementById('btn-open-builder').addEventListener('click', () => openBuilder(null));
     document.getElementById('btn-close-builder').addEventListener('click', closeBuilder);
     document.getElementById('builder-backdrop').addEventListener('click', (e) => {
       if (e.target.id === 'builder-backdrop') closeBuilder();
@@ -1367,30 +1581,32 @@
       const obj = buildDraftObject();
       obj._isDraft = true;
       if (localBlobUrl) obj._previewBlob = localBlobUrl;
-      allDocs.unshift(obj);
+      if (editingDocId) {
+        const idx = allDocs.findIndex((d) => d.id === editingDocId);
+        if (idx >= 0) allDocs[idx] = obj;
+        else allDocs.unshift(obj);
+        showToast('Đã thay thế tài liệu! Bấm "Tải documents.json mới" để lưu vĩnh viễn.');
+      } else {
+        allDocs.unshift(obj);
+        showToast('Đã thêm tài liệu mới vào danh sách!');
+      }
+      saveDraftToStorage();
       closeBuilder();
       resetFilters();
-      showToast('Đã thêm thẻ xem thử vào đầu danh sách!');
     });
 
     document.getElementById('btn-download-json').addEventListener('click', () => {
       const obj = buildDraftObject();
-      const cleanList = allDocs.map((d) => {
-        const copy = { ...d };
-        delete copy._isDraft;
-        delete copy._previewBlob;
-        return copy;
-      });
-      if (!cleanList.some((d) => d.id === obj.id)) {
-        cleanList.unshift(obj);
+      if (editingDocId) {
+        const idx = allDocs.findIndex((d) => d.id === editingDocId);
+        if (idx >= 0) allDocs[idx] = obj;
+        else allDocs.unshift(obj);
+      } else if (!allDocs.some((d) => d.id === obj.id)) {
+        allDocs.unshift(obj);
       }
-      const blob = new Blob([JSON.stringify(cleanList, null, 2)], { type: 'application/json;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'documents.json';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-      showToast('Đã tải file documents.json mới (chép đè vào thư mục data/).');
+      saveDraftToStorage();
+      exportAllDocsJson();
+      renderAll();
     });
 
     document.addEventListener('keydown', (e) => {
@@ -1400,7 +1616,7 @@
       }
     });
 
-    // Load live data/documents.json (falls back cleanly to FALLBACK_DOCS if offline/file://)
+    // Load live data/documents.json (and restore teacher draft from localStorage if edited)
     (async function init() {
       renderAll();
       try {
@@ -1408,11 +1624,25 @@
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data)) {
-            allDocs = data;
-            renderAll();
+            originDocs = data;
           }
         }
       } catch (_) {}
+
+      let restored = false;
+      try {
+        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            allDocs = parsed;
+            restored = true;
+          }
+        }
+      } catch (_) {}
+
+      if (!restored) allDocs = [...originDocs];
+      renderAll();
     })();
   </script>
 </body>
