@@ -337,6 +337,155 @@
       font-size: 11px;
       flex-shrink: 0;
     }
+
+    /* Structured "Theo Đề" Hierarchy (Năm học / Kì thi / Lớp / Trường - Sở) */
+    .exam-source-bar {
+      display: flex;
+      gap: 6px;
+      margin: 6px 0 10px;
+      padding: 4px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .exam-source-pill {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .exam-source-pill:hover { color: var(--primary); }
+    .exam-source-pill.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    .exam-sec-block { margin: 12px 0 14px; }
+    .exam-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary);
+      padding: 4px 2px 7px;
+      border-bottom: 2.5px solid #e6b873;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .exam-sec-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+    .exam-roman-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 8px;
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .exam-roman-row:hover { background: var(--bg); }
+    .exam-roman-row.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .exam-roman-left { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+    .exam-roman-num {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #a16674;
+      min-width: 20px;
+      text-align: center;
+    }
+    .exam-roman-right { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text-light); flex-shrink: 0; }
+    .exam-sub-list { margin: 2px 0 6px 14px; padding-left: 8px; border-left: 1.5px solid var(--border); }
+    .exam-sub-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      margin: 2px 0;
+      border: 1.5px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .exam-sub-row:hover { background: var(--bg); color: var(--primary); }
+    .exam-sub-row.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .exam-sub-meta { font-size: 12px; font-weight: 600; color: var(--text-light); white-space: nowrap; }
+    .exam-sub-row.active .exam-sub-meta { color: var(--primary); }
+    .exam-leaf-list { margin: 2px 0 6px 10px; padding-left: 8px; border-left: 1px dashed var(--border-strong); }
+    .exam-leaf-btn {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      margin: 2px 0;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      line-height: 1.38;
+      text-align: left;
+      cursor: pointer;
+    }
+    .exam-leaf-btn:hover { background: var(--bg); color: var(--primary); }
+    .exam-leaf-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .exam-src-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-right: 4px;
+      vertical-align: middle;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .exam-src-tag.is-so { background: #fef3c7; color: #92400e; }
+    .exam-src-tag.is-truong { background: #eff6ff; color: #1d4ed8; }
     .tree-caret:hover { background: var(--bg); color: var(--primary); }
     .tree-children {
       padding-left: 14px;
@@ -347,7 +496,7 @@
       gap: 2px;
       margin-top: 2px;
     }
-    .tree-children.collapsed { display: none; }
+    .tree-children.collapsed, .exam-sub-list.collapsed, .exam-leaf-list.collapsed { display: none; }
     .tree-lesson-btn { font-size: 12.5px; color: var(--text-muted); padding: 6px 9px; }
     .tree-topic-btn { font-size: 12px; color: var(--text-muted); padding: 5px 8px; line-height: 1.35; }
     .tree-topic-btn.active { color: var(--primary); font-weight: 700; }
@@ -2198,7 +2347,7 @@
       }
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch('data/bank.json?v=20270102143415');
+          const res = await fetch('data/bank.json?v=20270102144047');
           if (res.ok) {
             encryptedBundle = await res.json();
             return encryptedBundle;
@@ -2207,7 +2356,7 @@
       }
       return new Promise((resolve) => {
         const s = document.createElement('script');
-        s.src = 'data/bank.js?v=20270102143415';
+        s.src = 'data/bank.js?v=20270102144047';
         s.onload = () => {
           encryptedBundle = window.BANK_ENCRYPTED || null;
           resolve(encryptedBundle);
@@ -3727,6 +3876,7 @@
         if (selectedFilter.kind === 'LESSON' && (q.meta.grade !== selectedFilter.grade || q.meta.chapter !== selectedFilter.chapter || q.meta.lesson !== selectedFilter.lesson)) return false;
         if (selectedFilter.kind === 'TOPIC' && (q.meta.grade !== selectedFilter.grade || q.meta.chapter !== selectedFilter.chapter || q.meta.lesson !== selectedFilter.lesson || getTopicDisplayLabel(q.meta) !== selectedFilter.topicLabel)) return false;
         if (selectedFilter.kind === 'EXAM' && q.exam_id !== selectedFilter.examId) return false;
+        if (selectedFilter.kind === 'EXAM_GROUP' && !(selectedFilter.examIds || []).includes(q.exam_id)) return false;
         if (qSearch) {
           const hay = removeAccents(`${q.meta.grade} ${q.meta.chapter} ${q.meta.lesson} ${q.meta.topic} ${q.meta.topicName || ''} ${q.meta.id6} ${q.meta.level} ${q.exam_title} ${q.preview}`);
           if (!hay.includes(qSearch)) return false;
@@ -3735,22 +3885,300 @@
       });
     }
 
+    let examSourceFilter = 'ALL'; // 'ALL' | 'Trường' | 'Sở'
+
+    function setExamSourceFilter(src) {
+      examSourceFilter = src;
+      renderSidebarTree();
+    }
+
+    function classifyExamMeta(ex) {
+      const raw = `${ex.title || ''} ${ex.subtitle || ''} ${ex.category || ''} ${ex.id || ''}`;
+      const norm = removeAccents(raw);
+
+      // 1. Lớp
+      let grade = 'Khác';
+      if (/toan\s*12|khoi\s*12|lop\s*12|\b12\b/.test(norm)) grade = 'Toán 12';
+      else if (/toan\s*11|khoi\s*11|lop\s*11|\b11\b/.test(norm)) grade = 'Toán 11';
+      else if (/toan\s*10|khoi\s*10|lop\s*10|\b10\b/.test(norm)) grade = 'Toán 10';
+
+      // 2. Năm học
+      let year = '2025-2026';
+      const yRange = raw.match(/(202\d)\s*[-–]\s*(202\d)/);
+      if (yRange) {
+        year = `${yRange[1]}-${yRange[2]}`;
+      } else {
+        const yShort = raw.match(/(?:nh|nam\s*hoc\s*)?(2[3-8])[-_]?([2-9]\d)\b/i);
+        if (yShort && Number(yShort[2]) === Number(yShort[1]) + 1) {
+          year = `20${yShort[1]}-20${yShort[2]}`;
+        } else {
+          const ySingle = raw.match(/\b(202[4-9])\b/);
+          if (ySingle) {
+            const yr = Number(ySingle[1]);
+            year = `${yr - 1}-${yr}`;
+          }
+        }
+      }
+
+      // 3. Nhóm đề (Đề kiểm tra / Đề thi thử THPT / Đề khảo sát chất lượng)
+      let groupType = 'kiem-tra';
+      if (/khao\s*sat|kscl/.test(norm)) {
+        groupType = 'kscl';
+      } else if (/thi\s*thu|tn\s*thpt|tot\s*nghiep/.test(norm)) {
+        groupType = 'thi-thu';
+      }
+
+      // 4. Kì thi
+      let term = 'Đề tổng hợp';
+      if (/giua\s*(?:hoc\s*)?k[iy]\s*(?:ii|2)\b|ghkii|gk2/.test(norm)) term = 'Giữa kì II';
+      else if (/cuoi\s*(?:hoc\s*)?k[iy]\s*(?:ii|2)\b|\bhkii\b|\bhk2\b|hoc\s*k[iy]\s*(?:ii|2)\b/.test(norm)) term = 'Cuối kì II';
+      else if (/giua\s*(?:hoc\s*)?k[iy]\s*(?:i|1)\b|ghki|gk1/.test(norm)) term = 'Giữa kì I';
+      else if (/cuoi\s*(?:hoc\s*)?k[iy]\s*(?:i|1)\b|\bhki\b|\bhk1\b|othk1|hoc\s*k[iy]\s*(?:i|1)\b/.test(norm)) term = 'Cuối kì I';
+      else if (groupType === 'thi-thu') term = 'Thi thử THPT';
+      else if (groupType === 'kscl') term = 'Khảo sát chất lượng';
+
+      // 5. Trường / Sở
+      let sourceType = 'Trường';
+      if (/\bso\s*gd|\bso\s*giao\s*duc|gd\s*&\s*dt|gddt/.test(norm)) {
+        sourceType = 'Sở';
+      }
+
+      return { grade, year, groupType, term, sourceType };
+    }
+
+    function toRomanNum(n) {
+      return ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][n] || String(n + 1);
+    }
+
     function renderSidebarTree() {
       const container = document.getElementById('sidebar-tree');
       const qSearch = removeAccents(document.getElementById('bank-search').value.trim());
 
       if (sidebarTab === 'exam') {
-        const exams = bankData.exams.filter(ex => !qSearch || removeAccents(`${ex.title} ${ex.subtitle} ${ex.category}`).includes(qSearch));
-        let html = `<button class="tree-node-btn ${selectedFilter.kind === 'ALL' ? 'active' : ''}" onclick="selectNode({kind:'ALL', label:'Tất cả câu hỏi'})">
-          <span class="tree-lbl">${ICO.layers}<span>Tất cả đề thi</span></span><span class="tree-count">${bankData.questions.length}</span></button>`;
-        exams.forEach(ex => {
-          const isAct = selectedFilter.kind === 'EXAM' && selectedFilter.examId === ex.id;
-          const payload = JSON.stringify({ kind: 'EXAM', examId: ex.id, label: ex.title }).replace(/'/g, '&#39;');
-          html += `<button class="tree-node-btn ${isAct ? 'active' : ''}" onclick='selectNode(${payload})'>
-            <span class="tree-lbl" style="align-items:flex-start;">${ICO.file}<span style="min-width:0;">${escapeHtml(ex.title)}<br><small style="color:var(--text-light);font-weight:500;">${escapeHtml(ex.category)} • ${escapeHtml(ex.subtitle)}</small></span></span>
-            <span class="tree-count">${ex.total_questions}</span>
-          </button>`;
+        const enriched = bankData.exams.map(ex => ({ ex, meta: classifyExamMeta(ex) }));
+        const exams = enriched.filter(({ ex, meta }) => {
+          if (examSourceFilter !== 'ALL' && meta.sourceType !== examSourceFilter) return false;
+          if (!qSearch) return true;
+          return removeAccents(`${ex.title} ${ex.subtitle} ${ex.category} ${meta.grade} ${meta.year} ${meta.term} ${meta.sourceType}`).includes(qSearch);
         });
+
+        let html = `
+          <div class="exam-source-bar" role="tablist" aria-label="Lọc theo Trường hoặc Sở">
+            <button type="button" class="exam-source-pill ${examSourceFilter === 'ALL' ? 'active' : ''}" onclick="setExamSourceFilter('ALL')">Tất cả</button>
+            <button type="button" class="exam-source-pill ${examSourceFilter === 'Trường' ? 'active' : ''}" onclick="setExamSourceFilter('Trường')">Trường</button>
+            <button type="button" class="exam-source-pill ${examSourceFilter === 'Sở' ? 'active' : ''}" onclick="setExamSourceFilter('Sở')">Sở</button>
+          </div>
+          <button class="tree-node-btn ${selectedFilter.kind === 'ALL' ? 'active' : ''}" onclick="selectNode({kind:'ALL', label:'Tất cả câu hỏi'})">
+            <span class="tree-lbl">${ICO.layers}<span>Tất cả đề thi (${exams.length} đề)</span></span>
+            <span class="tree-count">${bankData.questions.length}</span>
+          </button>
+        `;
+
+        const renderExamLeaves = (items) => {
+          return items.map(({ ex, meta }) => {
+            const isAct = selectedFilter.kind === 'EXAM' && selectedFilter.examId === ex.id;
+            const payload = JSON.stringify({ kind: 'EXAM', examId: ex.id, label: ex.title }).replace(/'/g, '&#39;');
+            const srcCls = meta.sourceType === 'Sở' ? 'is-so' : 'is-truong';
+            return `
+              <button class="exam-leaf-btn ${isAct ? 'active' : ''}" onclick='selectNode(${payload})'>
+                <span style="min-width:0;">
+                  <span class="exam-src-tag ${srcCls}">${meta.sourceType}</span>${escapeHtml(ex.title)}
+                  <br><small style="color:var(--text-light);font-weight:500;">${escapeHtml(ex.subtitle || meta.year)}</small>
+                </span>
+                <span class="tree-count">${ex.total_questions}</span>
+              </button>
+            `;
+          }).join('');
+        };
+
+        const TERM_ORDER = ['Cuối kì II', 'Giữa kì II', 'Cuối kì I', 'Giữa kì I', 'Đề tổng hợp'];
+        const GRADE_ORDER = ['Toán 12', 'Toán 11', 'Toán 10', 'Khác'];
+
+        // ---- SECTION 1: ĐỀ KIỂM TRA (Lớp -> Kì thi · Năm học -> Đề) ----
+        const ktItems = exams.filter(i => i.meta.groupType === 'kiem-tra');
+        if (ktItems.length > 0) {
+          let secHtml = '';
+          const byGrade = new Map();
+          ktItems.forEach(item => {
+            const g = item.meta.grade;
+            if (!byGrade.has(g)) byGrade.set(g, []);
+            byGrade.get(g).push(item);
+          });
+          const grades = Array.from(byGrade.keys()).sort((a, b) => GRADE_ORDER.indexOf(a) - GRADE_ORDER.indexOf(b));
+          grades.forEach((g, gIdx) => {
+            const gItems = byGrade.get(g);
+            const gKey = `EX_KT_G::${g}`;
+            const gExp = qSearch ? true : !expandedNodes.has(`COLLAPSED::${gKey}`);
+            const gIds = gItems.map(x => x.ex.id);
+            const gAct = selectedFilter.kind === 'EXAM_GROUP' && selectedFilter.groupKey === gKey;
+            const gPayload = JSON.stringify({ kind: 'EXAM_GROUP', groupKey: gKey, examIds: gIds, label: `Đề kiểm tra · ${g}` }).replace(/'/g, '&#39;');
+
+            // Sub-group by "Kì thi · Năm học"
+            const byTermYear = new Map();
+            gItems.forEach(item => {
+              const ty = `${item.meta.term} · ${item.meta.year}`;
+              if (!byTermYear.has(ty)) byTermYear.set(ty, { term: item.meta.term, year: item.meta.year, items: [] });
+              byTermYear.get(ty).items.push(item);
+            });
+            const tyEntries = Array.from(byTermYear.entries()).sort((a, b) => {
+              const yCmp = b[1].year.localeCompare(a[1].year);
+              if (yCmp !== 0) return yCmp;
+              return TERM_ORDER.indexOf(a[1].term) - TERM_ORDER.indexOf(b[1].term);
+            });
+
+            let subHtml = '';
+            tyEntries.forEach(([tyLabel, obj]) => {
+              const tyKey = `EX_KT_TY::${g}::${tyLabel}`;
+              const tyExp = qSearch ? true : expandedNodes.has(tyKey);
+              const tyIds = obj.items.map(x => x.ex.id);
+              const tyAct = selectedFilter.kind === 'EXAM_GROUP' && selectedFilter.groupKey === tyKey;
+              const tyPayload = JSON.stringify({ kind: 'EXAM_GROUP', groupKey: tyKey, examIds: tyIds, label: `${g} · ${tyLabel}` }).replace(/'/g, '&#39;');
+              subHtml += `
+                <div>
+                  <button class="exam-sub-row ${tyAct ? 'active' : ''}" onclick='toggleExpand(${JSON.stringify(tyKey)}); selectNode(${tyPayload});'>
+                    <span>${escapeHtml(tyLabel)}</span>
+                    <span class="exam-sub-meta">${obj.items.length} đề ${tyExp ? '▾' : '›'}</span>
+                  </button>
+                  <div class="exam-leaf-list ${tyExp ? '' : 'collapsed'}">${renderExamLeaves(obj.items)}</div>
+                </div>
+              `;
+            });
+
+            secHtml += `
+              <div style="margin-bottom:4px;">
+                <button class="exam-roman-row ${gAct ? 'active' : ''}" onclick='toggleExpand(${JSON.stringify("COLLAPSED::" + gKey)}); selectNode(${gPayload});'>
+                  <span class="exam-roman-left">
+                    <span class="exam-roman-num">${toRomanNum(gIdx)}</span>
+                    <span>${escapeHtml(g)}</span>
+                  </span>
+                  <span class="exam-roman-right">${gItems.length} đề ${gExp ? '▾' : '▸'}</span>
+                </button>
+                <div class="exam-sub-list ${gExp ? '' : 'collapsed'}">${subHtml}</div>
+              </div>
+            `;
+          });
+
+          html += `
+            <div class="exam-sec-block">
+              <div class="exam-sec-head">
+                <span>Đề kiểm tra</span>
+                <span class="exam-sec-count">${ktItems.length} đề</span>
+              </div>
+              ${secHtml}
+            </div>
+          `;
+        }
+
+        // ---- SECTION 2: ĐỀ THI THỬ THPT (Năm học -> Trường / Sở -> Đề) ----
+        const ttItems = exams.filter(i => i.meta.groupType === 'thi-thu');
+        if (ttItems.length > 0) {
+          let secHtml = '';
+          const byYear = new Map();
+          ttItems.forEach(item => {
+            if (!byYear.has(item.meta.year)) byYear.set(item.meta.year, []);
+            byYear.get(item.meta.year).push(item);
+          });
+          const years = Array.from(byYear.keys()).sort((a, b) => b.localeCompare(a));
+          years.forEach((yr, yIdx) => {
+            const yItems = byYear.get(yr);
+            const yKey = `EX_TT_Y::${yr}`;
+            const yExp = qSearch ? true : !expandedNodes.has(`COLLAPSED::${yKey}`);
+            const yIds = yItems.map(x => x.ex.id);
+            const yAct = selectedFilter.kind === 'EXAM_GROUP' && selectedFilter.groupKey === yKey;
+            const yPayload = JSON.stringify({ kind: 'EXAM_GROUP', groupKey: yKey, examIds: yIds, label: `Thi thử THPT · ${yr}` }).replace(/'/g, '&#39;');
+
+            let subHtml = '';
+            ['Trường', 'Sở'].forEach(src => {
+              const sItems = yItems.filter(x => x.meta.sourceType === src);
+              if (sItems.length === 0) return;
+              const sKey = `EX_TT_S::${yr}::${src}`;
+              const sExp = qSearch ? true : expandedNodes.has(sKey);
+              const sIds = sItems.map(x => x.ex.id);
+              const sAct = selectedFilter.kind === 'EXAM_GROUP' && selectedFilter.groupKey === sKey;
+              const sPayload = JSON.stringify({ kind: 'EXAM_GROUP', groupKey: sKey, examIds: sIds, label: `Thi thử THPT ${yr} · ${src}` }).replace(/'/g, '&#39;');
+              subHtml += `
+                <div>
+                  <button class="exam-sub-row ${sAct ? 'active' : ''}" onclick='toggleExpand(${JSON.stringify(sKey)}); selectNode(${sPayload});'>
+                    <span>${src}</span>
+                    <span class="exam-sub-meta">${sItems.length} đề ${sExp ? '▾' : '›'}</span>
+                  </button>
+                  <div class="exam-leaf-list ${sExp ? '' : 'collapsed'}">${renderExamLeaves(sItems)}</div>
+                </div>
+              `;
+            });
+
+            secHtml += `
+              <div style="margin-bottom:4px;">
+                <button class="exam-roman-row ${yAct ? 'active' : ''}" onclick='toggleExpand(${JSON.stringify("COLLAPSED::" + yKey)}); selectNode(${yPayload});'>
+                  <span class="exam-roman-left">
+                    <span class="exam-roman-num">${toRomanNum(yIdx)}</span>
+                    <span>${escapeHtml(yr)}</span>
+                  </span>
+                  <span class="exam-roman-right">${yItems.length} đề ${yExp ? '▾' : '▸'}</span>
+                </button>
+                <div class="exam-sub-list ${yExp ? '' : 'collapsed'}">${subHtml}</div>
+              </div>
+            `;
+          });
+
+          html += `
+            <div class="exam-sec-block">
+              <div class="exam-sec-head">
+                <span>Đề thi thử THPT</span>
+                <span class="exam-sec-count">${ttItems.length} đề</span>
+              </div>
+              ${secHtml}
+            </div>
+          `;
+        }
+
+        // ---- SECTION 3: ĐỀ KHẢO SÁT CHẤT LƯỢNG (Lớp -> Năm học · Trường/Sở -> Đề) ----
+        const ksItems = exams.filter(i => i.meta.groupType === 'kscl');
+        if (ksItems.length > 0) {
+          let secHtml = '';
+          const byGrade = new Map();
+          ksItems.forEach(item => {
+            if (!byGrade.has(item.meta.grade)) byGrade.set(item.meta.grade, []);
+            byGrade.get(item.meta.grade).push(item);
+          });
+          const grades = Array.from(byGrade.keys()).sort((a, b) => GRADE_ORDER.indexOf(a) - GRADE_ORDER.indexOf(b));
+          grades.forEach((g, gIdx) => {
+            const gItems = byGrade.get(g);
+            const gKey = `EX_KS_G::${g}`;
+            const gExp = qSearch ? true : !expandedNodes.has(`COLLAPSED::${gKey}`);
+            const gIds = gItems.map(x => x.ex.id);
+            const gAct = selectedFilter.kind === 'EXAM_GROUP' && selectedFilter.groupKey === gKey;
+            const gPayload = JSON.stringify({ kind: 'EXAM_GROUP', groupKey: gKey, examIds: gIds, label: `Khảo sát chất lượng · ${g}` }).replace(/'/g, '&#39;');
+
+            secHtml += `
+              <div style="margin-bottom:4px;">
+                <button class="exam-roman-row ${gAct ? 'active' : ''}" onclick='toggleExpand(${JSON.stringify("COLLAPSED::" + gKey)}); selectNode(${gPayload});'>
+                  <span class="exam-roman-left">
+                    <span class="exam-roman-num">${toRomanNum(gIdx)}</span>
+                    <span>${escapeHtml(g)}</span>
+                  </span>
+                  <span class="exam-roman-right">${gItems.length} đề ${gExp ? '▾' : '▸'}</span>
+                </button>
+                <div class="exam-leaf-list ${gExp ? '' : 'collapsed'}">${renderExamLeaves(gItems)}</div>
+              </div>
+            `;
+          });
+
+          html += `
+            <div class="exam-sec-block">
+              <div class="exam-sec-head">
+                <span>Đề khảo sát chất lượng</span>
+                <span class="exam-sec-count">${ksItems.length} đề</span>
+              </div>
+              ${secHtml}
+            </div>
+          `;
+        }
+
+        if (exams.length === 0) {
+          html += `<div style="padding:18px 10px;text-align:center;color:var(--text-light);font-size:13px;">Chưa có đề nào khớp bộ lọc.</div>`;
+        }
+
         container.innerHTML = html;
         return;
       }
